@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ 
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+ 
+# Secrets and local config
+.env
+.env.*
+!.env.example
+ 
+# Local data (uploaded documents, vector DB storage, caches)
+data/
+qdrant_storage/
+.cache/
+ 
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+ 
