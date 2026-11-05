@@ -1,6 +1,8 @@
 # Stage 0: embeddings and cosine similarity
-sentence-transformers>=3.0
-numpy>=1.26
+sentence-transformers>=3.0,<4
+transformers>=4.41,<4.50
+numpy>=1.26,<2
+torch==2.2.2 # pinned for Intel MacOS
  
 # Stage 1: LLM calls (uncomment when ready)
 # anthropic>=0.40
