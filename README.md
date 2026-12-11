@@ -18,7 +18,7 @@ Document Intelligence Platform powered by RAG and Large Language Models
   than any fixed threshold.
 ## Stage 2
 Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
-`eval/questions.json`. Run: `python stage2/compare_chunks.py [--top-k N]`.
+`eval/questions.json`. Run: `python stage2/compare_chunks.py [--top-k N] [--chunk-sizes ...] [--overlap-ratios ...]`.
 
 | chunk size | chunks | strict recall@3 | covered recall@3 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
   guaranteed there. Repeat on real PDFs in Stage 3.
 - MiniLM truncates input at 256 tokens (~1000 chars), which may cut the tail of
   the largest chunks.
-- Todo: overlap comparison, paragraph-based splitting, neighbour-chunk metric.
+- Todo: paragraph-based splitting, neighbour-chunk metric.
 
 ### Top-1 retrieval (`--top-k 1`)
 
@@ -52,3 +52,28 @@ Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
 - 200 chars is unchanged. "Covered" needs each sentence whole inside one chunk,
   so it doesn't credit stitching adjacent chunks and may understate small chunks.
 - 1000 chars is still perfect, but the corpus is only 5 chunks, so it is a weak test.
+
+### Overlap comparison (`--overlap-ratios 0 0.1 0.2 0.3`)
+
+Strict / covered recall, 4 scored questions (each step = 0.25).
+
+| chunk size | overlap | k=1 | k=3 |
+|---|---|---|---|
+| 200 | 0% | 0.50 / 0.50 | 0.50 / 0.50 |
+| 200 | 10% | 0.75 / 0.75 | 0.75 / 0.75 |
+| 200 | 20% | 0.50 / 0.50 | 0.50 / 0.50 |
+| 200 | 30% | 0.25 / 0.25 | 0.50 / 0.50 |
+| 500 | 0% | 0.50 / 0.50 | 0.50 / 0.50 |
+| 500 | 10% | 0.75 / 0.75 | 0.75 / 0.75 |
+| 500 | 20% | 0.75 / 0.75 | 0.75 / 1.00 |
+| 500 | 30% | 0.75 / 0.75 | 0.75 / 1.00 |
+
+- No overlap is worst at 500 chars (0.50 vs 0.75 with any overlap).
+- At 500 chars 10% is enough for strict recall; 20%+ only adds "covered" at k=3
+  (the two-sentence question).
+- At 200 chars the results zig-zag (0.50, 0.75, 0.50, 0.25 at k=1): overlap only
+  helps when a cut happens to land inside a source sentence, and some sentences
+  are longer than 200 chars, so no overlap fits them in one chunk.
+- Overlap costs chunks (500 chars: 8 -> 11; 200 chars: 19 -> 27) and adds
+  near-duplicates that compete for top-k slots.
+- Takeaway: some overlap beats none; the data is too small to pick a ratio.

@@ -1,6 +1,6 @@
 """Stage 2: compare chunk sizes by measuring retrieval recall@k (no LLM calls).
 
-Run from the project root:  python stage2/compare_chunks.py [--top-k N]
+Run from the project root:  python stage2/compare_chunks.py [--top-k N] [--chunk-sizes ...] [--overlap-ratios ...]
 """
 import argparse
 import json
@@ -30,8 +30,8 @@ def split_sentences(text):
     return [s.strip() for s in text.replace("? ", "?|").replace(". ", ".|").split("|") if s.strip()]
 
 
-def evaluate(text, questions, model, chunk_size, top_k):
-    overlap = int(chunk_size * OVERLAP_RATIO)
+def evaluate(text, questions, model, chunk_size, overlap_ratio, top_k):
+    overlap = int(chunk_size * overlap_ratio)
     chunks = chunk_text(text, chunk_size, overlap)
     vectors = model.encode(chunks, normalize_embeddings=True)
 
@@ -57,25 +57,28 @@ def evaluate(text, questions, model, chunk_size, top_k):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--top-k", type=int, default=TOP_K)
-    top_k = parser.parse_args().top_k
+    parser.add_argument("--chunk-sizes", type=int, nargs="+", default=CHUNK_SIZES)
+    parser.add_argument("--overlap-ratios", type=float, nargs="+", default=[OVERLAP_RATIO])
+    args = parser.parse_args()
+    top_k = args.top_k
 
     text = Path("sample_docs/sample.txt").read_text(encoding="utf-8")
     questions = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
     model = SentenceTransformer("all-MiniLM-L6-v2")
 
-    print(f"top-k = {top_k}, overlap = {OVERLAP_RATIO:.0%} of chunk size\n")
-    for size in CHUNK_SIZES:
-        n_chunks, rows = evaluate(text, questions, model, size, top_k)
-        scored = [r for r in rows if r[1] is not None]
-        strict = sum(r[1] for r in scored) / len(scored)
-        covered = sum(r[2] for r in scored) / len(scored)
+    for ratio in args.overlap_ratios:
+        print(f"=== top-k = {top_k}, overlap = {ratio:.0%} of chunk size ===\n")
+        for size in args.chunk_sizes:
+            n_chunks, rows = evaluate(text, questions, model, size, ratio, top_k)
+            scored = [r for r in rows if r[1] is not None]
+            strict = sum(r[1] for r in scored) / len(scored)
+            covered = sum(r[2] for r in scored) / len(scored)
 
-        print(f"chunk_size={size}  ({n_chunks} chunks)")
-        for qid, s, c, top_score in rows:
-            tag = "n/a (negative)" if s is None else f"strict={'Y' if s else 'N'} covered={'Y' if c else 'N'}"
-            print(f"  Q{qid}: {tag}  top_score={top_score:.2f}")
-        print(f"  recall@{top_k}: strict={strict:.2f}  covered={covered:.2f}\n")
-
+            print(f"chunk_size={size}  overlap={int(size * ratio)} chars  ({n_chunks} chunks)")
+            for qid, s, c, top_score in rows:
+                tag = "n/a (negative)" if s is None else f"strict={'Y' if s else 'N'} covered={'Y' if c else 'N'}"
+                print(f"  Q{qid}: {tag}  top_score={top_score:.2f}")
+            print(f"  recall@{top_k}: strict={strict:.2f}  covered={covered:.2f}\n")
 
 if __name__ == "__main__":
     main()
