@@ -16,3 +16,39 @@ Document Intelligence Platform powered by RAG and Large Language Models
   instead of guessing.
 - Similarity scores are low in absolute terms, so ranking matters more
   than any fixed threshold.
+## Stage 2
+Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
+`eval/questions.json`. Run: `python stage2/compare_chunks.py [--top-k N]`.
+
+| chunk size | chunks | strict recall@3 | covered recall@3 |
+|---|---|---|---|
+| 200 | 24 | 0.50 | 0.50 |
+| 500 | 10 | 0.75 | 1.00 |
+| 1000 | 5 | 1.00 | 1.00 |
+
+- Strict = the whole source is in one retrieved chunk. Covered = every source
+  sentence is fully inside some retrieved chunk.
+- 200 chars cut long sentences and missed 2 of 4 questions.
+- 500 chars split a two-sentence answer across chunks (covered, not strict).
+- Bigger chunks lower the top similarity score (mixed topics).
+- For the unanswerable question the top score was 0.54 at 200 chars vs 0.42 at
+  1000, close to real hits at small sizes, so a score threshold can't detect it.
+- Caveat: the corpus is tiny (5 chunks at 1000), so recall@3 is nearly
+  guaranteed there. Repeat on real PDFs in Stage 3.
+- MiniLM truncates input at 256 tokens (~1000 chars), which may cut the tail of
+  the largest chunks.
+- Todo: overlap comparison, paragraph-based splitting, neighbour-chunk metric.
+
+### Top-1 retrieval (`--top-k 1`)
+
+| chunk size | strict recall@1 | covered recall@1 |
+|---|---|---|
+| 200 | 0.50 | 0.50 |
+| 500 | 0.75 | 0.75 |
+| 1000 | 1.00 | 1.00 |
+
+- At 500 chars "covered" drops from 1.00 (k=3) to 0.75: the two-sentence answer
+  only passed at k=3 because its sentences sat in different retrieved chunks.
+- 200 chars is unchanged. "Covered" needs each sentence whole inside one chunk,
+  so it doesn't credit stitching adjacent chunks and may understate small chunks.
+- 1000 chars is still perfect, but the corpus is only 5 chunks, so it is a weak test.

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "question": "How old is the Solar System?",
+    "answer": "About 4.6 billion years.",
+    "source": "It formed about 4.6 billion years ago from the collapse of a giant cloud of gas and dust.",
+    "note": "Easy: near-literal wording, sits at the very start of the document."
+  },
+  {
+    "id": 2,
+    "question": "Which planet is the hottest, and why?",
+    "answer": "Venus, because its thick carbon dioxide atmosphere creates a runaway greenhouse effect (surface around 465°C).",
+    "source": "Venus is similar to Earth in size, but its thick carbon dioxide atmosphere creates a runaway greenhouse effect, making it the hottest planet, with surface temperatures around 465°C.",
+    "note": "Long sentence in a long paragraph: small chunks are likely to split it."
+  },
+  {
+    "id": 3,
+    "question": "Which moon is bigger than the planet Mercury?",
+    "answer": "Ganymede, a moon of Jupiter.",
+    "source": "Ganymede, a moon of Jupiter, is the largest in the Solar System and bigger than Mercury.",
+    "note": "Paraphrased: the question never says 'largest moon'."
+  },
+  {
+    "id": 4,
+    "question": "Where does the Sun's influence end, and which spacecraft have crossed that boundary?",
+    "answer": "At the heliopause, about 120 times the Earth-Sun distance; Voyager 1 and Voyager 2 have crossed it.",
+    "source": "The Sun's influence ends at the heliopause, about 120 times the Earth–Sun distance, where the solar wind gives way to interstellar space. Voyager 1 and Voyager 2 have both crossed this boundary.",
+    "note": "Multi-sentence answer: needs both sentences in the retrieved context."
+  },
+  {
+    "id": 5,
+    "question": "Who discovered Pluto?",
+    "answer": "Not answerable from the document. The model should say it doesn't know.",
+    "source": null,
+    "note": "Negative case: the document mentions Pluto but not its discoverer. Tests whether the prompt keeps the model from answering from its own knowledge."
+  }
+]
