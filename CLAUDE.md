@@ -19,7 +19,7 @@ documents, with sources (file, page).
   final stage, when we compare what they save us.
 - When something goes wrong in RAG, check retrieval first (which chunks reached
   the prompt) before blaming the model.
-- Suggest experiments and ways to measure results, and note findings in NOTES.md.
+- Suggest experiments and ways to measure results, and note findings in README.md.
 
 ## Pipeline
 
@@ -57,10 +57,10 @@ and source sentences, then compare chunk sizes of 200, 500, and 1000 characters.
 ```
 experiments/   small standalone scripts (stage 0)
 stage1/        rag.py, the single-file RAG pipeline
+stage2/        compare_chunks.py, chunk size comparison (recall@k)
 sample_docs/   plain-text documents used for testing (public texts only)
 eval/          evaluation questions (from stage 2 onward)
-NOTES.md       experiment log and observations
-README.md      overview and progress checklist
+README.md      overview, progress checklist, and experiment findings
 ```
 
 Do not put documents in `data/`; that folder is gitignored.
