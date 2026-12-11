@@ -42,15 +42,17 @@ documents, with sources (file, page).
 
 - [x] Stage 0: embeddings and cosine similarity (`experiments/`)
 - [x] Stage 1: single-file RAG with Claude (`stage1/rag.py`)
-- [ ] Stage 2: chunking experiments (size, overlap, paragraph-based splitting)
+- [x] Stage 2: chunking experiments (size, overlap, paragraph-based splitting)
 - [ ] Stage 3: real PDFs, parsing, metadata (file, page) for citations
 - [ ] Stage 4: vector database (Qdrant), approximate vs exact search
 - [ ] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [ ] Stage 6: evaluation (question set in `eval/`, recall@k, Ragas)
 - [ ] Stage 7: app layer (FastAPI, streaming, Streamlit UI, Docker)
 
-Next up: stage 2. Create `eval/questions.json` with about 5 questions, answers,
-and source sentences, then compare chunk sizes of 200, 500, and 1000 characters.
+Next up: stage 3. Load real PDFs with PyMuPDF, keep (file, page) metadata on
+every chunk for citations, and retest chunking on messy real text (the sample
+doc was a best case). Extend `eval/questions.json` with questions for the new
+documents; Stage 2 findings are in README.md.
 
 ## Project structure
 
