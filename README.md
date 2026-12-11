@@ -18,7 +18,7 @@ Document Intelligence Platform powered by RAG and Large Language Models
   than any fixed threshold.
 ## Stage 2
 Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
-`eval/questions.json`. Run: `python stage2/compare_chunks.py [--top-k N] [--chunk-sizes ...] [--overlap-ratios ...]`.
+`eval/questions.json`. Run: `python stage2/compare_chunks.py [--strategy fixed|paragraph] [--top-k N] [--chunk-sizes ...] [--overlap-ratios ...]`.
 
 | chunk size | chunks | strict recall@3 | covered recall@3 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Compared chunk sizes (20% overlap, top-3) on `sample_docs/sample.txt` with
   guaranteed there. Repeat on real PDFs in Stage 3.
 - MiniLM truncates input at 256 tokens (~1000 chars), which may cut the tail of
   the largest chunks.
-- Todo: paragraph-based splitting, neighbour-chunk metric.
+- Todo: neighbour-chunk metric, packing short paragraphs / splitting long ones.
 
 ### Top-1 retrieval (`--top-k 1`)
 
@@ -77,3 +77,25 @@ Strict / covered recall, 4 scored questions (each step = 0.25).
 - Overlap costs chunks (500 chars: 8 -> 11; 200 chars: 19 -> 27) and adds
   near-duplicates that compete for top-k slots.
 - Takeaway: some overlap beats none; the data is too small to pick a ratio.
+
+### Paragraph-based splitting (`--strategy paragraph`)
+
+One chunk per paragraph (split on newlines), no overlap.
+
+| strategy | chunks | chunk length | recall@1 (strict / covered) | recall@3 (strict / covered) |
+|---|---|---|---|---|
+| fixed 200 | 24 | 19-200 | 0.50 / 0.50 | 0.50 / 0.50 |
+| fixed 500 | 10 | 99-500 | 0.75 / 0.75 | 0.75 / 1.00 |
+| fixed 1000 | 5 | 499-1000 | 1.00 / 1.00 | 1.00 / 1.00 |
+| paragraph | 8 | 354-630 | 1.00 / 1.00 | 1.00 / 1.00 |
+
+- Paragraph chunks are about the size of fixed 500 but end at natural boundaries,
+  so no sentence is cut and the two-sentence answer stays together. The top-1
+  chunk was correct for every question.
+- Fixed 1000 also scored 1.00, but with only 5 chunks, and MiniLM may truncate
+  the tail of each one. Paragraph chunks are smaller.
+- Unanswerable question: top score 0.46, below real hits (0.55-0.69), a slightly
+  clearer gap than with fixed chunks but still not a reliable threshold.
+- Caveat: `sample.txt` is the best case (one clean topic per paragraph, no layout
+  noise). Real PDFs have headers, mid-sentence line breaks and very long or short
+  paragraphs, so retest in Stage 3.
