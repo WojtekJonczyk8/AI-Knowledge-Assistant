@@ -8,7 +8,7 @@ For every question we embed all chunks, rank them by cosine similarity, and chec
            source; "-" means NO chunk contains it whole (a boundary cut it)
 
 Run from the project root:
-  python stage3/compare_retrieval.py [--chunk-sizes 200 500 1000] [--top-ks 1 3] [--overlap-ratio 0.2]
+  python stage3/compare_retrieval.py [--chunk-sizes 200 500 1000] [--top-ks 1 3] [--overlap-ratio 0.2] [--clean]
 """
 import argparse
 import json
@@ -19,6 +19,7 @@ from sentence_transformers import SentenceTransformer
 
 from check_questions import normalize
 from chunk_pages import chunk_pages
+from clean_pages import clean_pages
 from extract_pages import extract_pages
 
 PDF = "sample_docs/NIST.CSWP.29.pdf"
@@ -72,9 +73,12 @@ def main():
     parser.add_argument("--chunk-sizes", type=int, nargs="+", default=[200, 500, 1000])
     parser.add_argument("--top-ks", type=int, nargs="+", default=[1, 3])
     parser.add_argument("--overlap-ratio", type=float, default=0.2)
+    parser.add_argument("--clean", action="store_true", help="remove running header and page number first")
     args = parser.parse_args()
 
     pages = extract_pages(PDF)
+    if args.clean:
+        pages = clean_pages(pages)
     questions = json.loads(Path(QUESTIONS).read_text(encoding="utf-8"))
     model = SentenceTransformer("all-MiniLM-L6-v2")
 
@@ -83,7 +87,7 @@ def main():
         chunks = chunk_pages(pages, size, overlap)
         rows = evaluate(chunks, questions, model, args.top_ks)
 
-        print(f"=== chunk_size={size} overlap={overlap} ({len(chunks)} chunks) ===")
+        print(f"=== {'CLEANED' if args.clean else 'RAW'} chunk_size={size} overlap={overlap} ({len(chunks)} chunks) ===")
         for row in rows:
             if row["negative"]:
                 print(f"  Q{row['id']}: negative, top_score={row['top_score']:.2f}")
