@@ -4,7 +4,7 @@ Pass/fail numbers say THAT retrieval failed. This shows WHY: the top-k chunks
 that were retrieved, next to the chunk that holds the answer.
 
 Run from the project root:
-  python stage3/inspect_retrieval.py [--questions 2 4] [--chunk-size 500] [--top-k 3] [--clean]
+  python stage3/inspect_retrieval.py [--questions 2 4] [--chunk-size 500] [--top-k 3] [--clean] [--splitter fixed|sentence]
 """
 import argparse
 import json
@@ -16,6 +16,7 @@ from sentence_transformers import SentenceTransformer
 from check_questions import normalize
 from chunk_pages import chunk_pages
 from clean_pages import clean_pages
+from sentence_chunks import chunk_pages_by_sentence
 from extract_pages import extract_pages
 
 PDF = "sample_docs/NIST.CSWP.29.pdf"
@@ -41,20 +42,22 @@ def main():
     parser.add_argument("--overlap-ratio", type=float, default=0.2)
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--clean", action="store_true")
+    parser.add_argument("--splitter", choices=["fixed", "sentence"], default="fixed")
     args = parser.parse_args()
 
     pages = extract_pages(PDF)
     if args.clean:
         pages = clean_pages(pages)
     overlap = int(args.chunk_size * args.overlap_ratio)
-    chunks = chunk_pages(pages, args.chunk_size, overlap)
+    split = chunk_pages_by_sentence if args.splitter == "sentence" else chunk_pages
+    chunks = split(pages, args.chunk_size, overlap)
     normalized = [normalize(c["text"]) for c in chunks]
 
     model = SentenceTransformer("all-MiniLM-L6-v2")
     vectors = model.encode([c["text"] for c in chunks], normalize_embeddings=True)
     questions = {q["id"]: q for q in json.loads(Path(QUESTIONS).read_text(encoding="utf-8"))}
 
-    print(f"{'CLEANED' if args.clean else 'RAW'} text, chunk_size={args.chunk_size}, "
+    print(f"{'CLEANED' if args.clean else 'RAW'} text, {args.splitter} splitter, chunk_size={args.chunk_size}, "
           f"overlap={overlap}, {len(chunks)} chunks\n")
 
     for qid in args.questions:
