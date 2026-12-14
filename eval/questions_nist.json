@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "question": "Does the CSF prescribe how an organization has to achieve its cybersecurity outcomes?",
+    "answer": "No. It describes desirable outcomes but does not prescribe the outcomes or how to achieve them.",
+    "source": "This document describes what desirable outcomes an organization can aspire to achieve. It does not prescribe outcomes nor how they may be achieved.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 5,
+    "page_label": "1",
+    "type": "prose, two sentences",
+    "note": "Plain prose on a clean page. The answer needs both sentences."
+  },
+  {
+    "id": 2,
+    "question": "What does outcome GV.OC-01 say?",
+    "answer": "The organizational mission is understood and informs cybersecurity risk management.",
+    "source": "GV.OC-01: The organizational mission is understood and informs cybersecurity risk management",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 20,
+    "page_label": "16",
+    "type": "structured list item, exact identifier",
+    "note": "Keyword-like question: the identifier GV.OC-01 matters more than the meaning."
+  },
+  {
+    "id": 3,
+    "question": "Which category identifier belongs to Risk Management Strategy?",
+    "answer": "GV.RM.",
+    "source": "Risk Management Strategy GV.RM",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 19,
+    "page_label": "15",
+    "type": "table",
+    "note": "The source is two table cells that the parser puts on separate lines. Whitespace is collapsed before matching."
+  },
+  {
+    "id": 4,
+    "question": "How can an organization describe its current or target cybersecurity posture with the CSF?",
+    "answer": "With CSF Organizational Profiles, expressed in terms of the CSF Core's outcomes.",
+    "source": "CSF Organizational Profiles, which are a mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF Core’s outcomes.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 5,
+    "page_label": "1",
+    "type": "paraphrase",
+    "note": "The question never uses the word 'Profile'. Tests meaning, not keywords."
+  },
+  {
+    "id": 5,
+    "question": "How should legal and regulatory requirements about cybersecurity, including privacy, be treated according to the CSF?",
+    "answer": "They should be understood and managed (outcome GV.OC-03).",
+    "source": "Legal, regulatory, and contractual requirements regarding cybersecurity — including privacy and civil liberties obligations — are understood and managed",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 20,
+    "page_label": "16",
+    "type": "paraphrase, long sentence with dashes",
+    "note": "Question never mentions 'GV.OC-03' or 'contractual'."
+  },
+  {
+    "id": 6,
+    "question": "What fine does an organization pay if it does not implement the CSF?",
+    "answer": "Not answerable from the document. The model should say it doesn't know.",
+    "source": null,
+    "file": null,
+    "page_index": null,
+    "page_label": null,
+    "type": "negative",
+    "note": "Hard negative: the CSF text mentions that it may be adopted voluntarily and through governmental mandates, but says nothing about fines."
+  }
+]
