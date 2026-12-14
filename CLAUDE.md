@@ -43,16 +43,17 @@ documents, with sources (file, page).
 - [x] Stage 0: embeddings and cosine similarity (`experiments/`)
 - [x] Stage 1: single-file RAG with Claude (`stage1/rag.py`)
 - [x] Stage 2: chunking experiments (size, overlap, paragraph-based splitting)
-- [ ] Stage 3: real PDFs, parsing, metadata (file, page) for citations
+- [x] Stage 3: real PDFs, parsing, metadata (file, page) for citations
 - [ ] Stage 4: vector database (Qdrant), approximate vs exact search
 - [ ] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [ ] Stage 6: evaluation (question set in `eval/`, recall@k, Ragas)
 - [ ] Stage 7: app layer (FastAPI, streaming, Streamlit UI, Docker)
 
-Next up: stage 3. Load real PDFs with PyMuPDF, keep (file, page) metadata on
-every chunk for citations, and retest chunking on messy real text (the sample
-doc was a best case). Extend `eval/questions.json` with questions for the new
-documents; Stage 2 findings are in README.md.
+Next up: stage 4. Put the chunk vectors into Qdrant and compare exact search
+with approximate search (speed, recall, memory). Keep `eval/questions_nist.json`
+as the yardstick. Known open problems from stage 3 (see README.md): exact
+identifiers like `GV.OC-01` are matched poorly by embeddings (stage 5, BM25),
+ranking misses (stage 5, reranking), and flattened tables.
 
 ## Project structure
 
@@ -60,8 +61,9 @@ documents; Stage 2 findings are in README.md.
 experiments/   small standalone scripts (stage 0)
 stage1/        rag.py, the single-file RAG pipeline
 stage2/        compare_chunks.py, chunk size comparison (recall@k)
-sample_docs/   plain-text documents used for testing (public texts only)
-eval/          evaluation questions (from stage 2 onward)
+stage3/        PDF pipeline: extract, clean, chunk, compare, inspect, rag_pdf.py
+sample_docs/   test documents: sample.txt and the NIST CSF 2.0 PDF (public texts only)
+eval/          questions.json (for sample.txt), questions_nist.json (for the PDF)
 README.md      overview, progress checklist, and experiment findings
 ```
 

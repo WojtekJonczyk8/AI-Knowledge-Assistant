@@ -99,3 +99,64 @@ One chunk per paragraph (split on newlines), no overlap.
 - Caveat: `sample.txt` is the best case (one clean topic per paragraph, no layout
   noise). Real PDFs have headers, mid-sentence line breaks and very long or short
   paragraphs, so retest in Stage 3.
+
+## Stage 3
+Real PDF: NIST Cybersecurity Framework 2.0 (32 pages, `sample_docs/NIST.CSWP.29.pdf`),
+parsed with PyMuPDF. Scripts are in `stage3/` (run from the project root, in this
+order): `extract_pages.py`, `chunk_pages.py`, `clean_pages.py`, `sentence_chunks.py`,
+`compare_retrieval.py`, `inspect_retrieval.py`, `rag_pdf.py`. Questions:
+`eval/questions_nist.json` (5 answerable + 1 negative, each with file and page),
+checked against the PDF by `check_questions.py`. Small exploration scripts are in
+`experiments/03_*` and `experiments/04_*`.
+
+**Parsing**
+- PyMuPDF returns visual lines, so sentences have hard line breaks in the middle.
+  Matching a `source` against text needs whitespace collapsed first.
+- The PDF defines no page labels. The printed page number exists only as text:
+  roman numerals in the front matter (i-iv), then 1-27. File index = label + 4 in the body.
+  Each record keeps both `page_index` (for the machine) and `page_label` (for citations).
+- A running header (3 lines) repeats on every body page. It is detected automatically
+  as "lines near the top of at least half the pages".
+- Tables come out one cell per line, with structure lost (table pages have 67-93
+  lines against 25-47 on normal pages).
+
+**Retrieval, strict recall@3 at chunk size 200 / 500 / 1000 (MiniLM, 20% overlap)**
+
+| setup | strict@3 |
+|---|---|
+| raw text, fixed-size chunks (baseline) | 0.40 / 0.20 / 0.40 |
+| header and page number removed, fixed-size | 0.20 / 0.00 / 0.20 |
+| header removed, sentence-aware chunks | 0.40 / 0.40 / 0.40 |
+
+- The same method scored 0.75-1.00 on the Solar System text. The sample was a best case.
+- Removing the header did not help. It moves every chunk boundary, and with 5 questions
+  one flip is 0.20, so the effect is within noise.
+- Looking at the retrieved chunks (`inspect_retrieval.py`) showed two different problems:
+  - `GV.OC-01` ranked 19th. Other lists of outcomes (`ID.RA-06`, `RC.RP-06`) outscore it:
+    the embedding matches the shape of the text, not the exact identifier.
+  - The sentence for the paraphrase question was cut between two chunks. The overlap (100
+    chars) was shorter than the sentence (about 165).
+- Sentence-aware splitting keeps all 5 answers whole in some chunk at every size (fixed-size:
+  3, 4 and 5 of 5). After that, every remaining miss is a ranking problem, not a chunking one.
+- Limits of the splitter: whole-sentence overlap is often empty when the last sentence is
+  longer than the overlap budget; tables still fall back to word-boundary cuts; the bullet
+  rules are tuned to this PDF.
+
+**Citations (`rag_pdf.py`)**
+- Each chunk keeps `file` and `page_label`. The prompt labels every context block
+  `[NIST.CSWP.29.pdf, p. 16]`, and the model is told to cite by copying the label.
+  Labels are strings, so `p. iv` works too.
+- Checked on two questions only: the answerable one was answered with citations to p. 26 and
+  p. 1, and the made-up question ("what fine...") got "I don't know".
+- The check verifies that every cited label was in the prompt (catches invented pages). It does
+  not verify that the cited chunk supports the claim.
+- The top-1 chunk for that question was a glossary entry that also answers it, but the eval
+  counts only the p. 1 sentence. Strict recall can undercount valid retrieval, so an eval may
+  need several accepted sources per question.
+
+**Next**
+- Exact identifiers (`GV.OC-01`): hybrid search with BM25 (Stage 5).
+- Ranking misses: reranking, a larger k, query rewriting (Stage 5).
+- Tables: not solved. Rebuild rows from `find_tables()` or accept the limitation.
+- Eval: accept several sources per question, add more questions, check that citations support
+  the claim, for example with an LLM judge (Stage 6).
