@@ -160,3 +160,68 @@ checked against the PDF by `check_questions.py`. Small exploration scripts are i
 - Tables: not solved. Rebuild rows from `find_tables()` or accept the limitation.
 - Eval: accept several sources per question, add more questions, check that citations support
   the claim, for example with an LLM judge (Stage 6).
+
+## Stage 4
+
+Moved the chunk vectors from a NumPy array into Qdrant (Docker, `qdrant/qdrant`, data in
+`qdrant_storage/`) and compared exact search with approximate search (HNSW).
+
+**Loading (`load_chunks.py`)**
+- Same chunks as `rag_pdf.py` (cleaned, sentence-aware, 500 chars, overlap 100): 177 points in
+  the collection `nist_csf` (384 dims, cosine).
+- Each point is id + vector + payload (`file`, `page_index`, `page_label`, `chunk_index`, `text`).
+  The payload is what makes citations and filters possible without a separate lookup.
+- `indexed_vectors=0`: Qdrant builds HNSW only above a size threshold (`indexing_threshold`,
+  10000 KB). 177 vectors are about 265 KB, so at this size every search is exact.
+- Qdrant's embedded (local) mode only does exact search, so the Docker server is needed to
+  use HNSW at all.
+
+**Qdrant vs NumPy (`compare_with_numpy.py`)**
+- All 6 NIST questions give the same top-3 chunk ids in the same order. Scores differ by at
+  most about 1e-7 (float32 rounding). On this data Qdrant does the same brute-force search we
+  wrote ourselves; what it adds is storage, payloads, filters and, at scale, an index.
+
+**Payload filter (`filter_by_page.py`)**
+- A filter restricts the pool the search chooses from, and it is applied during the search, so
+  we still get k results.
+- Q2 (`GV.OC-01`): unfiltered, the answer is not in the top-3. Filtered to page 16 it is rank 2.
+  Scores do not change (the lookalike `GV.OC-04` on the same page still wins), only the
+  competition does.
+- Useful when the scope is known: one file among many, one user's documents (access control),
+  a date or version, a page the user picked. It does not improve ranking, and a wrong filter
+  fails silently: the search returns the best of whatever is left, however irrelevant.
+
+**Exact vs HNSW (`build_big_collection.py`, `benchmark_hnsw.py`)**
+- 177 chunks are too few to see a difference, so `nist_big` holds 100,000 vectors: noisy
+  copies of the 177 real ones (noise std 0.025 per dimension, mean cosine to the source chunk
+  0.90). Synthetic data: the comparison is valid, the absolute numbers are not those of a real
+  corpus.
+- 200 queries, top-10, defaults `m=16`, `ef_construct=100`. Index recall = share of the exact
+  top-10 that HNSW also returns.
+
+| setting | median ms | p95 ms | recall@10 |
+|---|---|---|---|
+| exact | 6.6 | 7.7 | 1.000 |
+| HNSW `hnsw_ef=10` | 1.9 | 2.7 | 0.894 |
+| HNSW `hnsw_ef=32` | 1.9 | 2.4 | 0.990 |
+| HNSW `hnsw_ef=64` | 2.0 | 2.5 | 0.998 |
+| HNSW `hnsw_ef=128` | 2.0 | 2.3 | 1.000 |
+| HNSW `hnsw_ef=256` | 2.3 | 2.7 | 1.000 |
+
+- HNSW is about 3.4x faster at 100k vectors. Exact search grows linearly with the collection,
+  HNSW roughly logarithmically, so the gap widens with size.
+- `hnsw_ef` is the query-time width of the graph search. At `ef = k` about 1 in 10 true
+  neighbours is missed; from `ef=32` recall is 99%, and latency barely moves, so a higher `ef`
+  is cheap here.
+- Memory: raw vectors 154 MB, the whole container about 410 MB (graph, process and the small
+  collection included). The index cost alone was not measured.
+- Caveats: one run on a laptop, latency includes a localhost gRPC round trip, and noisy copies
+  form easy clusters, so real embeddings may need a higher `ef`.
+- This is index recall (HNSW vs exact), not retrieval recall (vs the hand labels). Neither
+  Qdrant nor HNSW changes which chunks are semantically closest, so the stage 3 ranking misses
+  stay.
+
+**Next**
+- Exact identifiers and ranking misses are still open: BM25 and reranking (Stage 5).
+- Not done here: payload index on `page_label`, quantization, `on_disk` storage, measuring the
+  index memory separately.

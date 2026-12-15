@@ -33,9 +33,9 @@ documents, with sources (file, page).
 
 - Python in a virtual environment (`.venv`)
 - `sentence-transformers` with `all-MiniLM-L6-v2` for embeddings (English)
-- NumPy for similarity search (to be replaced by Qdrant in stage 4)
+- NumPy for similarity search in stages 1-3; Qdrant (Docker, `qdrant_storage/`) from stage 4
 - Anthropic API (Claude) for generation, key in `.env`
-- Planned: PyMuPDF / python-docx, Qdrant, rank-bm25, a cross-encoder reranker,
+- Planned: python-docx, rank-bm25, a cross-encoder reranker,
   Ragas, FastAPI, Streamlit, Docker Compose
 
 ## Learning plan and status
@@ -44,16 +44,18 @@ documents, with sources (file, page).
 - [x] Stage 1: single-file RAG with Claude (`stage1/rag.py`)
 - [x] Stage 2: chunking experiments (size, overlap, paragraph-based splitting)
 - [x] Stage 3: real PDFs, parsing, metadata (file, page) for citations
-- [ ] Stage 4: vector database (Qdrant), approximate vs exact search
+- [x] Stage 4: vector database (Qdrant), approximate vs exact search
 - [ ] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [ ] Stage 6: evaluation (question set in `eval/`, recall@k, Ragas)
 - [ ] Stage 7: app layer (FastAPI, streaming, Streamlit UI, Docker)
 
-Next up: stage 4. Put the chunk vectors into Qdrant and compare exact search
-with approximate search (speed, recall, memory). Keep `eval/questions_nist.json`
-as the yardstick. Known open problems from stage 3 (see README.md): exact
-identifiers like `GV.OC-01` are matched poorly by embeddings (stage 5, BM25),
-ranking misses (stage 5, reranking), and flattened tables.
+Next up: stage 5. Hybrid search (BM25 + vectors), reranking and query rewriting.
+Keep `eval/questions_nist.json` as the yardstick. Open problems (see README.md):
+exact identifiers like `GV.OC-01` are matched poorly by embeddings (BM25), ranking
+misses (reranking, larger k), and flattened tables. Qdrant is running in Docker
+(`docker start qdrant`); the collections `nist_csf` (177 chunks) and `nist_big`
+(100k synthetic vectors) are built by `stage4/load_chunks.py` and
+`stage4/build_big_collection.py`.
 
 ## Project structure
 
@@ -62,6 +64,7 @@ experiments/   small standalone scripts (stage 0)
 stage1/        rag.py, the single-file RAG pipeline
 stage2/        compare_chunks.py, chunk size comparison (recall@k)
 stage3/        PDF pipeline: extract, clean, chunk, compare, inspect, rag_pdf.py
+stage4/        Qdrant: load chunks, compare with NumPy, page filter, exact vs HNSW benchmark
 sample_docs/   test documents: sample.txt and the NIST CSF 2.0 PDF (public texts only)
 eval/          questions.json (for sample.txt), questions_nist.json (for the PDF)
 README.md      overview, progress checklist, and experiment findings
