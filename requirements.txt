@@ -13,7 +13,7 @@ pymupdf>=1.24,<2  # 2.x has no Intel Mac wheel (would compile from source)
 # python-docx>=1.1
  
 # Stage 4: vector database
-# qdrant-client>=1.9
+qdrant-client>=1.9
  
 # Stage 5: BM25 and reranking
 # rank-bm25>=0.2.2
