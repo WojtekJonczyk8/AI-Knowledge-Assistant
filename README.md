@@ -225,3 +225,115 @@ Moved the chunk vectors from a NumPy array into Qdrant (Docker, `qdrant/qdrant`,
 - Exact identifiers and ranking misses are still open: BM25 and reranking (Stage 5).
 - Not done here: payload index on `page_label`, quantization, `on_disk` storage, measuring the
   index memory separately.
+
+## Stage 5
+
+Goal: fix the two stage 3 retrieval problems, exact identifiers (`GV.OC-01` ranked 19th) and
+ranking misses. Tried BM25, hybrid search (RRF), a cross-encoder reranker, a section heading
+prefix and Claude query rewriting. Everything below is measured on the NIST PDF with
+`stage5/evaluate.py`, over 9 answerable questions, so one question is 0.11. Treat differences
+of one or two questions as noise.
+
+**Eval changes**
+- Added Q7-Q10 to `eval/questions_nist.json`: strong paraphrases that share almost no words
+  with their source ("potential client" for "prospective customers", "one-off" for "repeat
+  these steps"). Q1-Q6 had been written close to the source wording, which favours keyword
+  search.
+- Added `also_accepted`: extra sources that count as a correct answer. Inspecting the top
+  chunks showed that the labels undercounted: Q1 has the same statement in the Abstract, Q4 in
+  a definition and the glossary, and Q7 in the Preface (one word different). Each was checked
+  in the PDF. This is a measurement fix, not a retrieval gain: hybrid hit@1 went from 0.33 to
+  0.56 with no change to the search.
+- Dropped the table of contents (dot-leader lines) before chunking: 177 to 172 chunks. It had
+  taken a top-3 slot (Q9) but changed no hit@k.
+- Read the top candidates of Q5, Q8, Q9 and Q10 in full for more unlabeled answers; found none
+  that I would accept (Q5 has two partial ones, not added). So the remaining misses are real.
+
+**BM25 (`rank-bm25`) and tokenization**
+- BM25 scores a chunk by the question words it contains; rare words weigh more. Strong on exact
+  words, blind to synonyms.
+- Tokenization decides the result. Keeping `gv.oc-01` as one token still failed on Q2 at first:
+  in a 177-chunk corpus "what" and "does" have an IDF of about 3 (the identifier has 4.25), and
+  a chunk with those two filler words outscored the answer. A small stop-word list fixes it.
+
+**Results, all 9 questions (accepted labels, table of contents dropped, original question)**
+
+| method | hit@1 | hit@3 | hit@10 |
+|---|---|---|---|
+| vector (MiniLM) | 0.22 | 0.33 | 0.78 |
+| BM25 | 0.44 | 0.67 | 0.78 |
+| hybrid (RRF, k=60) | 0.56 | 0.67 | 0.78 |
+| hybrid + cross-encoder on top 30 | 0.44 | 0.67 | 0.78 |
+
+- Vector and BM25 fail in opposite places. Keyword-style Q1-Q5: BM25 hit@3 1.00, vector 0.40
+  (strict labels, the first comparison). Paraphrases Q7-Q10: vector is better (hit@10 0.75
+  against 0.50).
+- Hybrid (reciprocal rank fusion: `1/(60 + rank)` summed over both rankings) is a hedge, not a
+  winner. It ties the best single method at hit@10 and does best on the paraphrases at hit@3,
+  but equal weights let a bad vector rank drag a good BM25 hit down (Q1: BM25 rank 1, hybrid
+  rank 9 under the old labels). RRF rewards a chunk that is middling in both lists over one
+  that is excellent in one.
+- Reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`, hybrid top 30): no gain. It fixed Q5
+  (rank 9 to 2) and hurt Q9 (3 to 5) and Q2 (1 to 2). It can only reorder its pool, and Q7 and
+  Q8 are never in it. It also does not read identifier codes: for Q2 it put three chunks from
+  the same outcome list at the top, because one chunk holds several outcomes.
+
+**What the inspection showed**
+- Q7 and Q8 are vocabulary gaps: nothing valid shows up in any top 5. Vector search ranks the
+  PROTECT Function chunk first for "protects itself", BM25 finds generic chunks.
+- Q9 is right topic, wrong claim: chunks about "Categories" and "Subcategories" outrank the
+  sentence that says order and size do not imply priority.
+- Embeddings and BM25 cannot tell these apart; that needs a model that reads the claim.
+
+**Section heading prefix (`headings.py`, `--prefix heading`): not adopted**
+- Every chunk got a breadcrumb such as `3. Introduction to CSF Profiles and Tiers > 3.1. CSF
+  Profiles`, found from bold 12 pt lines, in front of the text that is embedded and indexed.
+- Under the old labels hybrid hit@3 rose from 0.56 to 0.78. Under the corrected labels it is
+  0.67 to 0.78, and the whole gain is Q5. Hybrid hit@1 fell from 0.56 to 0.33, Q8 got much
+  worse (rank 53 to 109). By question: hybrid better on 1, worse on 4. The first result was
+  mostly the label undercount, which is why an experiment has to be rerun after the yardstick
+  changes.
+
+**Query rewriting with Claude (`rewrite_queries.py`, `--query`)**
+- Two generic prompts (they say nothing about the corpus): `rewrite` (a search query in formal
+  vocabulary, identifiers kept) and `hyde` (a short passage that would answer the question).
+  Results are cached in `stage5/rewrites.json`, one sample each. Vector and BM25 search with
+  the new text; the reranker always reads the original question.
+
+| search text | method | hit@1 | hit@3 | hit@10 |
+|---|---|---|---|---|
+| original question | hybrid | 0.56 | 0.67 | 0.78 |
+| rewrite | hybrid | 0.67 | 0.89 | 0.89 |
+| rewrite | hybrid + rerank | 0.56 | 0.89 | 0.89 |
+| hypothetical passage | hybrid | 0.22 | 0.56 | 0.78 |
+| hypothetical passage | hybrid + rerank | 0.56 | 0.78 | 1.00 |
+| original + rewrite | hybrid | 0.67 | 0.78 | 0.89 |
+
+- The only change that moved the paraphrases: on Q7-Q10 hybrid hit@3 goes 0.50 to 0.75 (Q7 rank
+  34 to 1, Q9 3 to 1; BM25 finds Q10 at rank 1). The rewrite supplies the document's vocabulary
+  ("technology-neutral", "sector-agnostic").
+- Contamination: Claude knows the NIST CSF from training. Q5's rewrite names `GV.OC-03` and
+  Q2's passage quotes the `GV.OC-01` text, so Q1-Q5 are not evidence. Q7-Q10 are cleaner but
+  not clean ("technology-neutral" is the CSF's own phrase).
+- Failure mode: without a hint about the corpus the rewriter guesses the domain. Q8 became SOC
+  2 and ISO 27001, Q10's "profile" a software performance profile. A rewrite also dropped an
+  exact word in Q1 (BM25 rank 1 to 11), so keeping the original question next to the rewrite
+  is the safer default.
+- Not measured: latency and cost of one extra call per question, variation between regenerated
+  rewrites, the exact API cost.
+
+**Conclusions and limits**
+- On this small set BM25 and hybrid are about equal, the reranker does not earn its cost, and
+  the heading prefix did nothing reliable. Rewriting is promising but untested on a fair
+  question set.
+- Q8 is unsolved by every method except hypothetical passage plus reranker (rank 9).
+- 9 questions, several variants compared and the best read off, labels corrected after seeing
+  failures: confirm nothing here without new questions (Stage 6).
+
+**Next**
+- Stage 6: a larger question set written before looking at results, ideally on a document the
+  model has not seen (the contamination above), several accepted sources per question, recall@k
+  and an LLM judge.
+- Untried: document expansion (Claude writes questions each chunk answers, indexed with the
+  chunk), one chunk per outcome in Appendix A for exact identifiers, a corpus description in the
+  rewrite prompt, query rewriting cost and latency.
