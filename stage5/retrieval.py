@@ -45,14 +45,42 @@ def rrf(rankings, n_chunks):
     return fused
 
 
-def load_index():
+def drop_dot_leaders(pages):
+    """Remove table-of-contents style lines ("Overview ........ 1"). A page left with almost
+    nothing after that (the TOC page itself) is dropped entirely."""
+    kept = []
+    for page in pages:
+        lines = page["text"].split("\n")
+        text = "\n".join(line for line in lines if not re.search(r"\.{4,}", line))
+        if text != page["text"] and len(normalize(text)) < 80:
+            continue
+        kept.append({**page, "text": text})
+    return kept
+
+
+def load_index(drop_toc=False):
     """Chunks (cleaned, sentence-aware, 500/100), normalized texts, embeddings, BM25 index, model."""
-    chunks = chunk_pages_by_sentence(clean_pages(extract_pages(PDF)), 500, 100)
+    pages = clean_pages(extract_pages(PDF))
+    if drop_toc:
+        pages = drop_dot_leaders(pages)
+    chunks = chunk_pages_by_sentence(pages, 500, 100)
     normalized = [normalize(c["text"]) for c in chunks]
     model = SentenceTransformer("all-MiniLM-L6-v2")
     vectors = model.encode([c["text"] for c in chunks], normalize_embeddings=True)
     bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
     return chunks, normalized, vectors, bm25, model
+
+
+def accepted_sources(question, accepted=True):
+    """Normalized source texts that count as a correct answer for this question."""
+    sources = [question["source"]]
+    if accepted:
+        sources += [a["source"] for a in question.get("also_accepted", [])]
+    return [normalize(s) for s in sources]
+
+
+def is_answer(normalized_chunk, sources):
+    return any(s in normalized_chunk for s in sources)
 
 
 def answerable_questions():
