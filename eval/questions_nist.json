@@ -64,5 +64,49 @@
     "page_label": null,
     "type": "negative",
     "note": "Hard negative: the CSF text mentions that it may be adopted voluntarily and through governmental mandates, but says nothing about fines."
+  },
+  {
+    "id": 7,
+    "question": "Why can a hospital and a bank in different countries both use the same set of goals?",
+    "answer": "Because the outcomes are neutral with respect to sector, country and technology, so each organization can adapt them to its own risks, technologies and mission.",
+    "source": "Because the outcomes are sector-, country-, and technology-neutral, they provide an organization with the flexibility needed to address its unique risks, technologies, and mission considerations.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 5,
+    "page_label": "1",
+    "type": "strong paraphrase",
+    "note": "No shared content words with the source except 'outcomes' (the question says 'goals'). Hospital, bank and countries are examples of sector and country."
+  },
+  {
+    "id": 8,
+    "question": "How could a company show a potential client how well it protects itself today?",
+    "answer": "By using its Current Profile to document and communicate its cybersecurity capabilities and known improvement opportunities to external stakeholders such as business partners or prospective customers.",
+    "source": "For example, a Current Profile can be used to document and communicate the organization’s cybersecurity capabilities and known opportunities for improvement with external stakeholders, such as business partners or prospective customers.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 11,
+    "page_label": "7",
+    "type": "strong paraphrase",
+    "note": "'potential client' = 'prospective customers', 'protects itself today' = 'current ... cybersecurity capabilities'."
+  },
+  {
+    "id": 9,
+    "question": "Should I start with the category that has the most items in it?",
+    "answer": "No. The order and size of Functions, Categories and Subcategories in the Core does not imply the sequence or importance of achieving them.",
+    "source": "Additionally, the order and size of Functions, Categories, and Subcategories in the Core does not imply the sequence or importance of achieving them.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 7,
+    "page_label": "3",
+    "type": "strong paraphrase",
+    "note": "'start with ... most items' = 'sequence or importance ... size'. Shares only the word 'category'."
+  },
+  {
+    "id": 10,
+    "question": "Is building one of these profiles a one-off exercise?",
+    "answer": "No. Because continual improvement matters, an organization can repeat the steps as often as needed.",
+    "source": "Given the importance of continual improvement, an organization can repeat these steps as often as needed.",
+    "file": "NIST.CSWP.29.pdf",
+    "page_index": 11,
+    "page_label": "7",
+    "type": "strong paraphrase",
+    "note": "'one-off' vs 'repeat these steps as often as needed'. Shares no content words with the source."
   }
 ]
