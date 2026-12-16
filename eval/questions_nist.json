@@ -4,6 +4,13 @@
     "question": "Does the CSF prescribe how an organization has to achieve its cybersecurity outcomes?",
     "answer": "No. It describes desirable outcomes but does not prescribe the outcomes or how to achieve them.",
     "source": "This document describes what desirable outcomes an organization can aspire to achieve. It does not prescribe outcomes nor how they may be achieved.",
+    "also_accepted": [
+      {
+        "source": "The CSF does not prescribe how outcomes should be achieved.",
+        "page_index": 1,
+        "page_label": "i"
+      }
+    ],
     "file": "NIST.CSWP.29.pdf",
     "page_index": 5,
     "page_label": "1",
@@ -37,6 +44,18 @@
     "question": "How can an organization describe its current or target cybersecurity posture with the CSF?",
     "answer": "With CSF Organizational Profiles, expressed in terms of the CSF Core's outcomes.",
     "source": "CSF Organizational Profiles, which are a mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF Core’s outcomes.",
+    "also_accepted": [
+      {
+        "source": "A CSF Organizational Profile describes an organization’s current and/or target cybersecurity posture in terms of the Core’s outcomes.",
+        "page_index": 10,
+        "page_label": "6"
+      },
+      {
+        "source": "CSF Organizational Profile A mechanism for describing an organization’s current and/or target cybersecurity posture in terms of the CSF Core’s outcomes.",
+        "page_index": 30,
+        "page_label": "26"
+      }
+    ],
     "file": "NIST.CSWP.29.pdf",
     "page_index": 5,
     "page_label": "1",
@@ -70,6 +89,13 @@
     "question": "Why can a hospital and a bank in different countries both use the same set of goals?",
     "answer": "Because the outcomes are neutral with respect to sector, country and technology, so each organization can adapt them to its own risks, technologies and mission.",
     "source": "Because the outcomes are sector-, country-, and technology-neutral, they provide an organization with the flexibility needed to address its unique risks, technologies, and mission considerations.",
+    "also_accepted": [
+      {
+        "source": "Because these outcomes are sector-, country-, and technology-neutral, they provide an organization with the flexibility needed to address their unique risks, technologies, and mission considerations.",
+        "page_index": 4,
+        "page_label": "iv"
+      }
+    ],
     "file": "NIST.CSWP.29.pdf",
     "page_index": 5,
     "page_label": "1",
