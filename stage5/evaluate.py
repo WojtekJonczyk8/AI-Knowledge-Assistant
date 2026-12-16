@@ -4,6 +4,9 @@
                              accepted: `source` plus every entry of `also_accepted`
   --toc keep|drop            drop: remove table-of-contents (dot leader) lines before chunking
   --prefix none|heading      heading: put the section breadcrumb in front of the embedded/indexed text
+  --query original|rewrite|hyde|original+rewrite
+                             what to search with: the question, or its Claude rewrite from
+                             stage5/rewrites.json (the reranker always reads the original question)
 
 Rank of the answer chunk (1 = best; "-" = none found / not in the rerank pool) for vector,
 BM25, hybrid (RRF) and hybrid + cross-encoder rerank of the top 30, plus hit@1/3/10 for the
@@ -12,6 +15,7 @@ keyword-style questions (Q1-Q5), the paraphrases (Q7-Q10) and all.
 Run from the project root:  python stage5/evaluate.py [--labels accepted] [--toc drop] [--prefix heading]
 """
 import argparse
+import json
 
 import numpy as np
 from sentence_transformers import CrossEncoder
@@ -24,19 +28,32 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--labels", choices=["strict", "accepted"], default="strict")
 parser.add_argument("--toc", choices=["keep", "drop"], default="keep")
 parser.add_argument("--prefix", choices=["none", "heading"], default="none")
+parser.add_argument("--query", choices=["original", "rewrite", "hyde", "original+rewrite"], default="original")
 args = parser.parse_args()
 
 chunks, normalized, vectors, bm25, model = load_index(drop_toc=args.toc == "drop", prefix=args.prefix == "heading")
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 questions = answerable_questions()
-print(f"labels={args.labels}, toc={args.toc}, prefix={args.prefix}, {len(chunks)} chunks\n")
+rewrites = json.load(open("stage5/rewrites.json", encoding="utf-8")) if args.query != "original" else {}
+print(f"labels={args.labels}, toc={args.toc}, prefix={args.prefix}, query={args.query}, {len(chunks)} chunks\n")
+
+
+def search_text(q):
+    """The text used to search (vector and BM25). The reranker always gets the original question."""
+    if args.query == "original":
+        return q["question"]
+    entry = rewrites[str(q["id"])]
+    if args.query == "original+rewrite":
+        return q["question"] + " " + entry["rewrite"]
+    return entry[args.query]
+
 
 methods = ["vector", "bm25", "hybrid", "rerank30"]
 ranks = {m: [] for m in methods}
 for q in questions:
     sources = accepted_sources(q, accepted=args.labels == "accepted")
-    vec_order = ranking(vectors @ model.encode(q["question"], normalize_embeddings=True))
-    bm_scores = bm25.get_scores(tokenize(q["question"]))
+    vec_order = ranking(vectors @ model.encode(search_text(q), normalize_embeddings=True))
+    bm_scores = bm25.get_scores(tokenize(search_text(q)))
     hybrid_order = ranking(rrf([vec_order, ranking(bm_scores, only_positive=True)], len(chunks)))
     pool = hybrid_order[:POOL]
     ce = reranker.predict([(q["question"], chunks[i]["index_text"]) for i in pool])
