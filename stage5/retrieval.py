@@ -16,6 +16,7 @@ from check_questions import normalize  # noqa: E402
 from clean_pages import clean_pages  # noqa: E402
 from extract_pages import extract_pages  # noqa: E402
 from sentence_chunks import chunk_pages_by_sentence  # noqa: E402
+from headings import add_context, find_headings  # noqa: E402
 
 PDF = "sample_docs/NIST.CSWP.29.pdf"
 RRF_K = 60
@@ -58,16 +59,28 @@ def drop_dot_leaders(pages):
     return kept
 
 
-def load_index(drop_toc=False):
-    """Chunks (cleaned, sentence-aware, 500/100), normalized texts, embeddings, BM25 index, model."""
+def load_index(drop_toc=False, prefix=False):
+    """Chunks (cleaned, sentence-aware, 500/100), normalized texts, embeddings, BM25 index, model.
+
+    prefix=True: a section breadcrumb is put in front of the text that is embedded and indexed.
+    Every chunk gets "index_text" (what was embedded/indexed); `normalized` and chunk["text"]
+    stay the ORIGINAL text, which is what the answer rule checks.
+    """
     pages = clean_pages(extract_pages(PDF))
     if drop_toc:
         pages = drop_dot_leaders(pages)
     chunks = chunk_pages_by_sentence(pages, 500, 100)
     normalized = [normalize(c["text"]) for c in chunks]
+    if prefix:
+        contexts = add_context(chunks, pages, find_headings(PDF))
+        texts = [f"{ctx}\n{c['text']}" if ctx else c["text"] for c, ctx in zip(chunks, contexts)]
+    else:
+        texts = [c["text"] for c in chunks]
+    for c, t in zip(chunks, texts):
+        c["index_text"] = t
     model = SentenceTransformer("all-MiniLM-L6-v2")
-    vectors = model.encode([c["text"] for c in chunks], normalize_embeddings=True)
-    bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
+    vectors = model.encode(texts, normalize_embeddings=True)
+    bm25 = BM25Okapi([tokenize(t) for t in texts])
     return chunks, normalized, vectors, bm25, model
 
 
