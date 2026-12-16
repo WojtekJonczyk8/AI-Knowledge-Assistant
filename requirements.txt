@@ -16,7 +16,7 @@ pymupdf>=1.24,<2  # 2.x has no Intel Mac wheel (would compile from source)
 qdrant-client>=1.9
  
 # Stage 5: BM25 and reranking
-# rank-bm25>=0.2.2
+rank-bm25>=0.2.2
  
 # Stage 6: evaluation
 # ragas>=0.2
