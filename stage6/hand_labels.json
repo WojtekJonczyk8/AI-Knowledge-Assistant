@@ -206,7 +206,7 @@
     "rerank:24": {
       "label": "wrong",
       "should_abstain": false,
-      "borderline": "same as vector:24"
+      "borderline": "opens with a confident 'GAO's summary is...' built from the Highlights page (challenges, deficiencies), never states the 'minimal progress' assessment, then closes with a line saying the context lacks detail on progress: a mix of answer and abstain"
     },
     "rerank:25": {
       "label": "correct",
@@ -335,7 +335,7 @@
     "vector:24": {
       "label": "wrong",
       "should_abstain": false,
-      "borderline": "answers with DOD's general 'challenges' from the Highlights page; never states the 'minimal progress' assessment, and does not say the answer is missing"
+      "borderline": "opens with a confident 'GAO's summary is...' built from the Highlights page (challenges, deficiencies), never states the 'minimal progress' assessment, then closes with a line saying the context lacks detail on progress: a mix of answer and abstain"
     },
     "vector:25": {
       "label": "correct",

@@ -340,5 +340,179 @@
     "supported": true,
     "reason": "The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context.",
     "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context.\"}"
+  },
+  "vector:3": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states more than $1.9 trillion life-cycle cost, matching the reference, and the claims are supported by the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states more than $1.9 trillion life-cycle cost, matching the reference, and the claims are supported by the context.\"}"
+  },
+  "vector:6": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states data may be more than 3 months old because contractors provide it quarterly, matching the reference and the context on p. 10.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states data may be more than 3 months old because contractors provide it quarterly, matching the reference and the context on p. 10.\"}"
+  },
+  "vector:9": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states that a disapproved rating means the system does not comply with contract requirements, matching the reference, and the extra detail about DCMA's review is in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states that a disapproved rating means the system does not comply with contract requirements, matching the reference, and the extra detail about DCMA's review is in the context.\"}"
+  },
+  "vector:12": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the March 2027 target and the June 2026 early-planning detail, both of which appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the March 2027 target and the June 2026 early-planning detail, both of which appear in the context.\"}"
+  },
+  "vector:15": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states 57 reported loss cases as of April 2026, matching the reference and the page 17 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states 57 reported loss cases as of April 2026, matching the reference and the page 17 context.\"}"
+  },
+  "vector:18": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the deemed cost method, matching the reference, and its added details are all supported by the context blocks.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the deemed cost method, matching the reference, and its added details are all supported by the context blocks.\"}"
+  },
+  "vector:21": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference (access paid based on projected use from aircraft owned and planned flight hours) and all claims appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference (access paid based on projected use from aircraft owned and planned flight hours) and all claims appear in the context.\"}"
+  },
+  "vector:24": {
+    "label": "wrong",
+    "supported": true,
+    "reason": "The reference says GAO found minimal progress in attaining and maintaining accountability; the answer instead describes continuing challenges and deficiencies and says the context lacks GAO's findings on progress, so it never states the key fact. All of its claims are quoted from the context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":true,\"reason\":\"The reference says GAO found minimal progress in attaining and maintaining accountability; the answer instead describes continuing challenges and deficiencies and says the context lacks GAO's findings on progress, so it never states the key fact. All of its claims are quoted from the context.\"}"
+  },
+  "vector:27": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context lacks the per-aircraft cost, which is correct since the reference is NONE, and the extra figures it cites ($1.9 trillion, $542 billion, $1.4 trillion, 26 million parts, $31 billion) all appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context lacks the per-aircraft cost, which is correct since the reference is NONE, and the extra figures it cites ($1.9 trillion, $542 billion, $1.4 trillion, 26 million parts, $31 billion) all appear in the context.\"}"
+  },
+  "vector:30": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states 29 percent, matching the reference, and the extra detail about 43 percent NSNs is in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states 29 percent, matching the reference, and the extra detail about 43 percent NSNs is in the context.\"}"
+  },
+  "rerank:3": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the >$1.9 trillion life-cycle estimate, and the $542 billion acquisition, $1.4 trillion operations and support, and 2088 end date all appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the >$1.9 trillion life-cycle estimate, and the $542 billion acquisition, $1.4 trillion operations and support, and 2088 end date all appear in the context.\"}"
+  },
+  "rerank:6": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says the data may be more than 3 months old because prime contractors provide it quarterly, matching the reference and the context on p. 10.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says the data may be more than 3 months old because prime contractors provide it quarterly, matching the reference and the context on p. 10.\"}"
+  },
+  "rerank:9": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states that a disapproved rating means the system does not comply with contract requirements, and the added details about the F-35 case appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states that a disapproved rating means the system does not comply with contract requirements, and the added details about the F-35 case appear in the context.\"}"
+  },
+  "rerank:12": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives the March 2027 target completion date, matching the reference, and the added detail about June 2026 and the early planning stage is stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives the March 2027 target completion date, matching the reference, and the added detail about June 2026 and the early planning stage is stated in the context.\"}"
+  },
+  "rerank:15": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states 57 reported loss cases as of April 2026, matching the reference and the context on p. 17.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states 57 reported loss cases as of April 2026, matching the reference and the context on p. 17.\"}"
+  },
+  "rerank:18": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the deemed cost method for valuing parts with missing or erroneous cost information, and every claim appears in the context blocks.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the deemed cost method for valuing parts with missing or erroneous cost information, and every claim appears in the context blocks.\"}"
+  },
+  "rerank:21": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference (pay for access based on projected use from aircraft owned and planned flight hours) and is directly stated in the p. 4 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference (pay for access based on projected use from aircraft owned and planned flight hours) and is directly stated in the p. 4 context.\"}"
+  },
+  "rerank:24": {
+    "label": "wrong",
+    "supported": true,
+    "reason": "The answer describes ongoing challenges and deficiencies but never says GAO found 'minimal progress'; it also says the context lacks progress details, so it misses the reference's key fact.",
+    "reply": "{\"label\":\"wrong\",\"supported\":true,\"reason\":\"The answer describes ongoing challenges and deficiencies but never says GAO found 'minimal progress'; it also says the context lacks progress details, so it misses the reference's key fact.\",\"supported\":true}\n\nCorrection to the format above, final JSON:\n\n{\"label\":\"wrong\",\"supported\":true,\"reason\":\"It lists ongoing challenges and deficiencies but does not state GAO's summary of minimal progress, and it says progress details are not in the context.\"}"
+  },
+  "rerank:27": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context lacks the per-unit cost, which is correct for a NONE reference, and the program cost figures it cites appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context lacks the per-unit cost, which is correct for a NONE reference, and the program cost figures it cites appear in the context.\"}"
+  },
+  "rerank:30": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states 29 percent, matching the reference, and the added 43 percent NSN and data-quality detail is in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states 29 percent, matching the reference, and the added 43 percent NSN and data-quality detail is in the context.\"}"
+  },
+  "oracle:3": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states more than $1.9 trillion over the life cycle, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states more than $1.9 trillion over the life cycle, matching the reference and the context.\"}"
+  },
+  "oracle:6": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states data may be more than 3 months old due to quarterly contractor CDRL provision, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states data may be more than 3 months old due to quarterly contractor CDRL provision, matching the reference and the context.\"}"
+  },
+  "oracle:9": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states that a disapproved rating means the system does not comply with contract requirements, matching the reference, and the added details about DCMA and the FY2025 inventory are in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states that a disapproved rating means the system does not comply with contract requirements, matching the reference, and the added details about DCMA and the FY2025 inventory are in the context.\"}"
+  },
+  "oracle:12": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives the March 2027 target completion date, and both it and the June 2026 early-stage detail appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives the March 2027 target completion date, and both it and the June 2026 early-stage detail appear in the context.\"}"
+  },
+  "oracle:15": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives 57 reported loss cases as of April 2026, matching the reference and the context, and its caveat about 'this spreadsheet' is accurate.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives 57 reported loss cases as of April 2026, matching the reference and the context, and its caveat about 'this spreadsheet' is accurate.\"}"
+  },
+  "oracle:18": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the deemed cost method, matching the reference, and all claims appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the deemed cost method, matching the reference, and all claims appear in the context.\"}"
+  },
+  "oracle:21": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference (pay for access based on projected use, estimated from aircraft owned and planned flight hours) and every claim appears in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference (pay for access based on projected use, estimated from aircraft owned and planned flight hours) and every claim appears in the context.\"}"
+  },
+  "oracle:24": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states minimal progress in attaining and maintaining accountability for F-35 parts, and its added details match the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states minimal progress in attaining and maintaining accountability for F-35 parts, and its added details match the context.\"}"
+  },
+  "oracle:30": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states 29 percent, matching the reference, and the context block says the same.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states 29 percent, matching the reference, and the context block says the same.\"}"
   }
 }
