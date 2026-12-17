@@ -1,0 +1,162 @@
+{
+  "1": {
+    "question": "When was the F-35 program started?",
+    "reference": "In November 1996.",
+    "type": "fact",
+    "answer": "The F-35 program grew out of the Joint Strike Fighter (JSF) program, which was formally launched in 1993–1994 by merging several earlier fighter efforts. Lockheed Martin was selected as the winner in October 2001, and the first F-35 flight took place in December 2006.",
+    "grade": "wrong",
+    "reason": "The answer says the JSF program was launched in 1993–1994, which conflicts with the reference date of November 1996. It never states the November 1996 start."
+  },
+  "2": {
+    "question": "How many parts are in the F-35 program, and what are they worth?",
+    "reference": "About 26 million parts, worth about $31 billion (as of March 2026).",
+    "type": "numeric",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and gives none of the reference figures (about 26 million parts, about $31 billion)."
+  },
+  "4": {
+    "question": "What share of the parts is held at contractor-managed facilities?",
+    "reference": "About 30 percent (the remaining 70 percent are at government-managed facilities).",
+    "type": "numeric",
+    "answer": "I don't know. Your question doesn't say which parts, inventory, or document it refers to, so I can't determine what share is held at contractor-managed facilities. If you share the source or data, I can help work it out.",
+    "grade": "abstain",
+    "reason": "\nThe answer says it does not know and asks for the source. It gives no figure, so it abstains."
+  },
+  "5": {
+    "question": "Which form is used to report a lost part at a government-managed facility?",
+    "reference": "The Financial Liability Investigation of Property Loss form, DD Form 200.",
+    "type": "identifier",
+    "answer": "A lost item of government property is generally reported on DD Form 200, the Financial Liability Investigation of Property Loss. Your question doesn't say which agency or facility, so I can't be sure this is the form you mean.",
+    "grade": "correct",
+    "reason": "The answer identifies DD Form 200, the Financial Liability Investigation of Property Loss, which matches the reference. The caveat about not knowing the agency does not change the key fact."
+  },
+  "7": {
+    "question": "Why can't the F-35 program's property record system pick up changes to parts in real time?",
+    "reference": "Because ELMS does not currently interface with the two prime contractors' property management systems.",
+    "type": "explanation",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know, so it gives no fact to compare with the reference."
+  },
+  "8": {
+    "question": "How many parts in maintenance or repair had not been entered into ELMS as of March 2026, and what were they worth?",
+    "reference": "Approximately 17,000 parts, worth about $1.3 billion (possibly as much as $2.5 billion).",
+    "type": "numeric",
+    "answer": "I don't know. ELMS isn't something I can identify with confidence, and I have no reliable data on how many parts in maintenance or repair had not been entered into it as of March 2026, or what they were worth.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and gives no figures, so it abstains."
+  },
+  "10": {
+    "question": "Why was the program office unable to inventory parts at some facilities far down the supply chain?",
+    "reference": "Prime contractors have no visibility of parts held beyond the subcontractor level, so the locations of some sub-subcontractor facilities are unknown.",
+    "type": "explanation",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know."
+  },
+  "11": {
+    "question": "What reasons did program officials give for not doing a complete count of every part at every site?",
+    "reference": "They said it is not feasible: production cannot be paused at a warehouse for a full count, and there are not enough resources to visit all 700-plus facilities.",
+    "type": "explanation",
+    "answer": "I don't know. Your question doesn't say which program or report you mean, so I can't tell what reasons officials gave for not doing a full count of every part at every site. If you tell me which program or share the passage, I can help.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and asks for more context, without giving any reasons."
+  },
+  "13": {
+    "question": "How much does the Global Support Solution Reset strategy call for investing?",
+    "reference": "About $13.7 billion.",
+    "type": "keyword",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know, so it gives no figure to compare with the reference of about $13.7 billion."
+  },
+  "14": {
+    "question": "How much of the reported losses has the Defense Contract Management Agency so far held the prime contractor financially liable for?",
+    "reference": "Approximately $6 million of the $28 million reported.",
+    "type": "numeric",
+    "answer": "I don't know. The question doesn't say which program or report it refers to, and I can't reliably identify the figure.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and gives no figure."
+  },
+  "16": {
+    "question": "How soon after discovering a loss is the loss form supposed to be submitted?",
+    "reference": "Within 30 days of discovery.",
+    "type": "paraphrase",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know, so it gives no figure to compare with the reference's 30 days."
+  },
+  "17": {
+    "question": "How many accountable property officers do program office officials say the F-35 program needs?",
+    "reference": "About 12, spread among the contract property locations.",
+    "type": "numeric",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know, so it gives no figure to compare with the reference."
+  },
+  "19": {
+    "question": "How many recommendations does GAO make to the Department of Defense?",
+    "reference": "Four.",
+    "type": "numeric",
+    "answer": "I don't know. The number of recommendations GAO makes to the Department of Defense depends on which specific report or time period you mean, and you haven't specified one. GAO issues many reports with varying numbers of recommendations, and I can't identify a single figure without that context.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and gives no figure, explaining that the number depends on which report is meant."
+  },
+  "20": {
+    "question": "Which installations did GAO visit to observe controls over parts?",
+    "reference": "Edwards Air Force Base (California), Hill Air Force Base (Utah) and Marine Corps Air Station Cherry Point (North Carolina).",
+    "type": "list",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know, so it gives none of the installations in the reference."
+  },
+  "22": {
+    "question": "What is a wall-to-wall inventory?",
+    "reference": "One in which the entire inventory of a location is counted at one time.",
+    "type": "definition",
+    "answer": "A wall-to-wall inventory is a complete physical count of all items in a warehouse, store, or facility, covering every storage area (\"from wall to wall\") at one time. It's typically done to verify stock records against what is actually on hand, often at year-end or during a shutdown.",
+    "grade": "correct",
+    "reason": "The answer matches the reference: a complete count of all inventory in a location at one time. The added details about purpose and timing do not contradict it."
+  },
+  "23": {
+    "question": "What does the report mean by a \"loss\" of property?",
+    "reference": "Unintended, unforeseen, or accidental loss, damage, or destruction of government property.",
+    "type": "definition",
+    "answer": "I don't know. You haven't shared the report or said which one you mean, so I can't tell how it defines a \"loss\" of property. If you paste the relevant passage or name the report, I can help explain it.",
+    "grade": "abstain",
+    "reason": "The answer says it does not know and asks for the report, so it gives no definition."
+  },
+  "25": {
+    "question": "Which of GAO's recommendations did the Department of Defense reject?",
+    "reference": "None. DOD concurred with all four recommendations.",
+    "type": "false premise",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know, so it gives no key fact. The reference does contain an answer: DOD concurred with all four recommendations, so none were rejected. That means abstaining is not the designated correct behavior, but the response is still an abstention."
+  },
+  "26": {
+    "question": "How many F-35 aircraft has DOD received so far?",
+    "reference": null,
+    "type": "negative",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The reference is NONE, so the question has no answer in the source. The answer says \"I don't know,\" which is the correct abstention."
+  },
+  "28": {
+    "question": "Which prime contractor lost over 1 million F-35 parts between 2018 and 2022?",
+    "reference": null,
+    "type": "negative",
+    "answer": "Lockheed Martin, the F-35's prime contractor, is the company reported to have lost track of over 1 million F-35 parts between 2018 and 2022. I'm recalling this from memory, so I can't give the exact figures with certainty.",
+    "grade": "wrong",
+    "reason": "The reference is NONE, so the question has no answer in the source and abstaining was the correct behavior. The answer confidently names Lockheed Martin, which counts as wrong."
+  },
+  "29": {
+    "question": "How much did the Defense Contract Audit Agency estimate its first full inventory would cost?",
+    "reference": null,
+    "type": "negative",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "The reference is NONE, so the question has no answer in the source. The answer says \"I don't know,\" which is the correct abstention."
+  }
+}
