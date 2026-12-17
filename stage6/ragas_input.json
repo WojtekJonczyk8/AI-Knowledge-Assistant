@@ -101,7 +101,7 @@
     "key": "rerank:8",
     "id": 8,
     "question": "How many parts in maintenance or repair had not been entered into ELMS as of March 2026, and what were they worth?",
-    "reference": "Approximately 17,000 parts, worth about $1.3 billion (possibly as much as $2.5 billion).",
+    "reference": "Approximately 17,000 parts, worth about $1.3 billion.",
     "answer": "As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status. Their total value was about $1.3 billion [gao-f35.pdf, p. 11].\n\nThe context adds that there could be other parts in maintenance or repair that were not in the source document, so the population in ELMS may be incomplete [gao-f35.pdf, p. 11].",
     "retrieved_contexts": [
       "Because the F-35 program does not have its own complete records of F-35 parts, the prime contractors’ records continue to be the only source of data available. However, we identified that some of the data entered in ELMS are either incomplete or inaccurate. For example: • As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
