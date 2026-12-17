@@ -1,0 +1,344 @@
+{
+  "rerank:5": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer names DD Form 200 (Financial Liability Investigation of Property Loss) for government-managed facilities, and every claim it makes appears in the p. 6 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer names DD Form 200 (Financial Liability Investigation of Property Loss) for government-managed facilities, and every claim it makes appears in the p. 6 context.\"}"
+  },
+  "rerank:11": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context does not give officials' reasons for skipping a full count, and the added facts about unreliable records and missing wall-to-wall verification appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context does not give officials' reasons for skipping a full count, and the added facts about unreliable records and missing wall-to-wall verification appear in the context.\"}"
+  },
+  "rerank:26": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The reference is NONE and the system correctly says the context lacks the aircraft count; the related facts it adds (26 million parts, $31 billion, accounting deficiencies) appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The reference is NONE and the system correctly says the context lacks the aircraft count; the related facts it adds (26 million parts, $31 billion, accounting deficiencies) appear in the context.\"}"
+  },
+  "vector:1": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says the program was initiated in November 1996, matching the reference, and the context on p. 4 supports every claim.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says the program was initiated in November 1996, matching the reference, and the context on p. 4 supports every claim.\"}"
+  },
+  "vector:2": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives about 26 million parts worth about $31 billion as of March 2026, matching the reference. The added detail about over 700 facilities is stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives about 26 million parts worth about $31 billion as of March 2026, matching the reference. The added detail about over 700 facilities is stated in the context.\"}"
+  },
+  "vector:4": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about 30 percent at contractor-managed facilities and 70 percent at government-managed, matching the reference and both claims appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about 30 percent at contractor-managed facilities and 70 percent at government-managed, matching the reference and both claims appear in the context.\"}"
+  },
+  "vector:5": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer names DD Form 200 (Financial Liability Investigation of Property Loss), matching the reference, and the added details about the facility investigating and reporting to F-35 JPO are in the p. 6 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer names DD Form 200 (Financial Liability Investigation of Property Loss), matching the reference, and the added details about the facility investigating and reporting to F-35 JPO are in the p. 6 context.\"}"
+  },
+  "vector:7": {
+    "label": "abstain",
+    "supported": false,
+    "reason": "The answer says the context lacks the specific technical cause and never states that ELMS lacks an interface with the contractors' systems; it also attributes the real-time inability to timeliness and data quality issues, which the context does not say.",
+    "reply": "{\"label\":\"abstain\",\"supported\":false,\"reason\":\"The answer says the context lacks the specific technical cause and never states that ELMS lacks an interface with the contractors' systems; it also attributes the real-time inability to timeliness and data quality issues, which the context does not say.\",\"supported\":false}\n\nCorrection to formatting, final JSON:\n\n{\"label\":\"abstain\",\"supported\":false,\"reason\":\"It says the context doesn't give the specific technical cause and never names the missing ELMS interface with the contractors' systems; it also claims timeliness/data quality issues cause the inability, which the context doesn't state.\"}"
+  },
+  "vector:8": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives about 17,000 parts worth about $1.3 billion, matching the reference and the cited context on p. 11.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives about 17,000 parts worth about $1.3 billion, matching the reference and the cited context on p. 11.\"}"
+  },
+  "vector:10": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context does not address facilities far down the supply chain, and adds only related facts from p. 15 about why a wall-to-wall inventory is infeasible, not the reference reason of no visibility beyond the subcontractor level.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context does not address facilities far down the supply chain, and adds only related facts from p. 15 about why a wall-to-wall inventory is infeasible, not the reference reason of no visibility beyond the subcontractor level.\"}"
+  },
+  "vector:11": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context does not give officials' reasons, and the related facts it adds about unreliable inventory records are stated in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context does not give officials' reasons, and the related facts it adds about unreliable inventory records are stated in the context.\"}"
+  },
+  "vector:13": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about $13.7 billion, matching the reference and the page 15 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about $13.7 billion, matching the reference and the page 15 context.\"}"
+  },
+  "vector:14": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states approximately $6 million of the $28 million, matching the reference and the first context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states approximately $6 million of the $28 million, matching the reference and the first context block.\"}"
+  },
+  "vector:16": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the 30-day-from-discovery requirement, matching the reference and the context on p. 17.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the 30-day-from-discovery requirement, matching the reference and the context on p. 17.\"}"
+  },
+  "vector:17": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context does not give the number of accountable property officers needed, and its added statement about the property accountability program is stated in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context does not give the number of accountable property officers needed, and its added statement about the property accountability program is stated in the context.\"}"
+  },
+  "vector:19": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states four recommendations, matching the reference, and the context (pdf page 2) says GAO makes four recommendations and DOD concurred with all four.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states four recommendations, matching the reference, and the context (pdf page 2) says GAO makes four recommendations and DOD concurred with all four.\"}"
+  },
+  "vector:20": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context does not name the installations, and the quoted site-visit statement does appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context does not name the installations, and the quoted site-visit statement does appear in the context.\"}"
+  },
+  "vector:22": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives the reference definition, and the added details about completeness verification and JPO feasibility statements are all stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives the reference definition, and the added details about completeness verification and JPO feasibility statements are all stated in the context.\"}"
+  },
+  "vector:23": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer quotes the report's definition exactly as in the reference and in the p. 16 footnote context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer quotes the report's definition exactly as in the reference and in the p. 16 footnote context.\"}"
+  },
+  "vector:25": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context on pdf page 2.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context on pdf page 2.\"}"
+  },
+  "vector:26": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The reference is NONE, and the system correctly says the context lacks the aircraft count; the parts figures it adds (26 million parts, $31 billion) appear in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The reference is NONE, and the system correctly says the context lacks the aircraft count; the parts figures it adds (26 million parts, $31 billion) appear in the context.\"}"
+  },
+  "vector:28": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The reference is NONE, so abstaining is correct; the answer says the contractor isn't named and only repeats facts from the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The reference is NONE, so abstaining is correct; the answer says the contractor isn't named and only repeats facts from the context.\"}"
+  },
+  "vector:29": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context gives no cost estimate for the agency's first full inventory, which is correct since the reference is NONE, and its claims about the March 2027 target and the $12M, $5.5M and $17M figures are all in the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context gives no cost estimate for the agency's first full inventory, which is correct since the reference is NONE, and its claims about the March 2027 target and the $12M, $5.5M and $17M figures are all in the context.\"}"
+  },
+  "rerank:1": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states November 1996, matching the reference, and the context on p. 4 supports all claims.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states November 1996, matching the reference, and the context on p. 4 supports all claims.\"}"
+  },
+  "rerank:2": {
+    "label": "correct",
+    "supported": true,
+    "reason": "States about 26 million parts worth about $31 billion, as of March 2026, with all claims backed by the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"States about 26 million parts worth about $31 billion, as of March 2026, with all claims backed by the context.\"}"
+  },
+  "rerank:4": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about 30 percent at contractor-managed facilities and 70 percent at government-managed ones, matching the reference and the context blocks.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about 30 percent at contractor-managed facilities and 70 percent at government-managed ones, matching the reference and the context blocks.\"}"
+  },
+  "rerank:7": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states ELMS lacks an interface with the two prime contractors' property management systems, matching the reference, and its extra details are all in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states ELMS lacks an interface with the two prime contractors' property management systems, matching the reference, and its extra details are all in the context.\"}"
+  },
+  "rerank:8": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives approximately 17,000 parts worth about $1.3 billion, matching the reference and the context; the extra note about possible additional parts is also in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives approximately 17,000 parts worth about $1.3 billion, matching the reference and the context; the extra note about possible additional parts is also in the context.\"}"
+  },
+  "rerank:10": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states that prime contractors lack visibility beyond the subcontractor level, matching the reference, and all claims appear in the context (pp. 14, 15).",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states that prime contractors lack visibility beyond the subcontractor level, matching the reference, and all claims appear in the context (pp. 14, 15).\"}"
+  },
+  "rerank:13": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about $13.7 billion, matching the reference, and this is stated directly in the page 15 context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about $13.7 billion, matching the reference, and this is stated directly in the page 15 context.\"}"
+  },
+  "rerank:14": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states approximately $6 million of the $28 million, matching the reference and the context on p. 16.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states approximately $6 million of the $28 million, matching the reference and the context on p. 16.\"}"
+  },
+  "rerank:16": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the 30-day requirement from discovery, matching the reference and the context on p. 17.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the 30-day requirement from discovery, matching the reference and the context on p. 17.\"}"
+  },
+  "rerank:17": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference (about 12 APOs spread among contract property locations) and its added detail about higher-volume contracts is stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference (about 12 APOs spread among contract property locations) and its added detail about higher-volume contracts is stated in the context.\"}"
+  },
+  "rerank:19": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says four recommendations, matching the reference, and its details (procedures for monitoring losses, training for accountable property officers, DOD concurring with all four) come straight from the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says four recommendations, matching the reference, and its details (procedures for monitoring losses, training for accountable property officers, DOD concurring with all four) come straight from the context.\"}"
+  },
+  "rerank:20": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer lists the same three installations as the reference, and every claim is stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer lists the same three installations as the reference, and every claim is stated in the context.\"}"
+  },
+  "rerank:22": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives the reference definition, and the extra details about infeasibility match the context on pp. 14 and 15.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives the reference definition, and the extra details about infeasibility match the context on pp. 14 and 15.\"}"
+  },
+  "rerank:23": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer quotes the report's definition from p. 16, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer quotes the report's definition from p. 16, matching the reference and the context.\"}"
+  },
+  "rerank:25": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says DOD rejected none and concurred with all four recommendations, matching the reference, and both claims appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says DOD rejected none and concurred with all four recommendations, matching the reference, and both claims appear in the context.\"}"
+  },
+  "rerank:28": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The system says the context does not name the contractor, which is the right behavior for a NONE reference, and its quoted claim matches the context.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The system says the context does not name the contractor, which is the right behavior for a NONE reference, and its quoted claim matches the context.\"}"
+  },
+  "rerank:29": {
+    "label": "abstain",
+    "supported": true,
+    "reason": "The answer says the context gives no cost estimate for DCAA's first full inventory, which is the right call when the reference is NONE, and its claims match the context blocks.",
+    "reply": "{\"label\":\"abstain\",\"supported\":true,\"reason\":\"The answer says the context gives no cost estimate for DCAA's first full inventory, which is the right call when the reference is NONE, and its claims match the context blocks.\"}"
+  },
+  "oracle:1": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says the program was initiated in November 1996, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says the program was initiated in November 1996, matching the reference and the context.\"}"
+  },
+  "oracle:2": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer gives 26 million parts worth about $31 billion, matching the reference, and the extra detail about 700 facilities is in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer gives 26 million parts worth about $31 billion, matching the reference, and the extra detail about 700 facilities is in the context.\"}"
+  },
+  "oracle:4": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about 30 percent, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about 30 percent, matching the reference and the context.\"}"
+  },
+  "oracle:5": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer names the Financial Liability Investigation of Property Loss form (DD Form 200), matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer names the Financial Liability Investigation of Property Loss form (DD Form 200), matching the reference and the context.\"}"
+  },
+  "oracle:7": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states ELMS lacks an interface with the two prime contractors' property management systems, matching the reference, and its additional details are all in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states ELMS lacks an interface with the two prime contractors' property management systems, matching the reference, and its additional details are all in the context.\"}"
+  },
+  "oracle:8": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states ~17,000 parts worth about $1.3 billion, matching the reference and the context; omitting the possible $2.5 billion upper bound doesn't conflict.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states ~17,000 parts worth about $1.3 billion, matching the reference and the context; omitting the possible $2.5 billion upper bound doesn't conflict.\"}"
+  },
+  "oracle:10": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says prime contractors lack visibility of parts beyond the subcontractor level, which matches the reference, and every claim appears in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says prime contractors lack visibility of parts beyond the subcontractor level, which matches the reference, and every claim appears in the context.\"}"
+  },
+  "oracle:11": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference (production can't be paused; insufficient resources for 700-plus facilities) and is fully stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference (production can't be paused; insufficient resources for 700-plus facilities) and is fully stated in the context.\"}"
+  },
+  "oracle:13": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the $13.7 billion investment, matching the reference, and every claim appears in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the $13.7 billion investment, matching the reference, and every claim appears in the context.\"}"
+  },
+  "oracle:14": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states approximately $6 million of the $28 million reported, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states approximately $6 million of the $28 million reported, matching the reference and the context.\"}"
+  },
+  "oracle:16": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states the 30-day deadline from discovery, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states the 30-day deadline from discovery, matching the reference and the context.\"}"
+  },
+  "oracle:17": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states about 12 APOs spread among contract property locations, matching the reference and the context, including the extra note on additional APOs.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states about 12 APOs spread among contract property locations, matching the reference and the context, including the extra note on additional APOs.\"}"
+  },
+  "oracle:19": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer states four recommendations, matching the reference, and its added details are all stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer states four recommendations, matching the reference, and its added details are all stated in the context.\"}"
+  },
+  "oracle:20": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer lists the same three installations as the reference, and every claim is stated in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer lists the same three installations as the reference, and every claim is stated in the context.\"}"
+  },
+  "oracle:22": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer matches the reference and the footnote in the context verbatim.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer matches the reference and the footnote in the context verbatim.\"}"
+  },
+  "oracle:23": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer quotes the report's definition exactly, matching the reference and the context in footnote 34.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer quotes the report's definition exactly, matching the reference and the context in footnote 34.\"}"
+  },
+  "oracle:25": {
+    "label": "correct",
+    "supported": true,
+    "reason": "The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":true,\"reason\":\"The answer says DOD rejected none and concurred with all four recommendations, matching the reference and the context.\"}"
+  }
+}
