@@ -2,7 +2,7 @@
 
 For each answerable question we find the rank of the first chunk that contains an accepted
 source (strict rule: the whole normalized source lies inside one chunk), for four methods:
-vector, BM25, hybrid (RRF) and hybrid + cross-encoder rerank of the top 30.
+vector, BM25, hybrid (RRF) and hybrid + cross-encoder rerank of the top --pool (default 30).
 
 Metrics (per method, with a 95% bootstrap confidence interval over the questions):
   hit@k  share of questions whose answer chunk is in the top k   (k = 1, 3, 10)
@@ -12,7 +12,7 @@ Our `also_accepted` entries are OR-alternatives (the same fact stated twice), so
 right metric. Recall@k in the strict sense needs "all of these chunks" labels, which only
 multi-chunk questions would have.
 
-Run from the project root:  python stage6/evaluate_retrieval.py [--split dev|test|all]
+Run from the project root:  python stage6/evaluate_retrieval.py [--split dev|test|all] [--pool N]
 """
 import argparse
 import re
@@ -26,11 +26,11 @@ from retrieval import accepted_sources, answerable_questions, is_answer, load_in
 
 PDF = "sample_docs/gao-f35.pdf"
 QUESTIONS = "eval/questions_gao.json"
-POOL = 30
-METHODS = ["vector", "bm25", "hybrid", "rerank30"]
+METHODS = ["vector", "bm25", "hybrid", "rerank"]
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+parser.add_argument("--pool", type=int, default=30, help="how many hybrid candidates the reranker re-scores")
 parser.add_argument("--toc", choices=["keep", "drop"], default="keep")
 args = parser.parse_args()
 if args.split == "test":
@@ -42,7 +42,7 @@ canon = lambda s: re.sub(r"(?<=[A-Za-z0-9])- (?=[A-Za-z0-9])", "-", s)
 normalized = [canon(n) for n in normalized]
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 questions = answerable_questions(QUESTIONS, None if args.split == "all" else args.split)
-print(f"split={args.split}, toc={args.toc}, {len(questions)} answerable questions, {len(chunks)} chunks\n")
+print(f"split={args.split}, toc={args.toc}, pool={args.pool}, {len(questions)} answerable questions, {len(chunks)} chunks\n")
 
 ranks = {m: [] for m in METHODS}
 for q in questions:
@@ -50,10 +50,10 @@ for q in questions:
     vec_order = ranking(vectors @ model.encode(q["question"], normalize_embeddings=True))
     bm_scores = bm25.get_scores(tokenize(q["question"]))
     hybrid_order = ranking(rrf([vec_order, ranking(bm_scores, only_positive=True)], len(chunks)))
-    pool = hybrid_order[:POOL]
+    pool = hybrid_order[:args.pool]
     ce = reranker.predict([(q["question"], chunks[i]["index_text"]) for i in pool])
     orders = {"vector": vec_order, "bm25": ranking(bm_scores), "hybrid": hybrid_order,
-              "rerank30": [pool[j] for j in np.argsort(-ce)]}
+              "rerank": [pool[j] for j in np.argsort(-ce)]}
     for m, order in orders.items():
         ranks[m].append(next((r + 1 for r, i in enumerate(order) if is_answer(normalized[i], sources)), None))
 
