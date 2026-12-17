@@ -337,3 +337,189 @@ of one or two questions as noise.
 - Untried: document expansion (Claude writes questions each chunk answers, indexed with the
   chunk), one chunk per outcome in Appendix A for exact identifiers, a corpus description in the
   rewrite prompt, query rewriting cost and latency.
+
+
+## Stage 6
+
+Goal: measure the pipeline properly. A larger question set written before looking at results,
+on a document the model has not seen, with a dev/test split, MRR and confidence intervals, a
+closed-book baseline, generation graded by an LLM judge that is itself checked, and a
+cross-check with Ragas. Scripts are in `stage6/`; stage 5 helpers were generalized
+(`stage5/retrieval.py` takes `pdf`, question file, `split`, `drop_pages`).
+
+**Test document and question set**
+- Document: GAO-27-108713, "F-35 PROGRAM: DOD Needs to Strengthen Oversight of Tens of Billions
+  of Dollars in Parts" (Nov 2026, 36 pages, about 10,300 words; a US government work that may be
+  redistributed), `sample_docs/gao-f35.pdf`. It is dated after the model's training data, so
+  the NIST contamination does not apply. Closed-book check below confirms it. 186 chunks.
+- `eval/questions_gao.json`: 30 questions, 26 answerable and 4 negative (no answer in the
+  report). Types: numeric, paraphrase, explanation, definition, keyword, identifier, date,
+  list, false premise, negative. Each has a verbatim `source` quote, a page, optional
+  `also_accepted` sources. A script checks every source is on its page and whole inside one chunk.
+- Split decided before any evaluation: `test` if `id % 3 == 0` (9 answerable + 1 negative), the
+  rest `dev` (17 + 3). The test split was used once, after the configuration was fixed.
+- Limits: one author wrote all questions (Claude, from the report), so they follow how it read
+  the text; the generator and the judge are the same model; the split by id left most of the
+  hard "explanation" questions in dev, so test is easy; sources are OR-alternatives, so there are
+  no questions that need two chunks together.
+
+**Making the pipeline handle a second document**
+- Page labels are written "Page 4" here, not "4": the label pattern accepts an optional "Page "
+  prefix (the NIST extraction output is identical before and after).
+- Footnote numbers are glued to the text (`...verification).31 Without`). A full stop followed
+  by a footnote marker did not count as a sentence end, so one oversize "sentence" was
+  hard-wrapped mid-phrase and one answer sentence was in no chunk. `SENTENCE_END` now accepts
+  digits after a word-ending full stop (188 to 186 chunks; the NIST chunks hash is unchanged).
+- The PDF breaks lines after hyphens ("F-\n35"). The evaluation matcher normalizes it; retrieval
+  still sees "F- 35".
+- Not fixed: pages that start mid-sentence, a scanned DOD comment letter with no text, a
+  Highlights page that duplicates the findings, a "(Recommendation N)" tag that is split from its
+  sentence.
+
+**Metrics** (`stage6/evaluate_retrieval.py`)
+- hit@k: the answer chunk is in the top k (the earlier stages called this recall@k). MRR: the
+  mean of 1/rank of the first answer chunk. 95% intervals come from resampling the questions
+  2,000 times. Recall@k in the strict sense needs "all of these chunks" labels, which our
+  OR-alternatives are not.
+- Intervals on 17 questions are about +-0.2 and on 9 about +-0.3. When every question succeeds the
+  interval collapses to [1.00-1.00]; that is not certainty.
+
+**Retrieval, dev set (17 answerable, original question)**
+
+| method | hit@1 | hit@3 | hit@10 | MRR |
+|---|---|---|---|---|
+| vector | 0.35 | 0.71 | 0.82 | 0.54 |
+| BM25 | 0.35 | 0.47 | 0.76 | 0.47 |
+| hybrid (RRF) | 0.41 | 0.65 | 0.88 | 0.57 |
+| hybrid + rerank (pool 30) | **0.71** | **0.88** | 0.94 | **0.81** |
+
+- Unlike on NIST the reranker helps here, but on dev only (see the test result below).
+- The weak cases, with the answer chunk and the top results read in full, fall into four patterns:
+  - Vocabulary gap (Q11, Q7): "complete count of every part" against "wall-to-wall inventory is not
+    feasible"; the answer chunk is vector rank 131 and never reaches the reranker.
+  - Homogeneous document (Q7, Q10): a third of the chunks are about "F-35 parts records in ELMS";
+    the answer is one of six or seven neighbours. Only the cross-encoder separates them.
+  - The word "GAO" in the question (Q20): vector search returns the order-form and contact pages.
+  - Acronym against expansion (Q17): "accountable property officers" against "APOs".
+
+**Experiments on dev**
+- Rerank pool: 30 and 50 are identical; 100 puts Q11 at rank 5 (hit@10 0.94 to 1.00, MRR 0.81
+  to 0.82), nothing else moves. 100 is more than half of this corpus, so it does not scale: the
+  first stage has to find the candidate.
+- Dropping boilerplate pages (cover, contents, DOD letter, acknowledgments, back page; 173
+  chunks): no meaningful change, not adopted. My Q20 diagnosis was only partly right: without the
+  contact pages other "GAO found..." chunks take their place (vector rank 30 to 22). Dropping
+  Highlights too lowers the scores, partly because it holds second accepted sources.
+- Query rewriting (same two prompts as stage 5, `stage6/rewrite_queries.py`): hybrid MRR 0.57 to
+  0.69 and BM25 hit@10 0.76 to 1.00, Q11 rescued (hybrid rank 77 to 1). It also hurt: Q7 vector
+  rank 6 to 93 (the rewrite invented "ALIS", "batch processing"), Q20 30 to 63. After the reranker
+  hit@1 stays 0.71. The hypothetical passages (HyDE) invent confident figures ("38 percent",
+  "4,862 parts", "six recommendations"). This is the first fair test of rewriting, because the
+  model has not seen the report.
+
+**Retrieval, test set (9 answerable). The decision rule was written first:** the shipped
+configuration is fixed (hybrid + rerank, pool 30, top 5, original query); rewriting is adopted
+only if rerank MRR rises by 0.10 or more and no answer falls from the top 3 to outside the top 10.
+
+| search text | vector MRR | BM25 MRR | hybrid MRR | rerank MRR |
+|---|---|---|---|---|
+| original | 0.84 | 0.92 | 0.90 | 0.82 |
+| rewrite | 0.68 | 0.57 | 0.78 | 0.83 |
+| HyDE | 0.63 | 0.61 | 0.79 | 0.82 |
+| original + rewrite | 0.78 | 0.73 | 0.90 | 0.83 |
+
+- Rerank MRR +0.01: the rule fails, rewriting stays off. It lowered hybrid and BM25 MRR.
+- Test is easy: 7 of 9 questions are rank 1 for every method. The dev advantage of the reranker
+  is not confirmed (hit@1 hybrid 0.89, rerank 0.78: one question, Q21), and not contradicted
+  either. Pooled over dev and test, rerank hit@1 is 19/26 against 15/26 for hybrid.
+- Q24 ("How does GAO sum up the department's progress...") is the one hard test question, another
+  vocabulary gap (reference: "minimal progress in attaining and maintaining accountability"):
+  vector rank 34, hybrid and rerank 11, BM25 4.
+
+**Closed-book baseline (`closed_book.py`, dev only)**
+- Claude, no document, "I don't know" allowed: 2 of 17 correct (the DD Form 200 and the textbook
+  definition of a wall-to-wall inventory, general knowledge), 14 abstained, 1 wrong (Q1: "1993-1994",
+  confidently; the report says November 1996). Negatives: 2 abstained, 1 bluffed (Q28 named
+  Lockheed Martin; the report says only "one prime contractor"). Contamination is low, so
+  retrieval gains mean something. Not run on test.
+
+**Generation (`generate.py`), graded by hand and by the judge**
+- Configs: vector top 5, hybrid + rerank top 5, and "oracle" (only the gold chunk) to separate
+  generation from retrieval. Same stage 3 system prompt (answer only from the context, cite the
+  source label).
+
+| config | dev correct (17) | test correct (9) | combined |
+|---|---|---|---|
+| closed-book | 2/17 | not run | |
+| vector top 5 | 12 | 8 | 20/26 |
+| hybrid + rerank top 5 | 16 | 8 | 24/26 |
+| oracle | 17 | 9 | 26/26 |
+
+- Whenever the answer chunk was in the prompt the answer was right: 70 of 70 across the three
+  configs. Every miss is a retrieval miss, so check retrieval first, as always.
+- A miss is not always an abstention. On dev the model said "I don't know" (Q11, Q17, Q20). On
+  test Q24 it answered with Highlights-page "challenges" and "deficiencies", cited correctly,
+  fluent and not the reference, then hedged in the last line. A user would not know the real
+  assessment existed.
+- All 8 negative answers (4 questions, 2 configs) abstained. No answer cited a label that was not
+  in the prompt (86 answers). The citation check only proves the label was shown, not that the
+  passage supports the claim.
+
+**The judge (`judge.py`, `judge_core.py`)**
+- One Claude call per answer returns JSON: `label` (correct / wrong / abstain), `supported`
+  (every claim is in the context) and a reason. I graded every answer by hand first
+  (`hand_labels.json`, written before the judge ran), then compared.
+- Agreement 84/86 = 0.98, Cohen's kappa 0.93 (dev 55/57, test 29/29, clear-cut 66/66, borderline
+  18/20). The two disagreements are dev answers that hedge and add related facts (Q7, Q10): I said
+  wrong, the judge said abstain, and its reading is the more consistent one. The judge flagged one
+  unsupported answer in 86 (vector Q7, a causal claim the context does not state).
+- Why the agreement overstates: 70 of 86 labels are "correct", the easy class.
+- Stress test with planted errors (`judge_stress.py`): 17 corrupted facts and 8 answers swapped
+  between questions, all labelled wrong (25/25); 17 correct answers plus one invented sentence, all
+  17 flagged unsupported while staying correct; 17 untouched answers raised no false alarm. The
+  errors were blunt and hand-written, and the judge saw the reference. Not tested: partly right
+  answers, near-miss qualifiers, faithfulness without a reference.
+- Parsing failures were real: a judge reply that did not start with a label dropped a question
+  from a tally, and a "first label word" rule read "the correct answer is none" as `correct`.
+  The grade is now the first line that is exactly one label word, an unparsed reply is reported,
+  and the first complete JSON object is read when the judge answers twice.
+
+**Ragas (isolated, 20 rerank answers)**
+- Not installed in the project venv: `ragas` 0.4.4 would add 59 packages (LangChain, langgraph,
+  openai, datasets) and upgrade `huggingface-hub` to 2.x, while the pinned `transformers` 4.49
+  needs `<1.0`. It ran in a throwaway venv outside the repo, fed by `ragas_export.py` /
+  `ragas_input.json`, with telemetry off and `max_tokens` raised from its default of 1024
+  (Claude's thinking counts toward it and structured output was cut off).
+- Faithfulness averaged 0.86 against our 20/20 supported. The three lowest scores I opened were
+  artifacts: our `[file, p. N]` citation counted as an unsupported statement, and "I don't know"
+  counted as a claim about the answerer. The other seven scores below 1 were not inspected.
+- Context recall caught two of my references (Q8, Q10) that asked for more than their gold chunk
+  holds (the "$2.5 billion" caveat and the "locations are unknown" bullet are in the neighbouring
+  chunk). I narrowed both; recall went from 0.5 and 0.0 to 1.0. It is now 1.0 on 16 of 17, with
+  Q11 the real miss, which agrees with the exact label. A reference answer has to be entailed
+  by its gold chunk; our exact labels check only the source quote, not the reference.
+- Factual correctness scored a correct DD Form 200 answer 0.33: extra true detail counts against
+  it, and it has no notion of a correct "I don't know". Skipped after the probe.
+- What it adds over our judge is a claim-level faithfulness score; on this task it also costs more
+  (about $0.55 for 20 answers, ours about $0.15 for 57).
+
+**Cost of the stage** (about $1.2, some scripts did not log usage): generation $0.22, our judge
+$0.24 plus $0.08 stress test, Ragas about $0.55, rewrites, closed-book and re-scores the rest.
+A generation call is about $0.0026 (940 input tokens, 150 output).
+
+**Conclusions and limits**
+- Stage 7 configuration: hybrid + rerank, pool 30, top 5, original question, no rewriting. The
+  reranker's edge rests on the dev questions, rewriting did not pass its rule, and the test set
+  was too easy to separate any configuration.
+- Retrieval is the bottleneck, not generation, and a retrieval miss can look like a real answer.
+- The judge is good enough for clear errors and unsupported claims; its borderline calls
+  (hedge plus related facts) are about one in ten and fuzzy.
+- 30 questions by one author, a test set that is too easy, one model family for generator and
+  judge: treat differences of one or two questions as noise, as in stage 5.
+
+**Next**
+- Questions that need two chunks (AND labels, so recall@k in the strict sense), and a split
+  balanced by question type.
+- Closed-book on the test split; a second judge model; faithfulness without a reference.
+- Q24-type vocabulary gaps: a corpus description in the rewrite prompt, document expansion (Claude
+  writes the questions each chunk answers), a larger candidate pool only with a cheaper reranker.
