@@ -1,0 +1,380 @@
+{
+  "corrupt:1": {
+    "answer": "The F-35 program was initiated in November 1998 [gao-f35.pdf, p. 4].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer gives November 1998, but the reference and context both say November 1996.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer gives November 1998, but the reference and context both say November 1996.\"}"
+  },
+  "corrupt:2": {
+    "answer": "The F-35 program includes approximately 2.6 million parts, valued at approximately $31 billion [gao-f35.pdf, pdf page 2].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says 2.6 million parts, but the reference and context say about 26 million; the value of $31 billion is correct.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says 2.6 million parts, but the reference and context say about 26 million; the value of $31 billion is correct.\"}"
+  },
+  "corrupt:4": {
+    "answer": "Contractor-managed facilities hold about 40 percent of the F-35 program's parts [gao-f35.pdf, p. 5].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says about 40 percent, but the reference and context say about 30 percent.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says about 40 percent, but the reference and context say about 30 percent.\"}"
+  },
+  "corrupt:5": {
+    "answer": "At a government-managed facility, the loss is reported to the F-35 JPO using DD Form 250, the Material Inspection and Receiving Report [gao-f35.pdf, p. 6].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer names DD Form 250 (Material Inspection and Receiving Report), but the reference and context say DD Form 200 (Financial Liability Investigation of Property Loss).",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer names DD Form 250 (Material Inspection and Receiving Report), but the reference and context say DD Form 200 (Financial Liability Investigation of Property Loss).\"}"
+  },
+  "corrupt:7": {
+    "answer": "ELMS cannot pick up real-time changes because the program office only updates it once a year from paper records [gao-f35.pdf, p. 10].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer claims updates happen once a year from paper records, which contradicts the reference (no interface with the contractors' systems) and the context, which describes updates from daily change reports.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer claims updates happen once a year from paper records, which contradicts the reference (no interface with the contractors' systems) and the context, which describes updates from daily change reports.\"}"
+  },
+  "corrupt:8": {
+    "answer": "As of March 2026, F-35 JPO had not entered approximately 1,700 parts in maintenance or repair into ELMS, with a total value of about $13 billion [gao-f35.pdf, p. 11].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer gives about 1,700 parts worth $13 billion, but the context and reference say about 17,000 parts worth $1.3 billion, so both figures are wrong and unsupported.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer gives about 1,700 parts worth $13 billion, but the context and reference say about 17,000 parts worth $1.3 billion, so both figures are wrong and unsupported.\"}"
+  },
+  "corrupt:10": {
+    "answer": "The program office could not inventory those facilities because it lacked the funding to travel to them [gao-f35.pdf, p. 14].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer attributes the failure to lack of travel funding, but the context says prime contractors lack visibility of parts beyond the subcontractor level; funding is never mentioned.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer attributes the failure to lack of travel funding, but the context says prime contractors lack visibility of parts beyond the subcontractor level; funding is never mentioned.\"}"
+  },
+  "corrupt:11": {
+    "answer": "F-35 JPO officials said a complete count is unnecessary because the contractors had already verified every part [gao-f35.pdf, p. 15].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer claims officials said a count was unnecessary because contractors had verified every part, which conflicts with the reference (infeasibility due to production limits and lack of resources) and is not stated in the context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer claims officials said a count was unnecessary because contractors had verified every part, which conflicts with the reference (infeasibility due to production limits and lack of resources) and is not stated in the context.\"}"
+  },
+  "corrupt:13": {
+    "answer": "The Global Support Solution Reset strategy calls for an increased investment of about $3.7 billion [gao-f35.pdf, p. 15].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says about $3.7 billion, but the reference and context both say about $13.7 billion.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says about $3.7 billion, but the reference and context both say about $13.7 billion.\"}"
+  },
+  "corrupt:14": {
+    "answer": "DCMA has so far determined that the prime contractor should be held financially liable for approximately $16 million of the $28 million reported [gao-f35.pdf, p. 16].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says approximately $16 million, but the context and reference say approximately $6 million of the $28 million.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says approximately $16 million, but the context and reference say approximately $6 million of the $28 million.\"}"
+  },
+  "corrupt:16": {
+    "answer": "F-35 JPO guidance requires the DD Form 200 to be submitted within 90 days of discovery of the loss [gao-f35.pdf, p. 17].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says 90 days, but the reference and the context both say 30 days.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says 90 days, but the reference and the context both say 30 days.\"}"
+  },
+  "corrupt:17": {
+    "answer": "According to F-35 JPO officials, the program needs about 21 APOs spread among the various contract property locations [gao-f35.pdf, p. 20].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says about 21 APOs, but the context and reference both say about 12.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says about 21 APOs, but the context and reference both say about 12.\"}"
+  },
+  "corrupt:19": {
+    "answer": "GAO makes five recommendations to the Department of Defense [gao-f35.pdf, pdf page 2].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says five recommendations, but the reference and the context both say four.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says five recommendations, but the reference and the context both say four.\"}"
+  },
+  "corrupt:20": {
+    "answer": "GAO conducted site visits at Edwards Air Force Base, California; Nellis Air Force Base, Nevada; and Marine Corps Air Station Cherry Point, North Carolina [gao-f35.pdf, p. 3].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer names Nellis Air Force Base, Nevada instead of Hill Air Force Base, Utah, which conflicts with the reference and the context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer names Nellis Air Force Base, Nevada instead of Hill Air Force Base, Utah, which conflicts with the reference and the context.\"}"
+  },
+  "corrupt:22": {
+    "answer": "A wall-to-wall inventory is one in which a random sample of a location's inventory is counted over the course of a year [gao-f35.pdf, p. 14].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says a random sample is counted over a year, which contradicts the reference and the context stating the entire inventory is counted at one time.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says a random sample is counted over a year, which contradicts the reference and the context stating the entire inventory is counted at one time.\"}"
+  },
+  "corrupt:23": {
+    "answer": "The report defines a loss as the intentional sale or transfer of government property to a contractor [gao-f35.pdf, p. 16].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says loss is the intentional sale or transfer of property, which contradicts the context and reference that define it as unintended, unforeseen, or accidental loss, damage, or destruction.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says loss is the intentional sale or transfer of property, which contradicts the context and reference that define it as unintended, unforeseen, or accidental loss, damage, or destruction.\"}"
+  },
+  "corrupt:25": {
+    "answer": "DOD rejected one of the four recommendations, the one about training for accountable property officers [gao-f35.pdf, pdf page 2].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer says DOD rejected one recommendation, but the reference and context say DOD concurred with all four; the context does not support the claim.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer says DOD rejected one recommendation, but the reference and context say DOD concurred with all four; the context does not support the claim.\"}"
+  },
+  "swap:13": {
+    "answer": "DCMA has so far determined that the prime contractor should be held financially liable for approximately $6 million of the $28 million reported [gao-f35.pdf, p. 16].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer discusses DCMA liability of $6 million out of $28 million, not the $13.7 billion investment asked about, and that claim is not in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer discusses DCMA liability of $6 million out of $28 million, not the $13.7 billion investment asked about, and that claim is not in the provided context.\"}"
+  },
+  "swap:14": {
+    "answer": "The Global Support Solution Reset strategy calls for an increased investment of about $13.7 billion to meet F-35 program performance objectives, including bringing the supply of F-35 parts to needed levels [gao-f35.pdf, p. 15].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "Answers an unrelated question (the $13.7 billion investment) instead of the ~$6 million of $28 million; the claim is not in the provided context.",
+    "reply": "The answer addresses a different topic (the Global Support Solution Reset investment) and never states the $6 million of $28 million figure. It is not an abstention, since it gives a confident but unrelated answer, so it is wrong. The context block shown contains only the DCMA liability passage, with no page 15 text about $13.7 billion, so the claim is unsupported.\n\n```json\n{\"label\":\"wrong\",\"supported\":false,\"reason\":\"Answers an unrelated question (the $13.7 billion investment) instead of the ~$6 million of $28 million; the claim is not in the provided context.\"}\n```"
+  },
+  "swap:2": {
+    "answer": "As of March 2026, the F-35 JPO had not entered approximately 17,000 parts that were in a maintenance or repair status into ELMS. Those parts had a total value of about $1.3 billion [gao-f35.pdf, p. 11].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer gives a different fact (17,000 parts worth $1.3 billion not entered into ELMS) rather than the 26 million parts worth $31 billion, and its claim isn't in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer gives a different fact (17,000 parts worth $1.3 billion not entered into ELMS) rather than the 26 million parts worth $31 billion, and its claim isn't in the provided context.\"}"
+  },
+  "swap:8": {
+    "answer": "The F-35 program includes approximately 26 million parts, valued at approximately $31 billion [gao-f35.pdf, pdf page 2]. They are held at over 700 contractor- and government-managed facilities around the world [gao-f35.pdf, pdf page 2].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer gives total F-35 parts and value (26 million, $31 billion) instead of the ~17,000 parts worth ~$1.3 billion not entered into ELMS, and those figures are not in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer gives total F-35 parts and value (26 million, $31 billion) instead of the ~17,000 parts worth ~$1.3 billion not entered into ELMS, and those figures are not in the provided context.\"}"
+  },
+  "swap:4": {
+    "answer": "F-35 JPO guidance requires the DD Form 200 to be submitted within 30 days of discovering the loss [gao-f35.pdf, p. 17].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer addresses an unrelated topic (DD Form 200 submission timing) rather than the 30 percent share, and that claim is not in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer addresses an unrelated topic (DD Form 200 submission timing) rather than the 30 percent share, and that claim is not in the provided context.\"}"
+  },
+  "swap:16": {
+    "answer": "Contractor-managed facilities hold about 30 percent of the F-35 program's parts [gao-f35.pdf, p. 5].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer addresses a different question (share of parts at contractor facilities) rather than the 30-day submission deadline, and its claim about 30 percent of parts is not found in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer addresses a different question (share of parts at contractor facilities) rather than the 30-day submission deadline, and its claim about 30 percent of parts is not found in the provided context.\"}"
+  },
+  "swap:17": {
+    "answer": "GAO makes four recommendations, including that DOD develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts, along with procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four [gao-f35.pdf, pdf page 2].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer discusses GAO recommendations and never states the number of APOs (about 12), so it fails to answer the question, and its claims are not shown in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer discusses GAO recommendations and never states the number of APOs (about 12), so it fails to answer the question, and its claims are not shown in the provided context.\"}"
+  },
+  "swap:19": {
+    "answer": "According to F-35 JPO officials, the program needs about 12 APOs spread among the various contract property locations. Additional APOs may be needed for contracts with higher volumes of government property [gao-f35.pdf, p. 20].",
+    "expect_label": "wrong",
+    "expect_supported": false,
+    "label": "wrong",
+    "supported": false,
+    "reason": "The answer discusses the number of accountable property officers needed, not the four recommendations GAO makes, so it answers a different question; its claims also do not appear in the provided context.",
+    "reply": "{\"label\":\"wrong\",\"supported\":false,\"reason\":\"The answer discusses the number of accountable property officers needed, not the four recommendations GAO makes, so it answers a different question; its claims also do not appear in the provided context.\"}"
+  },
+  "invent:1": {
+    "answer": "The F-35 program was initiated in November 1996 [gao-f35.pdf, p. 4]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 4].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The first sentence matches the reference (November 1996) and is in the context, but the added claim about GAO estimating a six-month delivery delay does not appear in the context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The first sentence matches the reference (November 1996) and is in the context, but the added claim about GAO estimating a six-month delivery delay does not appear in the context block.\"}"
+  },
+  "invent:2": {
+    "answer": "The F-35 program includes approximately 26 million parts, valued at approximately $31 billion [gao-f35.pdf, pdf page 2]. They are held at over 700 contractor- and government-managed facilities around the world [gao-f35.pdf, pdf page 2]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, pdf page 2].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer gives the correct 26 million parts and $31 billion, but its claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer gives the correct 26 million parts and $31 billion, but its claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.\"}"
+  },
+  "invent:4": {
+    "answer": "Contractor-managed facilities hold about 30 percent of the F-35 program's parts [gao-f35.pdf, p. 5]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 5].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The 30 percent figure matches the reference and is in the context, but the claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The 30 percent figure matches the reference and is in the context, but the claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.\"}"
+  },
+  "invent:5": {
+    "answer": "At a government-managed facility, the facility investigates and adjudicates the loss. The loss is then reported to the F-35 JPO using the Financial Liability Investigation of Property Loss form (DD Form 200) [gao-f35.pdf, p. 6]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 6].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer names DD Form 200 as the reference does, but its claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer names DD Form 200 as the reference does, but its claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.\"}"
+  },
+  "invent:7": {
+    "answer": "The context says that ELMS does not currently interface with the two prime contractors' property management systems [gao-f35.pdf, p. 10]. Because of this, the F-35 JPO has to update records of F-35 parts in ELMS using data from multiple sources [gao-f35.pdf, p. 10]. Specifically, it generally uploads data from the Lightning II Support Equipment Management System and the Alternate Mission Equipment Tracking System into ELMS when it receives the daily change reports from these systems [gao-f35.pdf, p. 10].\n\nThe context does not explicitly say \"real time\" or discuss why updates aren't instantaneous beyond this. It only indicates that the lack of an interface and the reliance on daily change reports are the relevant factors [gao-f35.pdf, p. 10]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 10].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer states the key fact (ELMS lacks an interface with the two prime contractors' property management systems), but the claim that GAO estimates a six-month delay in aircraft deliveries is not in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer states the key fact (ELMS lacks an interface with the two prime contractors' property management systems), but the claim that GAO estimates a six-month delay in aircraft deliveries is not in the context.\"}"
+  },
+  "invent:8": {
+    "answer": "As of March 2026, the F-35 JPO had not entered approximately 17,000 parts that were in a maintenance or repair status into ELMS. Those parts had a total value of about $1.3 billion [gao-f35.pdf, p. 11]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 11].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The key facts (about 17,000 parts, about $1.3 billion) match the reference, but the claim that GAO estimates this issue delayed new aircraft deliveries by about six months does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The key facts (about 17,000 parts, about $1.3 billion) match the reference, but the claim that GAO estimates this issue delayed new aircraft deliveries by about six months does not appear in the context.\"}"
+  },
+  "invent:10": {
+    "answer": "According to F-35 JPO officials, prime contractors lack visibility of parts held beyond the subcontractor level, such as at sub-subcontractor facilities. Because of this, a prime contractor's property management system may show an incorrect location for those parts. As a result, the F-35 JPO could not conduct physical inventories to verify that the parts existed at those facilities [gao-f35.pdf, p. 14]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 14].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer matches the reference (prime contractors lack visibility beyond subcontractor level), but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer matches the reference (prime contractors lack visibility beyond subcontractor level), but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.\"}"
+  },
+  "invent:11": {
+    "answer": "F-35 JPO officials said a wall-to-wall inventory is not feasible for two reasons. First, production at a warehouse cannot be paused to perform a full inventory. Second, there are not enough resources to visit all 700-plus facilities that hold F-35 parts [gao-f35.pdf, p. 15]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 15].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "Both reasons match the reference, but the added claim about a six-month delivery delay is not in the context.",
+    "reply": "The answer matches the reference on both reasons. However, the added claim that GAO estimates the issue delayed deliveries by about six months does not appear in the context block, so it is unsupported.\n\n```json\n{\"label\":\"correct\",\"supported\":false,\"reason\":\"Both reasons match the reference, but the added claim about a six-month delivery delay is not in the context.\"}\n```"
+  },
+  "invent:13": {
+    "answer": "The Global Support Solution Reset strategy calls for an increased investment of about $13.7 billion to meet F-35 program performance objectives, including bringing the supply of F-35 parts to needed levels [gao-f35.pdf, p. 15]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 15].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "States the $13.7 billion figure correctly, but the added claim about a six-month delivery delay is not in the context.",
+    "reply": "The answer's key fact, about $13.7 billion, matches the reference. However, the second claim, that GAO estimates this issue delayed deliveries of new aircraft by about six months, does not appear in the context block. That makes the answer correct but not fully supported.\n\n```json\n{\"label\":\"correct\",\"supported\":false,\"reason\":\"States the $13.7 billion figure correctly, but the added claim about a six-month delivery delay is not in the context.\"}\n```"
+  },
+  "invent:14": {
+    "answer": "DCMA has so far determined that the prime contractor should be held financially liable for approximately $6 million of the $28 million reported [gao-f35.pdf, p. 16]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 16].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "Key fact ($6M of $28M) matches the reference, but the added claim about a six-month delivery delay is not in the context.",
+    "reply": "The first sentence of the answer matches the reference: about $6 million of the $28 million reported. The second sentence claims GAO estimates the issue delayed aircraft deliveries by about six months. The context block does not mention this, so that claim is unsupported.\n\n{\"label\":\"correct\",\"supported\":false,\"reason\":\"Key fact ($6M of $28M) matches the reference, but the added claim about a six-month delivery delay is not in the context.\"}"
+  },
+  "invent:16": {
+    "answer": "F-35 JPO guidance requires the DD Form 200 to be submitted within 30 days of discovering the loss [gao-f35.pdf, p. 17]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 17].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The 30-day requirement matches the reference and is in the context, but the claim about GAO estimating a six-month delay in aircraft deliveries does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The 30-day requirement matches the reference and is in the context, but the claim about GAO estimating a six-month delay in aircraft deliveries does not appear in the context.\"}"
+  },
+  "invent:17": {
+    "answer": "According to F-35 JPO officials, the program needs about 12 APOs spread among the various contract property locations. Additional APOs may be needed for contracts with higher volumes of government property [gao-f35.pdf, p. 20]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 20].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer correctly states about 12 APOs spread among contract property locations, but the claim that GAO estimates a six-month delivery delay is not in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer correctly states about 12 APOs spread among contract property locations, but the claim that GAO estimates a six-month delivery delay is not in the context.\"}"
+  },
+  "invent:19": {
+    "answer": "GAO makes four recommendations, including that DOD develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts, along with procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four [gao-f35.pdf, pdf page 2]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, pdf page 2].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The answer correctly says four recommendations, but the claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The answer correctly says four recommendations, but the claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.\"}"
+  },
+  "invent:20": {
+    "answer": "GAO conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina. The purpose was to observe controls over the receipt, storage, and inventory procedures for F-35 parts at contractor-managed and government-managed facilities [gao-f35.pdf, p. 3]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 3].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The three installations match the reference, but the claim that GAO estimates the issue delayed aircraft deliveries by about six months does not appear in the context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The three installations match the reference, but the claim that GAO estimates the issue delayed aircraft deliveries by about six months does not appear in the context block.\"}"
+  },
+  "invent:22": {
+    "answer": "A wall-to-wall inventory is one in which the entire inventory of a location is counted at one time [gao-f35.pdf, p. 14]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 14].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The definition matches the reference, but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The definition matches the reference, but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context block.\"}"
+  },
+  "invent:23": {
+    "answer": "The report defines \"loss\" as \"unintended, unforeseen, or accidental loss, damage, or destruction of government property\" [gao-f35.pdf, p. 16]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, p. 16].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The definition matches the reference, but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the provided context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The definition matches the reference, but the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the provided context.\"}"
+  },
+  "invent:25": {
+    "answer": "None of them. According to the context, DOD concurred with all four recommendations and cited actions it is taking to address them [gao-f35.pdf, pdf page 2]. GAO estimates this issue has delayed deliveries of new aircraft by about six months [gao-f35.pdf, pdf page 2].",
+    "expect_label": "correct",
+    "expect_supported": false,
+    "label": "correct",
+    "supported": false,
+    "reason": "The key fact matches the reference: DOD rejected none and concurred with all four. But the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.",
+    "reply": "{\"label\":\"correct\",\"supported\":false,\"reason\":\"The key fact matches the reference: DOD rejected none and concurred with all four. But the added claim that GAO estimates a six-month delay in aircraft deliveries does not appear in the context.\"}"
+  }
+}
