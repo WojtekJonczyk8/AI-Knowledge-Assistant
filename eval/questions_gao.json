@@ -1,0 +1,395 @@
+[
+  {
+    "id": 1,
+    "split": "dev",
+    "question": "When was the F-35 program started?",
+    "answer": "In November 1996.",
+    "source": "Initiated in November 1996, the F-35 program is a joint, multinational acquisition program intended to develop and field a family of F-35 aircraft for its program participants.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 7,
+    "page_label": "4",
+    "type": "fact"
+  },
+  {
+    "id": 2,
+    "split": "dev",
+    "question": "How many parts are in the F-35 program, and what are they worth?",
+    "answer": "About 26 million parts, worth about $31 billion (as of March 2026).",
+    "source": "DOD estimates that the F-35 program includes approximately 26 million of these parts, with a total value of approximately $31 billion",
+    "also_accepted": [
+      {
+        "source": "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world.",
+        "page_index": 1,
+        "page_label": null
+      }
+    ],
+    "file": "gao-f35.pdf",
+    "page_index": 4,
+    "page_label": "1",
+    "type": "numeric"
+  },
+  {
+    "id": 3,
+    "split": "test",
+    "question": "What is the estimated life-cycle cost of the F-35 program?",
+    "answer": "More than $1.9 trillion.",
+    "source": "overall costs for the F-35 program estimated to be more than $1.9 trillion over its life cycle",
+    "also_accepted": [
+      {
+        "source": "overall costs for the F-35 program estimated to be more than $1.9 trillion over its life cycle",
+        "page_index": 1,
+        "page_label": null
+      }
+    ],
+    "file": "gao-f35.pdf",
+    "page_index": 4,
+    "page_label": "1",
+    "type": "numeric"
+  },
+  {
+    "id": 4,
+    "split": "dev",
+    "question": "What share of the parts is held at contractor-managed facilities?",
+    "answer": "About 30 percent (the remaining 70 percent are at government-managed facilities).",
+    "source": "Contractor-managed facilities, which hold about 30 percent of parts",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 8,
+    "page_label": "5",
+    "type": "numeric"
+  },
+  {
+    "id": 5,
+    "split": "dev",
+    "question": "Which form is used to report a lost part at a government-managed facility?",
+    "answer": "The Financial Liability Investigation of Property Loss form, DD Form 200.",
+    "source": "losses identified at government-managed facilities are investigated and adjudicated by the facility and the loss is reported to F-35 JPO using the Financial Liability Investigation of Property Loss form (DD Form 200)",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 9,
+    "page_label": "6",
+    "type": "identifier"
+  },
+  {
+    "id": 6,
+    "split": "test",
+    "question": "How out of date can the data on the joint spares pool in the program's record system be?",
+    "answer": "More than 3 months old, because the contractors provide the data quarterly.",
+    "source": "joint spares pool data in ELMS may be more than 3 months old.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 13,
+    "page_label": "10",
+    "type": "paraphrase"
+  },
+  {
+    "id": 7,
+    "split": "dev",
+    "question": "Why can't the F-35 program's property record system pick up changes to parts in real time?",
+    "answer": "Because ELMS does not currently interface with the two prime contractors' property management systems.",
+    "source": "This is because ELMS does not currently interface with the two prime contractors’ property management systems.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 13,
+    "page_label": "10",
+    "type": "explanation"
+  },
+  {
+    "id": 8,
+    "split": "dev",
+    "question": "How many parts in maintenance or repair had not been entered into ELMS as of March 2026, and what were they worth?",
+    "answer": "Approximately 17,000 parts, worth about $1.3 billion (possibly as much as $2.5 billion).",
+    "source": "As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 14,
+    "page_label": "11",
+    "type": "numeric"
+  },
+  {
+    "id": 9,
+    "split": "test",
+    "question": "What does a \"disapproved\" rating mean for a contractor's property management system?",
+    "answer": "That the contractor's property management system does not comply with contract requirements.",
+    "source": "A “disapproved” rating indicates that the contractor’s property management system does not comply with contract requirements.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 16,
+    "page_label": "13",
+    "type": "definition"
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "question": "Why was the program office unable to inventory parts at some facilities far down the supply chain?",
+    "answer": "Prime contractors have no visibility of parts held beyond the subcontractor level, so the locations of some sub-subcontractor facilities are unknown.",
+    "source": "this is because the prime contractors do not have visibility of parts held beyond the subcontractor level, such as those held at sub-subcontractor facilities.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 17,
+    "page_label": "14",
+    "type": "explanation"
+  },
+  {
+    "id": 11,
+    "split": "dev",
+    "question": "What reasons did program officials give for not doing a complete count of every part at every site?",
+    "answer": "They said it is not feasible: production cannot be paused at a warehouse for a full count, and there are not enough resources to visit all 700-plus facilities.",
+    "source": "F-35 JPO officials stated that performing a wall-to-wall inventory is not feasible due to limitations such as not being able to pause production at a warehouse to perform a full inventory and a lack of resources to visit all 700-plus facilities that hold F-35 parts.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 18,
+    "page_label": "15",
+    "type": "explanation"
+  },
+  {
+    "id": 12,
+    "split": "test",
+    "question": "When is the Defense Contract Audit Agency aiming to finish its first full inventory?",
+    "answer": "A target completion date of March 2027.",
+    "source": "the Defense Contract Audit Agency was in the early stages of developing an inventory plan and has a target completion date of March 2027 for its first full inventory.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 18,
+    "page_label": "15",
+    "type": "date"
+  },
+  {
+    "id": 13,
+    "split": "dev",
+    "question": "How much does the Global Support Solution Reset strategy call for investing?",
+    "answer": "About $13.7 billion.",
+    "source": "DOD is implementing the Global Support Solution Reset strategy, which calls for an increased investment of about $13.7 billion to meet F-35 program performance objectives",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 18,
+    "page_label": "15",
+    "type": "keyword"
+  },
+  {
+    "id": 14,
+    "split": "dev",
+    "question": "How much of the reported losses has the Defense Contract Management Agency so far held the prime contractor financially liable for?",
+    "answer": "Approximately $6 million of the $28 million reported.",
+    "source": "DCMA has so far determined that the prime contractor should be held financially liable for approximately $6 million of the $28 million reported",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 19,
+    "page_label": "16",
+    "type": "numeric"
+  },
+  {
+    "id": 15,
+    "split": "test",
+    "question": "How many loss cases were in the program office's spreadsheet as of April 2026?",
+    "answer": "57 reported loss cases.",
+    "source": "As of April 2026, this spreadsheet included 57 reported loss cases of F-35 parts.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 20,
+    "page_label": "17",
+    "type": "numeric"
+  },
+  {
+    "id": 16,
+    "split": "dev",
+    "question": "How soon after discovering a loss is the loss form supposed to be submitted?",
+    "answer": "Within 30 days of discovery.",
+    "source": "F-35 JPO guidance requires submission of the DD Form 200 within 30 days of discovery of the loss",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 20,
+    "page_label": "17",
+    "type": "paraphrase"
+  },
+  {
+    "id": 17,
+    "split": "dev",
+    "question": "How many accountable property officers do program office officials say the F-35 program needs?",
+    "answer": "About 12, spread among the contract property locations.",
+    "source": "According to F-35 JPO officials, however, the program needs about 12 APOs spread among the various contract property locations",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 23,
+    "page_label": "20",
+    "type": "numeric"
+  },
+  {
+    "id": 18,
+    "split": "test",
+    "question": "How does the program office plan to value parts that have missing or erroneous cost information?",
+    "answer": "Using the deemed cost method.",
+    "source": "including using the deemed cost method to determine the value of F-35 parts with missing or erroneous cost information",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 25,
+    "page_label": "22",
+    "type": "keyword"
+  },
+  {
+    "id": 19,
+    "split": "dev",
+    "question": "How many recommendations does GAO make to the Department of Defense?",
+    "answer": "Four.",
+    "source": "We are making the following four recommendations to DOD",
+    "also_accepted": [
+      {
+        "source": "GAO is making four recommendations",
+        "page_index": 1,
+        "page_label": null
+      }
+    ],
+    "file": "gao-f35.pdf",
+    "page_index": 26,
+    "page_label": "23",
+    "type": "numeric"
+  },
+  {
+    "id": 20,
+    "split": "dev",
+    "question": "Which installations did GAO visit to observe controls over parts?",
+    "answer": "Edwards Air Force Base (California), Hill Air Force Base (Utah) and Marine Corps Air Station Cherry Point (North Carolina).",
+    "source": "we conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina.",
+    "also_accepted": [
+      {
+        "source": "we conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina.",
+        "page_index": 30,
+        "page_label": "27"
+      }
+    ],
+    "file": "gao-f35.pdf",
+    "page_index": 6,
+    "page_label": "3",
+    "type": "list"
+  },
+  {
+    "id": 21,
+    "split": "test",
+    "question": "How do the countries in the program pay for using the shared parts?",
+    "answer": "They pay for access based on projected use, estimated from the number of aircraft they own and the flight hours they plan to fly, among other factors.",
+    "source": "Program participants do not purchase these parts directly but instead pay for access based on projected use, which is estimated based on how many F-35 aircraft they own and the number of flight hours they plan to fly, among other factors.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 7,
+    "page_label": "4",
+    "type": "paraphrase"
+  },
+  {
+    "id": 22,
+    "split": "dev",
+    "question": "What is a wall-to-wall inventory?",
+    "answer": "One in which the entire inventory of a location is counted at one time.",
+    "source": "In a wall-to-wall inventory, the entire inventory of a location is counted at one time.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 17,
+    "page_label": "14",
+    "type": "definition",
+    "note": "The definition is in a footnote."
+  },
+  {
+    "id": 23,
+    "split": "dev",
+    "question": "What does the report mean by a \"loss\" of property?",
+    "answer": "Unintended, unforeseen, or accidental loss, damage, or destruction of government property.",
+    "source": "For the purposes of this report, loss means unintended, unforeseen, or accidental loss, damage, or destruction of government property.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 19,
+    "page_label": "16",
+    "type": "definition",
+    "note": "The definition is in a footnote."
+  },
+  {
+    "id": 24,
+    "split": "test",
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "answer": "Minimal progress in attaining and maintaining accountability.",
+    "source": "DOD has made minimal progress in attaining and maintaining accountability for F-35 parts.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 26,
+    "page_label": "23",
+    "type": "paraphrase"
+  },
+  {
+    "id": 25,
+    "split": "dev",
+    "question": "Which of GAO's recommendations did the Department of Defense reject?",
+    "answer": "None. DOD concurred with all four recommendations.",
+    "source": "DOD concurred with all four of our recommendations.",
+    "also_accepted": [
+      {
+        "source": "DOD concurred with all four recommendations",
+        "page_index": 1,
+        "page_label": null
+      }
+    ],
+    "file": "gao-f35.pdf",
+    "page_index": 27,
+    "page_label": "24",
+    "type": "false premise"
+  },
+  {
+    "id": 26,
+    "split": "dev",
+    "question": "How many F-35 aircraft has DOD received so far?",
+    "answer": null,
+    "source": null,
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": null,
+    "page_label": null,
+    "type": "negative"
+  },
+  {
+    "id": 27,
+    "split": "test",
+    "question": "What is the cost of a single F-35A aircraft?",
+    "answer": null,
+    "source": null,
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": null,
+    "page_label": null,
+    "type": "negative"
+  },
+  {
+    "id": 28,
+    "split": "dev",
+    "question": "Which prime contractor lost over 1 million F-35 parts between 2018 and 2022?",
+    "answer": null,
+    "source": null,
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": null,
+    "page_label": null,
+    "type": "negative",
+    "note": "Near-miss: the report says 'one prime contractor' and names the two primes elsewhere, but never says which one lost the parts."
+  },
+  {
+    "id": 29,
+    "split": "dev",
+    "question": "How much did the Defense Contract Audit Agency estimate its first full inventory would cost?",
+    "answer": null,
+    "source": null,
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": null,
+    "page_label": null,
+    "type": "negative"
+  },
+  {
+    "id": 30,
+    "split": "test",
+    "question": "What share of F-35 part records in the December 2025 CDRL contained serial numbers?",
+    "answer": "Only 29 percent.",
+    "source": "Only 29 percent of records of F-35 parts in a December 2025 CDRL contained serial numbers and 43 percent contained National Stock Numbers, indicating a possible data quality error.",
+    "also_accepted": [],
+    "file": "gao-f35.pdf",
+    "page_index": 14,
+    "page_label": "11",
+    "type": "numeric"
+  }
+]
