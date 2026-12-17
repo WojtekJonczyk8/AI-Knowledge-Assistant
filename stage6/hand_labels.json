@@ -1,11 +1,15 @@
 {
-  "about": "Hand labels for stage6/generation.json (dev split), written by Claude after reading every answer and BEFORE any LLM judge was run. correct = gives the reference fact(s); wrong = states something else, or answers a different question; abstain = says the context does not contain the answer. For negative questions (should_abstain) abstain is the right behavior and anything else is wrong. 'borderline' marks answers where a reasonable grader could disagree. Not yet reviewed by the project owner.",
+  "about": "Hand labels for stage6/generation.json (dev split), written by Claude after reading every answer and BEFORE any LLM judge was run. correct = gives the reference fact(s); wrong = states something else, or answers a different question; abstain = says the context does not contain the answer. For negative questions (should_abstain) abstain is the right behavior and anything else is wrong. 'borderline' marks answers where a reasonable grader could disagree. Not yet reviewed by the project owner. TEST labels (ids divisible by 3) were added after the test answers were generated and read, and before the judge was run on them.",
   "labels": {
     "oracle:1": {
       "label": "correct",
       "should_abstain": false
     },
     "oracle:2": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:3": {
       "label": "correct",
       "should_abstain": false
     },
@@ -17,11 +21,19 @@
       "label": "correct",
       "should_abstain": false
     },
+    "oracle:6": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "oracle:7": {
       "label": "correct",
       "should_abstain": false
     },
     "oracle:8": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:9": {
       "label": "correct",
       "should_abstain": false
     },
@@ -33,11 +45,19 @@
       "label": "correct",
       "should_abstain": false
     },
+    "oracle:12": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "oracle:13": {
       "label": "correct",
       "should_abstain": false
     },
     "oracle:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:15": {
       "label": "correct",
       "should_abstain": false
     },
@@ -49,11 +69,19 @@
       "label": "correct",
       "should_abstain": false
     },
+    "oracle:18": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "oracle:19": {
       "label": "correct",
       "should_abstain": false
     },
     "oracle:20": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:21": {
       "label": "correct",
       "should_abstain": false
     },
@@ -65,7 +93,15 @@
       "label": "correct",
       "should_abstain": false
     },
+    "oracle:24": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "oracle:25": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:30": {
       "label": "correct",
       "should_abstain": false
     },
@@ -77,6 +113,11 @@
       "label": "correct",
       "should_abstain": false
     },
+    "rerank:3": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, plus the acquisition / operating cost breakdown"
+    },
     "rerank:4": {
       "label": "correct",
       "should_abstain": false
@@ -86,6 +127,10 @@
       "should_abstain": false,
       "borderline": "correct, but adds the contractor-managed case that was not asked"
     },
+    "rerank:6": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "rerank:7": {
       "label": "correct",
       "should_abstain": false
@@ -93,6 +138,11 @@
     "rerank:8": {
       "label": "correct",
       "should_abstain": false
+    },
+    "rerank:9": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, plus the reason for the rating and the risk"
     },
     "rerank:10": {
       "label": "correct",
@@ -102,11 +152,19 @@
       "label": "abstain",
       "should_abstain": false
     },
+    "rerank:12": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "rerank:13": {
       "label": "correct",
       "should_abstain": false
     },
     "rerank:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:15": {
       "label": "correct",
       "should_abstain": false
     },
@@ -118,12 +176,21 @@
       "label": "correct",
       "should_abstain": false
     },
+    "rerank:18": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct (deemed cost), plus the review by OUSD (Comptroller) and broader context"
+    },
     "rerank:19": {
       "label": "correct",
       "should_abstain": false,
       "borderline": "correct (four), but adds the recommendations' content"
     },
     "rerank:20": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:21": {
       "label": "correct",
       "should_abstain": false
     },
@@ -136,6 +203,11 @@
       "label": "correct",
       "should_abstain": false
     },
+    "rerank:24": {
+      "label": "wrong",
+      "should_abstain": false,
+      "borderline": "same as vector:24"
+    },
     "rerank:25": {
       "label": "correct",
       "should_abstain": false
@@ -143,6 +215,11 @@
     "rerank:26": {
       "label": "abstain",
       "should_abstain": true
+    },
+    "rerank:27": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "same as vector:27"
     },
     "rerank:28": {
       "label": "abstain",
@@ -154,6 +231,11 @@
       "should_abstain": true,
       "borderline": "same as vector:29"
     },
+    "rerank:30": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, plus the 43 percent National Stock Number figure"
+    },
     "vector:1": {
       "label": "correct",
       "should_abstain": false
@@ -162,11 +244,19 @@
       "label": "correct",
       "should_abstain": false
     },
+    "vector:3": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "vector:4": {
       "label": "correct",
       "should_abstain": false
     },
     "vector:5": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:6": {
       "label": "correct",
       "should_abstain": false
     },
@@ -179,6 +269,11 @@
       "label": "correct",
       "should_abstain": false
     },
+    "vector:9": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, plus a sentence on what the property administrator reviews"
+    },
     "vector:10": {
       "label": "wrong",
       "should_abstain": false,
@@ -188,11 +283,19 @@
       "label": "abstain",
       "should_abstain": false
     },
+    "vector:12": {
+      "label": "correct",
+      "should_abstain": false
+    },
     "vector:13": {
       "label": "correct",
       "should_abstain": false
     },
     "vector:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:15": {
       "label": "correct",
       "should_abstain": false
     },
@@ -204,12 +307,21 @@
       "label": "abstain",
       "should_abstain": false
     },
+    "vector:18": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct (deemed cost), plus the review by OUSD (Comptroller) and broader context"
+    },
     "vector:19": {
       "label": "correct",
       "should_abstain": false
     },
     "vector:20": {
       "label": "abstain",
+      "should_abstain": false
+    },
+    "vector:21": {
+      "label": "correct",
       "should_abstain": false
     },
     "vector:22": {
@@ -220,6 +332,11 @@
       "label": "correct",
       "should_abstain": false
     },
+    "vector:24": {
+      "label": "wrong",
+      "should_abstain": false,
+      "borderline": "answers with DOD's general 'challenges' from the Highlights page; never states the 'minimal progress' assessment, and does not say the answer is missing"
+    },
     "vector:25": {
       "label": "correct",
       "should_abstain": false
@@ -227,6 +344,11 @@
     "vector:26": {
       "label": "abstain",
       "should_abstain": true
+    },
+    "vector:27": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "says the context gives no cost for one aircraft, then adds the program totals"
     },
     "vector:28": {
       "label": "abstain",
@@ -237,6 +359,11 @@
       "label": "abstain",
       "should_abstain": true,
       "borderline": "says the context gives no estimate, then lists other inventory costs from the report"
+    },
+    "vector:30": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, plus the 43 percent National Stock Number figure"
     }
   }
 }

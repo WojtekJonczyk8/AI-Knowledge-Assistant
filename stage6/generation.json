@@ -1143,5 +1143,583 @@
       "input": 282,
       "output": 54
     }
+  },
+  "vector:3": {
+    "question": "What is the estimated life-cycle cost of the F-35 program?",
+    "config": "vector",
+    "chunk_ids": [
+      7,
+      80,
+      18,
+      15,
+      37
+    ],
+    "answer": "The F-35 program's overall life-cycle cost is estimated at more than $1.9 trillion [gao-f35.pdf, p. 1]. The F-35 is also described as DOD's most costly weapon system in history [gao-f35.pdf, pdf page 2].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 1",
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 853,
+      "output": 90
+    }
+  },
+  "vector:6": {
+    "question": "How out of date can the data on the joint spares pool in the program's record system be?",
+    "config": "vector",
+    "chunk_ids": [
+      66,
+      92,
+      93,
+      3,
+      78
+    ],
+    "answer": "Joint spares pool data in ELMS may be more than 3 months old. The F-35 JPO relies on contract data requirements lists (CDRL) that the prime contractors provide only quarterly [gao-f35.pdf, p. 10].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 10"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 905,
+      "output": 80
+    }
+  },
+  "vector:9": {
+    "question": "What does a \"disapproved\" rating mean for a contractor's property management system?",
+    "config": "vector",
+    "chunk_ids": [
+      83,
+      87,
+      46,
+      12,
+      117
+    ],
+    "answer": "A \"disapproved\" rating from DCMA indicates that the contractor's property management system does not comply with contract requirements [gao-f35.pdf, p. 13]. DCMA's property administrator reviews the system to ensure the contractor maintains property records, conducts inventories, and adheres to contract requirements regarding acquisition, maintenance, and accountability of GFP [gao-f35.pdf, p. 13].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 13"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 930,
+      "output": 137
+    }
+  },
+  "vector:12": {
+    "question": "When is the Defense Contract Audit Agency aiming to finish its first full inventory?",
+    "config": "vector",
+    "chunk_ids": [
+      99,
+      98,
+      166,
+      175,
+      174
+    ],
+    "answer": "The Defense Contract Audit Agency has a target completion date of March 2027 for its first full inventory. As of June 2026, it was in the early stages of developing an inventory plan. [gao-f35.pdf, p. 15]",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 15"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 942,
+      "output": 75
+    }
+  },
+  "vector:15": {
+    "question": "How many loss cases were in the program office's spreadsheet as of April 2026?",
+    "config": "vector",
+    "chunk_ids": [
+      114,
+      106,
+      113,
+      108,
+      104
+    ],
+    "answer": "As of April 2026, the spreadsheet included 57 reported loss cases of F-35 parts [gao-f35.pdf, p. 17].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 17"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 781,
+      "output": 49
+    }
+  },
+  "vector:18": {
+    "question": "How does the program office plan to value parts that have missing or erroneous cost information?",
+    "config": "vector",
+    "chunk_ids": [
+      142,
+      72,
+      7,
+      113,
+      115
+    ],
+    "answer": "The F-35 JPO Chief Financial Officer is developing procedures that would use the deemed cost method to determine the value of F-35 parts with missing or erroneous cost information, in accordance with federal financial reporting requirements [gao-f35.pdf, p. 22]. These procedures, along with others, are under review by OUSD (Comptroller) [gao-f35.pdf, p. 22]. This is part of DOD's broader steps toward including F-35 parts on its financial statements [gao-f35.pdf, pdf page 2].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 22",
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 851,
+      "output": 177
+    }
+  },
+  "vector:21": {
+    "question": "How do the countries in the program pay for using the shared parts?",
+    "config": "vector",
+    "chunk_ids": [
+      42,
+      40,
+      41,
+      19,
+      39
+    ],
+    "answer": "Program participants don't buy the DOD-owned F-35 parts directly. They pay for access based on projected use, which is estimated from how many F-35 aircraft they own and the number of flight hours they plan to fly, among other factors [gao-f35.pdf, p. 4]. This arrangement was meant to ease the logistical burden and provide economies of scale [gao-f35.pdf, p. 4].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 4"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 795,
+      "output": 132
+    }
+  },
+  "vector:24": {
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "config": "vector",
+    "chunk_ids": [
+      9,
+      8,
+      55,
+      180,
+      1
+    ],
+    "answer": "GAO's summary is that DOD \"continues to face challenges in accounting for F-35 parts, such as engines and tires\" [gao-f35.pdf, pdf page 2]. It also says that, as GAO and DOD auditors have previously reported, DOD has \"long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts\" [gao-f35.pdf, pdf page 2]. The report's title adds that DOD needs to strengthen oversight of tens of billions of dollars in parts [gao-f35.pdf, pdf page 2].\n\nThe context does not give GAO's detailed findings on DOD's procedures or on its progress in including these parts on its financial statements. It only says the report examines those two areas [gao-f35.pdf, pdf page 2].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 819,
+      "output": 399
+    }
+  },
+  "vector:27": {
+    "question": "What is the cost of a single F-35A aircraft?",
+    "config": "vector",
+    "chunk_ids": [
+      7,
+      15,
+      18,
+      17,
+      16
+    ],
+    "answer": "I don't know. The context does not give the cost of a single F-35A aircraft. It says only that the overall F-35 program is estimated to cost more than $1.9 trillion over its life cycle [gao-f35.pdf, p. 1]. That total is made up of about $542 billion in planned acquisition costs and an estimated $1.4 trillion to operate and support the aircraft through 2088 [gao-f35.pdf, p. 1]. The context also says the program includes about 26 million parts, valued at about $31 billion [gao-f35.pdf, p. 1].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 1"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 919,
+      "output": 186
+    }
+  },
+  "vector:30": {
+    "question": "What share of F-35 part records in the December 2025 CDRL contained serial numbers?",
+    "config": "vector",
+    "chunk_ids": [
+      73,
+      71,
+      82,
+      2,
+      114
+    ],
+    "answer": "Only 29 percent of the F-35 part records in the December 2025 CDRL contained serial numbers. The context also says 43 percent contained National Stock Numbers, which suggests a possible data quality error [gao-f35.pdf, p. 11].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 11"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 838,
+      "output": 83
+    }
+  },
+  "rerank:3": {
+    "question": "What is the estimated life-cycle cost of the F-35 program?",
+    "config": "rerank",
+    "chunk_ids": [
+      15,
+      7,
+      17,
+      2,
+      16
+    ],
+    "answer": "The overall costs for the F-35 program are estimated at more than $1.9 trillion over its life cycle [gao-f35.pdf, p. 1]. That figure is made up of about $542 billion in DOD's planned acquisition costs and an estimated $1.4 trillion to operate and support the aircraft through the end of program operations in 2088 [gao-f35.pdf, p. 1].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 1"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 921,
+      "output": 129
+    }
+  },
+  "rerank:6": {
+    "question": "How out of date can the data on the joint spares pool in the program's record system be?",
+    "config": "rerank",
+    "chunk_ids": [
+      66,
+      92,
+      93,
+      3,
+      39
+    ],
+    "answer": "Joint spares pool data in ELMS may be more than 3 months old. The F-35 JPO uses contract data requirements lists (CDRL) for parts in the pool, and the prime contractors provide these quarterly [gao-f35.pdf, p. 10].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 10"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 898,
+      "output": 87
+    }
+  },
+  "rerank:9": {
+    "question": "What does a \"disapproved\" rating mean for a contractor's property management system?",
+    "config": "rerank",
+    "chunk_ids": [
+      83,
+      88,
+      87,
+      89,
+      84
+    ],
+    "answer": "A \"disapproved\" rating from DCMA indicates that the contractor's property management system does not comply with contract requirements [gao-f35.pdf, p. 13]. In the F-35 case, the rating was due in part to the prime contractor's failure to document the relocation of parts and to maintain auditable records of government property [gao-f35.pdf, p. 13]. According to DOD officials, the rating means there is a high risk that the information on F-35 parts the contractor gives F-35 JPO is inaccurate [gao-f35.pdf, p. 14].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 13",
+      "gao-f35.pdf, p. 14"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 892,
+      "output": 181
+    }
+  },
+  "rerank:12": {
+    "question": "When is the Defense Contract Audit Agency aiming to finish its first full inventory?",
+    "config": "rerank",
+    "chunk_ids": [
+      99,
+      98,
+      166,
+      84,
+      23
+    ],
+    "answer": "The Defense Contract Audit Agency has a target completion date of March 2027 for its first full inventory. As of June 2026, it was in the early stages of developing an inventory plan [gao-f35.pdf, p. 15].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 15"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 858,
+      "output": 74
+    }
+  },
+  "rerank:15": {
+    "question": "How many loss cases were in the program office's spreadsheet as of April 2026?",
+    "config": "rerank",
+    "chunk_ids": [
+      114,
+      106,
+      118,
+      5,
+      19
+    ],
+    "answer": "As of April 2026, the spreadsheet included 57 reported loss cases of F-35 parts [gao-f35.pdf, p. 17].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 17"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 827,
+      "output": 49
+    }
+  },
+  "rerank:18": {
+    "question": "How does the program office plan to value parts that have missing or erroneous cost information?",
+    "config": "rerank",
+    "chunk_ids": [
+      142,
+      7,
+      113,
+      71,
+      110
+    ],
+    "answer": "The F-35 JPO Chief Financial Officer is developing procedures to address the issues affecting the establishment of a baseline. These include using the deemed cost method to determine the value of F-35 parts with missing or erroneous cost information, in accordance with federal financial reporting requirements [gao-f35.pdf, p. 22]. These procedures, along with others, are under review by OUSD (Comptroller) [gao-f35.pdf, p. 22]. DOD is likewise developing procedures to value parts with missing cost information, and these are also under review [gao-f35.pdf, pdf page 2].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 22",
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 812,
+      "output": 197
+    }
+  },
+  "rerank:21": {
+    "question": "How do the countries in the program pay for using the shared parts?",
+    "config": "rerank",
+    "chunk_ids": [
+      16,
+      19,
+      40,
+      2,
+      42
+    ],
+    "answer": "Program participants do not buy the parts directly. They pay for access to the DOD-owned parts based on projected use. That projection is estimated from how many F-35 aircraft they own and how many flight hours they plan to fly, among other factors [gao-f35.pdf, p. 4].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 4"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 870,
+      "output": 91
+    }
+  },
+  "rerank:24": {
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "config": "rerank",
+    "chunk_ids": [
+      9,
+      1,
+      2,
+      8,
+      164
+    ],
+    "answer": "GAO's overall assessment is that DOD continues to face challenges in accounting for F-35 parts, such as engines and tires [gao-f35.pdf, pdf page 2]. Specifically:\n\n- **Scale:** The F-35 program includes approximately 26 million parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities worldwide [gao-f35.pdf, pdf page 2].\n- **Incomplete records:** Although DOD owns these parts, it does not maintain complete records of them. GAO found that DOD has not established procedures to ensure its own records are sufficient to account for and financially report on the parts [gao-f35.pdf, pdf page 2].\n- **Long-standing problems:** As GAO and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies in the accountability and financial reporting of F-35 parts [gao-f35.pdf, pdf page 2].\n\nThe provided context does not detail DOD's progress in including these parts on its agencywide financial statements, which was the report's second objective [gao-f35.pdf, p. 26].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 26",
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 833,
+      "output": 371
+    }
+  },
+  "rerank:27": {
+    "question": "What is the cost of a single F-35A aircraft?",
+    "config": "rerank",
+    "chunk_ids": [
+      15,
+      7,
+      17,
+      2,
+      18
+    ],
+    "answer": "I don't know. The provided context doesn't give the cost of a single F-35A aircraft. It says only that overall F-35 program costs are estimated at more than $1.9 trillion over the life cycle, made up of approximately $542 billion in planned acquisition costs and an estimated $1.4 trillion to operate and support the aircraft through 2088 [gao-f35.pdf, p. 1].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 1"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 937,
+      "output": 130
+    }
+  },
+  "rerank:30": {
+    "question": "What share of F-35 part records in the December 2025 CDRL contained serial numbers?",
+    "config": "rerank",
+    "chunk_ids": [
+      73,
+      64,
+      71,
+      66,
+      111
+    ],
+    "answer": "Only 29 percent of the F-35 part records in the December 2025 CDRL contained serial numbers. [gao-f35.pdf, p. 11] That figure, along with the finding that 43 percent contained National Stock Numbers, was cited as a possible data quality error. [gao-f35.pdf, p. 11]",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 11"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 929,
+      "output": 106
+    }
+  },
+  "oracle:3": {
+    "question": "What is the estimated life-cycle cost of the F-35 program?",
+    "config": "oracle",
+    "chunk_ids": [
+      7
+    ],
+    "answer": "The F-35 program's overall costs are estimated at more than $1.9 trillion over its life cycle [gao-f35.pdf, pdf page 2].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, pdf page 2"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 276,
+      "output": 52
+    }
+  },
+  "oracle:6": {
+    "question": "How out of date can the data on the joint spares pool in the program's record system be?",
+    "config": "oracle",
+    "chunk_ids": [
+      66
+    ],
+    "answer": "Joint spares pool data in ELMS may be more than 3 months old. The F-35 JPO uses contract data requirements lists (CDRL) for parts in the joint spares pool, and the prime contractors provide these quarterly [gao-f35.pdf, p. 10].\n\nThe context does not say how much older than 3 months the data could be.",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 10"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 293,
+      "output": 110
+    }
+  },
+  "oracle:9": {
+    "question": "What does a \"disapproved\" rating mean for a contractor's property management system?",
+    "config": "oracle",
+    "chunk_ids": [
+      83
+    ],
+    "answer": "A \"disapproved\" rating indicates that the contractor's property management system does not comply with contract requirements [gao-f35.pdf, p. 13]. In the context given, the rating came from DCMA and applied to a prime contractor whose data F-35 JPO used for its fiscal year 2025 physical inventory [gao-f35.pdf, p. 13].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 13"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 290,
+      "output": 117
+    }
+  },
+  "oracle:12": {
+    "question": "When is the Defense Contract Audit Agency aiming to finish its first full inventory?",
+    "config": "oracle",
+    "chunk_ids": [
+      99
+    ],
+    "answer": "The Defense Contract Audit Agency has a target completion date of March 2027 for its first full inventory. As of June 2026, it was in the early stages of developing an inventory plan [gao-f35.pdf, p. 15].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 15"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 304,
+      "output": 74
+    }
+  },
+  "oracle:15": {
+    "question": "How many loss cases were in the program office's spreadsheet as of April 2026?",
+    "config": "oracle",
+    "chunk_ids": [
+      114
+    ],
+    "answer": "As of April 2026, the spreadsheet included 57 reported loss cases of F-35 parts [gao-f35.pdf, p. 17].\n\nThe context does not say explicitly that this is the \"program office's\" spreadsheet; it refers only to \"this spreadsheet.\"",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 17"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 186,
+      "output": 89
+    }
+  },
+  "oracle:18": {
+    "question": "How does the program office plan to value parts that have missing or erroneous cost information?",
+    "config": "oracle",
+    "chunk_ids": [
+      142
+    ],
+    "answer": "The F-35 JPO Chief Financial Officer is developing procedures that include using the deemed cost method to determine the value of F-35 parts with missing or erroneous cost information, in accordance with federal financial reporting requirements. These procedures are under review by OUSD (Comptroller) [gao-f35.pdf, p. 22].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 22"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 272,
+      "output": 110
+    }
+  },
+  "oracle:21": {
+    "question": "How do the countries in the program pay for using the shared parts?",
+    "config": "oracle",
+    "chunk_ids": [
+      40
+    ],
+    "answer": "Program participants don't buy the DOD-owned F-35 parts directly. Instead, they pay for access to the parts based on projected use. That projected use is estimated from the number of F-35 aircraft they own and the number of flight hours they plan to fly, among other factors [gao-f35.pdf, p. 4].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 4"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 251,
+      "output": 102
+    }
+  },
+  "oracle:24": {
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "config": "oracle",
+    "chunk_ids": [
+      151
+    ],
+    "answer": "GAO says DOD has made minimal progress in attaining and maintaining accountability for F-35 parts. It adds that neither the records of F-35 parts in ELMS nor the F-35 JPO's inventory results are reliable for asset accountability or financial reporting. This impedes DOD's ability to include these parts on its financial statements. [gao-f35.pdf, p. 23]",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 23"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 257,
+      "output": 126
+    }
+  },
+  "oracle:30": {
+    "question": "What share of F-35 part records in the December 2025 CDRL contained serial numbers?",
+    "config": "oracle",
+    "chunk_ids": [
+      73
+    ],
+    "answer": "Only 29 percent of the F-35 part records in the December 2025 CDRL contained serial numbers [gao-f35.pdf, p. 11].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 11"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 320,
+      "output": 51
+    }
   }
 }

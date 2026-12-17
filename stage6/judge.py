@@ -70,6 +70,10 @@ keys = sorted(hand, key=lambda k: (k.split(":")[0], int(k.split(":")[1])))
 verdict = {k: cache[k]["label"] for k in keys}
 agree = [k for k in keys if verdict[k] == hand[k]["label"]]
 print(f"\nagreement with hand labels: {len(agree)}/{len(keys)} = {len(agree) / len(keys):.2f}")
+split_of = {q["id"]: q["split"] for q in questions.values()}
+for split in ("dev", "test"):
+    ks = [k for k in keys if split_of[int(k.split(":")[1])] == split]
+    print(f"  {split}: {sum(verdict[k] == hand[k]['label'] for k in ks)}/{len(ks)}")
 border = [k for k in keys if "borderline" in hand[k]]
 clear = [k for k in keys if "borderline" not in hand[k]]
 for name, group in (("clear-cut", clear), ("borderline", border)):
