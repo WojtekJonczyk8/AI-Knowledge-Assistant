@@ -31,18 +31,20 @@ METHODS = ["vector", "bm25", "hybrid", "rerank"]
 parser = argparse.ArgumentParser()
 parser.add_argument("--split", choices=["dev", "test", "all"], default="dev")
 parser.add_argument("--pool", type=int, default=30, help="how many hybrid candidates the reranker re-scores")
+parser.add_argument("--drop-pages", default="", help="comma-separated PDF page indexes to leave out, e.g. 0,2,31")
 parser.add_argument("--toc", choices=["keep", "drop"], default="keep")
 args = parser.parse_args()
 if args.split == "test":
     print("WARNING: the test split is meant to be used once, at the end of tuning.\n")
 
-chunks, normalized, vectors, bm25, model = load_index(drop_toc=args.toc == "drop", pdf=PDF)
+chunks, normalized, vectors, bm25, model = load_index(drop_toc=args.toc == "drop", pdf=PDF,
+                                                     drop_pages={int(n) for n in args.drop_pages.split(",") if n})
 # GAO text breaks lines after hyphens ("F- 35"); make the answer check and the stored chunk text agree.
 canon = lambda s: re.sub(r"(?<=[A-Za-z0-9])- (?=[A-Za-z0-9])", "-", s)
 normalized = [canon(n) for n in normalized]
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 questions = answerable_questions(QUESTIONS, None if args.split == "all" else args.split)
-print(f"split={args.split}, toc={args.toc}, pool={args.pool}, {len(questions)} answerable questions, {len(chunks)} chunks\n")
+print(f"split={args.split}, toc={args.toc}, pool={args.pool}, drop_pages={args.drop_pages or '-'}, {len(questions)} answerable questions, {len(chunks)} chunks\n")
 
 ranks = {m: [] for m in METHODS}
 for q in questions:

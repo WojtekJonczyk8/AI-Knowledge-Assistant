@@ -59,14 +59,14 @@ def drop_dot_leaders(pages):
     return kept
 
 
-def load_index(drop_toc=False, prefix=False, pdf=PDF):
+def load_index(drop_toc=False, prefix=False, pdf=PDF, drop_pages=()):
     """Chunks (cleaned, sentence-aware, 500/100), normalized texts, embeddings, BM25 index, model.
 
     prefix=True: a section breadcrumb is put in front of the text that is embedded and indexed.
     Every chunk gets "index_text" (what was embedded/indexed); `normalized` and chunk["text"]
     stay the ORIGINAL text, which is what the answer rule checks.
     """
-    pages = clean_pages(extract_pages(pdf))
+    pages = [p for p in clean_pages(extract_pages(pdf)) if p["page_index"] not in drop_pages]
     if drop_toc:
         pages = drop_dot_leaders(pages)
     chunks = chunk_pages_by_sentence(pages, 500, 100)
