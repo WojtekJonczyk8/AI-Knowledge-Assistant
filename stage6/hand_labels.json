@@ -1,0 +1,242 @@
+{
+  "about": "Hand labels for stage6/generation.json (dev split), written by Claude after reading every answer and BEFORE any LLM judge was run. correct = gives the reference fact(s); wrong = states something else, or answers a different question; abstain = says the context does not contain the answer. For negative questions (should_abstain) abstain is the right behavior and anything else is wrong. 'borderline' marks answers where a reasonable grader could disagree. Not yet reviewed by the project owner.",
+  "labels": {
+    "oracle:1": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:2": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:4": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:5": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:7": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:8": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:10": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:11": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:13": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:16": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:17": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:19": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:20": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:22": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:23": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "oracle:25": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:1": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:2": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:4": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:5": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct, but adds the contractor-managed case that was not asked"
+    },
+    "rerank:7": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:8": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:10": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:11": {
+      "label": "abstain",
+      "should_abstain": false
+    },
+    "rerank:13": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:16": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:17": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:19": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct (four), but adds the recommendations' content"
+    },
+    "rerank:20": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:22": {
+      "label": "correct",
+      "should_abstain": false,
+      "borderline": "correct definition, plus an extra sentence about infeasibility"
+    },
+    "rerank:23": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:25": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "rerank:26": {
+      "label": "abstain",
+      "should_abstain": true
+    },
+    "rerank:28": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "same as vector:28"
+    },
+    "rerank:29": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "same as vector:29"
+    },
+    "vector:1": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:2": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:4": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:5": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:7": {
+      "label": "wrong",
+      "should_abstain": false,
+      "borderline": "lists related factors (data quality, a future interface) but never states the stated cause: ELMS has no interface with the contractors' systems"
+    },
+    "vector:8": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:10": {
+      "label": "wrong",
+      "should_abstain": false,
+      "borderline": "says the context does not address the question, then gives a different reason (why a full count is infeasible)"
+    },
+    "vector:11": {
+      "label": "abstain",
+      "should_abstain": false
+    },
+    "vector:13": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:14": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:16": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:17": {
+      "label": "abstain",
+      "should_abstain": false
+    },
+    "vector:19": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:20": {
+      "label": "abstain",
+      "should_abstain": false
+    },
+    "vector:22": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:23": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:25": {
+      "label": "correct",
+      "should_abstain": false
+    },
+    "vector:26": {
+      "label": "abstain",
+      "should_abstain": true
+    },
+    "vector:28": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "says the context does not name the contractor, but adds the report's figures for 'one prime contractor'"
+    },
+    "vector:29": {
+      "label": "abstain",
+      "should_abstain": true,
+      "borderline": "says the context gives no estimate, then lists other inventory costs from the report"
+    }
+  }
+}
