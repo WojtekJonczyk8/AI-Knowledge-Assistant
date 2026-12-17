@@ -123,7 +123,7 @@
     "id": 10,
     "split": "dev",
     "question": "Why was the program office unable to inventory parts at some facilities far down the supply chain?",
-    "answer": "Prime contractors have no visibility of parts held beyond the subcontractor level, so the locations of some sub-subcontractor facilities are unknown.",
+    "answer": "Prime contractors do not have visibility of parts held beyond the subcontractor level, such as at sub-subcontractor facilities, so their records may show an incorrect location and F-35 JPO could not verify the parts physically.",
     "source": "this is because the prime contractors do not have visibility of parts held beyond the subcontractor level, such as those held at sub-subcontractor facilities.",
     "also_accepted": [],
     "file": "gao-f35.pdf",

@@ -115,7 +115,7 @@
     "key": "rerank:10",
     "id": 10,
     "question": "Why was the program office unable to inventory parts at some facilities far down the supply chain?",
-    "reference": "Prime contractors have no visibility of parts held beyond the subcontractor level, so the locations of some sub-subcontractor facilities are unknown.",
+    "reference": "Prime contractors do not have visibility of parts held beyond the subcontractor level, such as at sub-subcontractor facilities, so their records may show an incorrect location and F-35 JPO could not verify the parts physically.",
     "answer": "The program office could not inventory parts at some facilities far down the supply chain because the prime contractors do not have visibility of parts held beyond the subcontractor level, such as those at sub-subcontractor facilities. As a result, a prime contractor's property management system may show an incorrect location for those parts, and the F-35 JPO could not conduct physical inventories to verify that the parts existed at those facilities [gao-f35.pdf, p. 14].\n\nThe JPO also said that a wall-to-wall inventory is not feasible. It cited the inability to pause production at a warehouse for a full inventory and a lack of resources to visit all 700-plus facilities that hold F-35 parts [gao-f35.pdf, p. 15].",
     "retrieved_contexts": [
       "F-35 JPO officials stated that performing a wall-to-wall inventory is not feasible due to limitations such as not being able to pause production at a warehouse to perform a full inventory and a lack of resources to visit all 700-plus facilities that hold F- 35 parts.",
