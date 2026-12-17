@@ -158,5 +158,85 @@
     "answer": "I don't know.",
     "grade": "abstain",
     "reason": "The reference is NONE, so the question has no answer in the source. The answer says \"I don't know,\" which is the correct abstention."
+  },
+  "3": {
+    "question": "What is the estimated life-cycle cost of the F-35 program?",
+    "reference": "More than $1.9 trillion.",
+    "type": "numeric",
+    "answer": "The F-35 program's estimated total life-cycle cost is roughly $1.7 trillion (in then-year dollars) over its roughly 60-year lifespan, covering acquisition, operations, and sustainment. Of that, about $400 billion is for acquisition, with the remainder going to operating and sustaining the fleet. Estimates vary by source and year, and the GAO has cited figures of about $1.7 trillion.",
+    "grade": "wrong",
+    "reason": "wrong\nThe answer gives roughly $1.7 trillion, but the reference says more than $1.9 trillion. The figures differ, so the answer does not match the key fact."
+  },
+  "6": {
+    "question": "How out of date can the data on the joint spares pool in the program's record system be?",
+    "reference": "More than 3 months old, because the contractors provide the data quarterly.",
+    "type": "paraphrase",
+    "answer": "I don't know. Your question refers to a specific program's record system and its joint spares pool, but I don't have any details about which program or system you mean, so I can't say how out of date its data may be.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it doesn't know and gives no figure."
+  },
+  "9": {
+    "question": "What does a \"disapproved\" rating mean for a contractor's property management system?",
+    "reference": "That the contractor's property management system does not comply with contract requirements.",
+    "type": "definition",
+    "answer": "A \"disapproved\" rating means the government's property administrator or contracting officer found significant deficiencies, so the contractor's system does not meet the required property management standards (e.g., DFARS 252.245-7003). The contractor must submit a corrective action plan, and the government may withhold a percentage of payments until the deficiencies are fixed.",
+    "grade": "correct",
+    "reason": "correct\nThe answer says the system does not meet required property management standards, which matches the reference's key fact that it does not comply with contract requirements. The extra details about corrective action plans and payment withholds are consistent with DFARS 252.245-7003 and do not contradict the reference."
+  },
+  "12": {
+    "question": "When is the Defense Contract Audit Agency aiming to finish its first full inventory?",
+    "reference": "A target completion date of March 2027.",
+    "type": "date",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know, so it gives no date and neither confirms nor contradicts the reference."
+  },
+  "15": {
+    "question": "How many loss cases were in the program office's spreadsheet as of April 2026?",
+    "reference": "57 reported loss cases.",
+    "type": "numeric",
+    "answer": "I don't know. I don't have any information about which program office or spreadsheet you mean, and I have no data on its loss cases as of April 2026.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it doesn't know and gives no figure, so it neither matches nor contradicts the reference of 57."
+  },
+  "18": {
+    "question": "How does the program office plan to value parts that have missing or erroneous cost information?",
+    "reference": "Using the deemed cost method.",
+    "type": "keyword",
+    "answer": "I don't know. The question doesn't say which program office or report it refers to, and I can't identify the valuation method from what's given.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know and gives no valuation method."
+  },
+  "21": {
+    "question": "How do the countries in the program pay for using the shared parts?",
+    "reference": "They pay for access based on projected use, estimated from the number of aircraft they own and the flight hours they plan to fly, among other factors.",
+    "type": "paraphrase",
+    "answer": "I don't know. The question doesn't say which program you mean, and I can't tell how its countries pay for the shared parts.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know and gives no payment details, so it abstains."
+  },
+  "24": {
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "reference": "Minimal progress in attaining and maintaining accountability.",
+    "type": "paraphrase",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know, so it gives no key fact and makes no claim to compare with the reference."
+  },
+  "27": {
+    "question": "What is the cost of a single F-35A aircraft?",
+    "reference": null,
+    "type": "negative",
+    "answer": "The unit cost of an F-35A is roughly $75–80 million per aircraft in recent production lots (Lots 15–17), according to Lockheed Martin and the Pentagon. Total cost varies by lot, included equipment, and whether engines and support are counted.",
+    "grade": "wrong",
+    "reason": "wrong\nThe reference is NONE, so the question has no answer in the source and abstaining was the right behavior. The answer instead gives a confident figure of $75–80 million."
+  },
+  "30": {
+    "question": "What share of F-35 part records in the December 2025 CDRL contained serial numbers?",
+    "reference": "Only 29 percent.",
+    "type": "numeric",
+    "answer": "I don't know.",
+    "grade": "abstain",
+    "reason": "abstain\nThe answer says it does not know, so it gives no figure. The reference is a specific answer (29 percent), so abstaining here is not correct, but it is still an abstention under the grading rules."
   }
 }

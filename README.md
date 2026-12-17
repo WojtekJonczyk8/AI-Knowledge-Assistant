@@ -436,12 +436,16 @@ only if rerank MRR rises by 0.10 or more and no answer falls from the top 3 to o
   vocabulary gap (reference: "minimal progress in attaining and maintaining accountability"):
   vector rank 34, hybrid and rerank 11, BM25 4.
 
-**Closed-book baseline (`closed_book.py`, dev only)**
+**Closed-book baseline (`closed_book.py`)**
 - Claude, no document, "I don't know" allowed: 2 of 17 correct (the DD Form 200 and the textbook
   definition of a wall-to-wall inventory, general knowledge), 14 abstained, 1 wrong (Q1: "1993-1994",
   confidently; the report says November 1996). Negatives: 2 abstained, 1 bluffed (Q28 named
-  Lockheed Martin; the report says only "one prime contractor"). Contamination is low, so
-  retrieval gains mean something. Not run on test.
+  Lockheed Martin; the report says only "one prime contractor").
+- Test split: 1 of 9 correct (Q9, the "disapproved" rating, general DFARS knowledge), 1 wrong
+  (Q3: "$1.7 trillion" against the report's "more than $1.9 trillion"), 7 abstained; the negative
+  (Q27) got a confident "$75-80 million per aircraft". Combined: 3 of 26 correct, 2 wrong, 21
+  abstained, and 2 of 4 negatives were bluffs. Contamination is low, so retrieval gains mean
+  something, and the closed-book failures are confident wrong answers, not silence.
 
 **Generation (`generate.py`), graded by hand and by the judge**
 - Configs: vector top 5, hybrid + rerank top 5, and "oracle" (only the gold chunk) to separate
@@ -450,7 +454,7 @@ only if rerank MRR rises by 0.10 or more and no answer falls from the top 3 to o
 
 | config | dev correct (17) | test correct (9) | combined |
 |---|---|---|---|
-| closed-book | 2/17 | not run | |
+| closed-book | 2/17 | 1/9 | 3/26 |
 | vector top 5 | 12 | 8 | 20/26 |
 | hybrid + rerank top 5 | 16 | 8 | 24/26 |
 | oracle | 17 | 9 | 26/26 |
@@ -520,6 +524,6 @@ A generation call is about $0.0026 (940 input tokens, 150 output).
 **Next**
 - Questions that need two chunks (AND labels, so recall@k in the strict sense), and a split
   balanced by question type.
-- Closed-book on the test split; a second judge model; faithfulness without a reference.
+- A second judge model; faithfulness without a reference.
 - Q24-type vocabulary gaps: a corpus description in the rewrite prompt, document expansion (Claude
   writes the questions each chunk answers), a larger candidate pool only with a cheaper reranker.
