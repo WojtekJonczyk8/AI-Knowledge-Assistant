@@ -1,0 +1,80 @@
+{
+  "rerank:5": {
+    "faithfulness": 1.0,
+    "factual_correctness": 0.33,
+    "context_recall": 1.0
+  },
+  "rerank:11": {
+    "faithfulness": 0.6,
+    "context_recall": 0.0
+  },
+  "rerank:26": {
+    "faithfulness": 0.7142857142857143
+  },
+  "rerank:1": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:2": {
+    "faithfulness": 0.8333333333333334,
+    "context_recall": 1.0
+  },
+  "rerank:4": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:7": {
+    "faithfulness": 0.875,
+    "context_recall": 1.0
+  },
+  "rerank:8": {
+    "faithfulness": 1.0,
+    "context_recall": 0.5
+  },
+  "rerank:10": {
+    "faithfulness": 1.0,
+    "context_recall": 0.0
+  },
+  "rerank:13": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:14": {
+    "faithfulness": 0.6666666666666666,
+    "context_recall": 1.0
+  },
+  "rerank:16": {
+    "faithfulness": 0.6666666666666666,
+    "context_recall": 1.0
+  },
+  "rerank:17": {
+    "faithfulness": 0.75,
+    "context_recall": 1.0
+  },
+  "rerank:19": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:20": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:22": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:23": {
+    "faithfulness": 0.5,
+    "context_recall": 1.0
+  },
+  "rerank:25": {
+    "faithfulness": 1.0,
+    "context_recall": 1.0
+  },
+  "rerank:28": {
+    "faithfulness": 0.75
+  },
+  "rerank:29": {
+    "faithfulness": 0.8888888888888888
+  }
+}

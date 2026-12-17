@@ -1,0 +1,282 @@
+[
+  {
+    "key": "rerank:5",
+    "id": 5,
+    "question": "Which form is used to report a lost part at a government-managed facility?",
+    "reference": "The Financial Liability Investigation of Property Loss form, DD Form 200.",
+    "answer": "The Financial Liability Investigation of Property Loss form, DD Form 200, is used to report losses identified at government-managed facilities. The facility investigates and adjudicates the loss, then reports it to F-35 JPO on this form [gao-f35.pdf, p. 6]. The form also helps financial liability officers determine who is responsible for lost, damaged, or destroyed government property at those facilities [gao-f35.pdf, p. 6].\n\nBy contrast, losses of parts held at contractor-managed facilities should be reported in the GFP Module and adjudicated by DCMA [gao-f35.pdf, p. 6].",
+    "retrieved_contexts": [
+      "For example, according to DOD officials, losses of parts held at contractor-managed facilities should be reported in the Government Furnished Property (GFP) Module and adjudicated by DCMA.14 In contrast, losses identified at government-managed facilities are investigated and adjudicated by the facility and the loss is reported to F-35 JPO using the Financial Liability Investigation of Property Loss form (DD Form 200).15 12For this report, “DOD officials” refers to officials who are outside of",
+      "• Two cases, with a total value of about $2,400, were incorrectly reported by an international subcontractor facility on a DD Form 200 rather than in the GFP Module. F-35 JPO officials stated that because the losses submitted on DD Form 200s have already been investigated and adjudicated at their respective government-managed facilities, F-35 JPO’s role in the process is primarily to provide approval for inventory adjustments.",
+      "DOD developed the GFP Module to provide end-to-end accountability within a single integrated system for all GFP transactions. DOD and contractor personnel use the GFP Module to track processes such as shipment, receipt, losses, and disposition of F-35 parts. 15The DD Form 200 is used to aid financial liability officers in determining who is responsible for lost, damaged, or destroyed government property that occurs at government-managed facilities.",
+      "Specifically, it must rely on staff at contractor-managed and government-managed facilities to identify, report, and track the quantity of losses of F-35 parts. Without a reliable baseline and ongoing periodic inventories, F-35 JPO lacks a basis to verify reported losses.",
+      "Further, as of March 2026, F-35 JPO did not know the status of lost F-35 parts valued at over $85 million that GAO reported on in 2023. Also, F-35 JPO has not established procedures for effectively reviewing losses reported at government- managed facilities. Unless it implements procedures for monitoring losses, F-35 JPO will not know the full extent of losses of F-35 parts, and its ability to mitigate losses in the future will be decreased, reducing its ability to detect fraud, waste, or theft."
+    ]
+  },
+  {
+    "key": "rerank:11",
+    "id": 11,
+    "question": "What reasons did program officials give for not doing a complete count of every part at every site?",
+    "reference": "They said it is not feasible: production cannot be paused at a warehouse for a full count, and there are not enough resources to visit all 700-plus facilities.",
+    "answer": "I don't know. The context does not say why program officials did not do a complete count of every part at every site. It does say that F-35 JPO's recent physical inventory did not fully verify existence because the records it used were not reliable [gao-f35.pdf, p. 13]. It also says that F-35 JPO's inventory procedures did not validate completeness (wall-to-wall verification) [gao-f35.pdf, p. 14]. Neither passage gives reasons from program officials.",
+    "retrieved_contexts": [
+      "As a result, these parts may not be included in the inventory records that F-35 JPO uses for conducting physical inventories. Further, we found that F-35 JPO’s inventory procedures still did not validate completeness of F-35 parts, which ensures that every F-35 part that is physically present at the designated facility is in the records (also referred to as wall-to-wall verification).",
+      "Because the F-35 program does not have its own complete records of F-35 parts, the prime contractors’ records continue to be the only source of data available. However, we identified that some of the data entered in ELMS are either incomplete or inaccurate. For example: • As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
+      "However, we found that the records of F-35 parts were still not reliable for establishing a baseline because the physical inventories did not fully verify the existence or validate the completeness of the parts. F-35 JPO’s recent physical inventory of F-35 parts did not fully verify existence, which ensures that every F-35 part listed in property records is physically present at the designated facility. This is because the records F-35 JPO used to perform its inventory are not reliable.",
+      "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
+      "GAO also interviewed DOD officials and conducted site visits. What GAO Recommends GAO is making four recommendations, including for DOD to develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four recommendations and cited actions it is taking to address them."
+    ]
+  },
+  {
+    "key": "rerank:26",
+    "id": 26,
+    "question": "How many F-35 aircraft has DOD received so far?",
+    "reference": "",
+    "answer": "I don't know. The provided context doesn't say how many F-35 aircraft DOD has received. It covers the program's cost, the roughly 26 million parts valued at about $31 billion, and deficiencies in accounting for those parts [gao-f35.pdf, p. 1].",
+    "retrieved_contexts": [
+      "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
+      "441 G St. N.W. Washington, DC 20548 November 9, 2026 Congressional Committees The F-35 Lightning II aircraft is the Department of Defense’s (DOD) most costly weapon system in history, with overall costs for the F-35 program estimated to be more than $1.9 trillion over its life cycle. The program participants are the Department of the Air Force, Department of the Navy, and U.S. Marine Corps, along with seven international partners and other foreign military sales customers.",
+      "Marine Corps, along with seven international partners and other foreign military sales customers. The program is designed so that its participants share a common pool of F-35 parts, such as engines, tires, support equipment, bolts, and screws. As of March 2026, DOD estimates that the F-35 program includes approximately 26 million of these parts, with a total value of approximately $31 billion.",
+      "However, as we and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts. Since fiscal year 2019, DOD auditors 1The $1.9 trillion overall cost comprises approximately $542 billion in DOD’s planned acquisition costs and DOD’s estimated $1.4 trillion in costs to operate and support the F- 35 aircraft through the end of program operations, in year 2088.",
+      "In total, 26 of the 34 recommendations issued by GAO and DOD OIG remained open. 18GAO, F-35 Program: DOD Needs Better Accountability for Global Spare Parts and Reporting of Losses Worth Millions, GAO-23-106098 (Washington, D.C.: May 23, 2023); GAO-22-105002; and F-35 Aircraft Sustainment: DOD Needs to Address Substantial Supply Chain Challenges, GAO-19-321 (Washington, D.C.: Apr. 25, 2019). 19Department of Defense, Office of Inspector General, Management Advisory: DOD’s Ability to Financially"
+    ]
+  },
+  {
+    "key": "rerank:1",
+    "id": 1,
+    "question": "When was the F-35 program started?",
+    "reference": "In November 1996.",
+    "answer": "The F-35 program was initiated in November 1996. It is a joint, multinational acquisition program intended to develop and field a family of F-35 aircraft for its program participants [gao-f35.pdf, p. 4].",
+    "retrieved_contexts": [
+      "We believe that the evidence obtained provides a reasonable basis for our findings and conclusions based on our audit objectives. Initiated in November 1996, the F-35 program is a joint, multinational acquisition program intended to develop and field a family of F-35 aircraft for its program participants.",
+      "the losses, or how or if the losses were adjudicated. According to F-35 JPO officials, these records were not maintained. As of June 2026, F-35 JPO had started drafting oversight procedures but had not identified an expected completion date. As previously noted, F-35 JPO does not have its own complete records of F-35 parts, so it faces several compounding operational and financial risks.",
+      "As of August 2026, this recommendation remained open. Similarly, the DOD OIG has issued two reports and a total of 17 recommendations related to DOD’s financial management of the F-35 program. For example, in 2023, DOD OIG reported that DOD did not have controls to verify the existence and completeness of F-35 parts.",
+      "Report Joint Strike Fighter Inventory, DODIG-2023-096 (Alexandria, Va.: July 21, 2023), and Audit of Management of Government-Owned Property Supporting the F-35 Program, DODIG-2019-062 (Alexandria, Va.: Mar. 13, 2019). Recent Reviews of the F- 35 Program",
+      "Since fiscal year 2019, GAO has issued three reports and a total of 17 recommendations related to DOD’s financial management of the F-35 program. For example, in 2022, we found that F-35 JPO did not have procedures for conducting periodic inventories, leading to an increased risk that F-35 JPO will not be able to execute an inventory in accordance with DOD policy."
+    ]
+  },
+  {
+    "key": "rerank:2",
+    "id": 2,
+    "question": "How many parts are in the F-35 program, and what are they worth?",
+    "reference": "About 26 million parts, worth about $31 billion (as of March 2026).",
+    "answer": "The F-35 program includes approximately 26 million parts, valued at approximately $31 billion [gao-f35.pdf, pdf page 2]. As of March 2026, DOD's estimate is the same: about 26 million parts with a total value of approximately $31 billion [gao-f35.pdf, p. 1]. These parts are held at over 700 contractor- and government-managed facilities around the world [gao-f35.pdf, pdf page 2].",
+    "retrieved_contexts": [
+      "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
+      "Marine Corps, along with seven international partners and other foreign military sales customers. The program is designed so that its participants share a common pool of F-35 parts, such as engines, tires, support equipment, bolts, and screws. As of March 2026, DOD estimates that the F-35 program includes approximately 26 million of these parts, with a total value of approximately $31 billion.",
+      "Figure 1: F-35 Program Asset Categories Millions of F-35 parts worth billions of dollars are located domestically and internationally at over 700 contractor-managed and government-managed facilities. Contractor-managed facilities, which hold about 30 percent of parts, include prime contractor, subcontractor, sub-subcontractor, and vendor facilities in the F-35 program’s supply chain.",
+      "Because the F-35 program does not have its own complete records of F-35 parts, the prime contractors’ records continue to be the only source of data available. However, we identified that some of the data entered in ELMS are either incomplete or inaccurate. For example: • As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
+      "In total, 26 of the 34 recommendations issued by GAO and DOD OIG remained open. 18GAO, F-35 Program: DOD Needs Better Accountability for Global Spare Parts and Reporting of Losses Worth Millions, GAO-23-106098 (Washington, D.C.: May 23, 2023); GAO-22-105002; and F-35 Aircraft Sustainment: DOD Needs to Address Substantial Supply Chain Challenges, GAO-19-321 (Washington, D.C.: Apr. 25, 2019). 19Department of Defense, Office of Inspector General, Management Advisory: DOD’s Ability to Financially"
+    ]
+  },
+  {
+    "key": "rerank:4",
+    "id": 4,
+    "question": "What share of the parts is held at contractor-managed facilities?",
+    "reference": "About 30 percent (the remaining 70 percent are at government-managed facilities).",
+    "answer": "Contractor-managed facilities hold about 30 percent of the F-35 parts [gao-f35.pdf, p. 5]. Government-managed facilities hold the remaining 70 percent [gao-f35.pdf, p. 6].",
+    "retrieved_contexts": [
+      "Figure 1: F-35 Program Asset Categories Millions of F-35 parts worth billions of dollars are located domestically and internationally at over 700 contractor-managed and government-managed facilities. Contractor-managed facilities, which hold about 30 percent of parts, include prime contractor, subcontractor, sub-subcontractor, and vendor facilities in the F-35 program’s supply chain.",
+      "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
+      "managed facilities are based on contractual requirements. Government- managed facilities, which hold the remaining 70 percent of parts, include facilities such as DOD installations and Defense Logistics Agency warehouses. The oversight and property management for these parts is assumed by the government and conducted in accordance with DOD agencywide, component-level, and F-35 JPO guidance, such as the F-35 Supply Sustainment Operations Policy.",
+      "We found that in fiscal year 2025, F-35 JPO was still performing physical inventories that did not fully capture all F-35 parts, findings that are similar to what we previously reported. Since fiscal year 2020, F-35 JPO has spent at least $17 million conducting physical inventories of F-35 parts held at contractor-managed and government-managed facilities.",
+      "According to F-35 JPO officials, they have requested a list of sub- subcontractor facility locations that hold F-35 parts from the prime contractors; however, as of August 2026, these officials did not know when the prime contractors would provide the listing. • Some F-35 parts in transit may not be included in physical inventories. Parts that are sent for repair or are in transit through commercial shippers may not be tracked in either a contractor- managed or a government-managed system."
+    ]
+  },
+  {
+    "key": "rerank:7",
+    "id": 7,
+    "question": "Why can't the F-35 program's property record system pick up changes to parts in real time?",
+    "reference": "Because ELMS does not currently interface with the two prime contractors' property management systems.",
+    "answer": "The F-35 program's property record system (ELMS) can't capture real-time changes because it does not currently interface with the two prime contractors' property management systems [gao-f35.pdf, p. 10]. As a result, F-35 JPO cannot take advantage of ELMS's capability to capture real-time changes, such as the relocation or use of an F-35 part [gao-f35.pdf, p. 10].\n\nInstead, F-35 JPO updates ELMS records using data from multiple sources. For example, it generally uploads data from the Lightning II Support Equipment Management System (support equipment) and the Alternate Mission Equipment Tracking System (aircraft armament equipment) when it receives their daily change reports [gao-f35.pdf, p. 10].\n\nIn 2022, GAO reported that F-35 JPO was in the planning phase of developing interfaces between ELMS and the contractors' systems, which would allow real-time updates [gao-f35.pdf, p. 11].",
+    "retrieved_contexts": [
+      "For instance, records of F-35 parts in the F-35 program’s accountable property system of record (APSR) remain unreliable, since they do not reflect real-time changes and are inaccurate and incomplete. Also, the F-35 Joint Program Office (JPO) has not fully developed procedures to validate the accuracy of data it enters into the APSR. GAO has an open recommendation addressing this issue (GAO-22-105002).",
+      "In 2022, we reported that F-35 JPO’s records of F-35 parts in ELMS were not reliable for asset accountability and financial reporting due to timeliness and data quality issues. For this report, we found that these issues continue as of August 2026. F-35 JPO cannot take advantage of ELMS’s capability to capture real- time changes to records, such as the relocation or use of an F-35 part, according to DOD officials.",
+      "We reported in 2022 that F-35 JPO was in the planning phase of developing interfaces between ELMS and the two prime contractors’ property management systems. These interfaces would allow ELMS to be updated with changes to its records of F-35 parts in real time.",
+      "This is because ELMS does not currently interface with the two prime contractors’ property management systems. Therefore, F-35 JPO updates records of F-35 parts in ELMS using data from multiple sources. Specifically, F-35 JPO generally uploads data from the Lightning II Support Equipment Management System (support equipment) and the Alternate Mission Equipment Tracking System (aircraft armament equipment) into ELMS when it receives the daily change reports from these systems.",
+      "contractor is required to deliver to F- 35 JPO. Pervasive Problems Continue to Impede DOD’s Ability to Account for F-35 Parts F-35 JPO Still Cannot Rely on Its Records of F- 35 Parts for Asset Accountability or Financial Reporting Records of F-35 Parts Do Not Reflect Real-Time Changes"
+    ]
+  },
+  {
+    "key": "rerank:8",
+    "id": 8,
+    "question": "How many parts in maintenance or repair had not been entered into ELMS as of March 2026, and what were they worth?",
+    "reference": "Approximately 17,000 parts, worth about $1.3 billion (possibly as much as $2.5 billion).",
+    "answer": "As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status. Their total value was about $1.3 billion [gao-f35.pdf, p. 11].\n\nThe context adds that there could be other parts in maintenance or repair that were not in the source document, so the population in ELMS may be incomplete [gao-f35.pdf, p. 11].",
+    "retrieved_contexts": [
+      "Because the F-35 program does not have its own complete records of F-35 parts, the prime contractors’ records continue to be the only source of data available. However, we identified that some of the data entered in ELMS are either incomplete or inaccurate. For example: • As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
+      "According to these officials, there could also be parts in a maintenance or repair status that were not included in the source document, resulting in an incomplete population of parts in ELMS. • Only 29 percent of records of F-35 parts in a December 2025 CDRL contained serial numbers and 43 percent contained National Stock Numbers, indicating a possible data quality error. • Almost 6 percent of records of F-35 parts, also from the December 2025 CDRL, showed an acquisition cost of $0.01 or less,",
+      "In 2022, we reported that F-35 JPO’s records of F-35 parts in ELMS were not reliable for asset accountability and financial reporting due to timeliness and data quality issues. For this report, we found that these issues continue as of August 2026. F-35 JPO cannot take advantage of ELMS’s capability to capture real- time changes to records, such as the relocation or use of an F-35 part, according to DOD officials.",
+      "Further, as of March 2026, F-35 JPO did not know the status of lost F-35 parts valued at over $85 million that GAO reported on in 2023. Also, F-35 JPO has not established procedures for effectively reviewing losses reported at government- managed facilities. Unless it implements procedures for monitoring losses, F-35 JPO will not know the full extent of losses of F-35 parts, and its ability to mitigate losses in the future will be decreased, reducing its ability to detect fraud, waste, or theft.",
+      "We reported in 2023 that from May 2018 through October 2022, one prime contractor incurred losses of over 1 million F-35 parts valued at over $85 million. Of those total losses, the prime contractor had yet to report for adjudication approximately 940,000 parts valued at over $66 million."
+    ]
+  },
+  {
+    "key": "rerank:10",
+    "id": 10,
+    "question": "Why was the program office unable to inventory parts at some facilities far down the supply chain?",
+    "reference": "Prime contractors have no visibility of parts held beyond the subcontractor level, so the locations of some sub-subcontractor facilities are unknown.",
+    "answer": "The program office could not inventory parts at some facilities far down the supply chain because the prime contractors do not have visibility of parts held beyond the subcontractor level, such as those at sub-subcontractor facilities. As a result, a prime contractor's property management system may show an incorrect location for those parts, and the F-35 JPO could not conduct physical inventories to verify that the parts existed at those facilities [gao-f35.pdf, p. 14].\n\nThe JPO also said that a wall-to-wall inventory is not feasible. It cited the inability to pause production at a warehouse for a full inventory and a lack of resources to visit all 700-plus facilities that hold F-35 parts [gao-f35.pdf, p. 15].",
+    "retrieved_contexts": [
+      "F-35 JPO officials stated that performing a wall-to-wall inventory is not feasible due to limitations such as not being able to pause production at a warehouse to perform a full inventory and a lack of resources to visit all 700-plus facilities that hold F- 35 parts.",
+      "According to F-35 JPO officials, this is because the prime contractors do not have visibility of parts held beyond the subcontractor level, such as those held at sub-subcontractor facilities. As a result, a prime contractor’s property management system may show an incorrect location. Consequently, F-35 JPO could not conduct physical inventories to verify the existence of the parts at those facilities.",
+      "The F-35 supply chain is structurally unique in that all program participants have access to the DOD-owned F-35 parts. Program participants do not purchase these parts directly but instead pay for access based on projected use, which is estimated based on how many F-35 aircraft they own and the number of flight hours they plan to fly, among other factors.",
+      "According to F-35 JPO officials, the purpose of the most recent inventory was to verify the existence and validate the completeness of the parts in facilities’ property management systems in order to assess if the records of F-35 parts are reliable enough to establish a baseline in ELMS that could support both asset accountability and financial reporting.",
+      "Figure 1: F-35 Program Asset Categories Millions of F-35 parts worth billions of dollars are located domestically and internationally at over 700 contractor-managed and government-managed facilities. Contractor-managed facilities, which hold about 30 percent of parts, include prime contractor, subcontractor, sub-subcontractor, and vendor facilities in the F-35 program’s supply chain."
+    ]
+  },
+  {
+    "key": "rerank:13",
+    "id": 13,
+    "question": "How much does the Global Support Solution Reset strategy call for investing?",
+    "reference": "About $13.7 billion.",
+    "answer": "The Global Support Solution Reset strategy calls for an increased investment of about $13.7 billion to meet F-35 program performance objectives, including bringing the supply of F-35 parts to needed levels [gao-f35.pdf, p. 15].",
+    "retrieved_contexts": [
+      "As we have previously reported, DOD is implementing the Global Support Solution Reset strategy, which calls for an increased investment of about $13.7 billion to meet F-35 program performance objectives, including bringing the supply of F-35 parts to needed levels.",
+      "quantities nor will it be able to demonstrate accountability for additional parts that will be purchased as part of the Global Support Solution Reset. F-35 JPO has not established and implemented effective procedures for monitoring all losses of F-35 parts.",
+      "Marine Corps, along with seven international partners and other foreign military sales customers. The program is designed so that its participants share a common pool of F-35 parts, such as engines, tires, support equipment, bolts, and screws. As of March 2026, DOD estimates that the F-35 program includes approximately 26 million of these parts, with a total value of approximately $31 billion.",
+      "• Two cases, with a total value of about $2,400, were incorrectly reported by an international subcontractor facility on a DD Form 200 rather than in the GFP Module. F-35 JPO officials stated that because the losses submitted on DD Form 200s have already been investigated and adjudicated at their respective government-managed facilities, F-35 JPO’s role in the process is primarily to provide approval for inventory adjustments.",
+      "However, as we and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts. Since fiscal year 2019, DOD auditors 1The $1.9 trillion overall cost comprises approximately $542 billion in DOD’s planned acquisition costs and DOD’s estimated $1.4 trillion in costs to operate and support the F- 35 aircraft through the end of program operations, in year 2088."
+    ]
+  },
+  {
+    "key": "rerank:14",
+    "id": 14,
+    "question": "How much of the reported losses has the Defense Contract Management Agency so far held the prime contractor financially liable for?",
+    "reference": "Approximately $6 million of the $28 million reported.",
+    "answer": "DCMA has so far determined that the prime contractor should be held financially liable for approximately $6 million of the $28 million in reported losses [gao-f35.pdf, p. 16].",
+    "retrieved_contexts": [
+      "This process did not relieve the contractor of its financial liability for these losses. In fact, DCMA has so far determined that the prime contractor should be held financially liable for approximately $6 million of the $28 million reported, highlighting the critical need for proper adjudication to ensure that appropriate liability is determined.",
+      "We reported in 2023 that from May 2018 through October 2022, one prime contractor incurred losses of over 1 million F-35 parts valued at over $85 million. Of those total losses, the prime contractor had yet to report for adjudication approximately 940,000 parts valued at over $66 million.",
+      "In June 2025, DCMA authorized a onetime bulk reporting process allowing the prime contractor to submit all outstanding losses as of January 2026, with documentation supporting the circumstances of the losses and the corrective actions taken, for adjudication in the GFP Module. As of March 2026, the prime contractor had submitted approximately $28 million in losses of F-35 parts that were incurred from 2012 through 2025.",
+      "Specifically, F-35 JPO does not know the quantity, dollar value, location, reason for 34For the purposes of this report, loss means unintended, unforeseen, or accidental loss, damage, or destruction of government property. 35As we have previously reported, F-35 JPO does not have an independent record of F-35 parts, and the values of the lost parts are not the fully burdened cost, so the $85 million of identified losses by the prime contractor may not accurately represent the full quantity and",
+      "For example, according to DOD officials, losses of parts held at contractor-managed facilities should be reported in the Government Furnished Property (GFP) Module and adjudicated by DCMA.14 In contrast, losses identified at government-managed facilities are investigated and adjudicated by the facility and the loss is reported to F-35 JPO using the Financial Liability Investigation of Property Loss form (DD Form 200).15 12For this report, “DOD officials” refers to officials who are outside of"
+    ]
+  },
+  {
+    "key": "rerank:16",
+    "id": 16,
+    "question": "How soon after discovering a loss is the loss form supposed to be submitted?",
+    "reference": "Within 30 days of discovery.",
+    "answer": "The F-35 JPO guidance requires the DD Form 200 to be submitted within 30 days of discovery of the loss [gao-f35.pdf, p. 17].",
+    "retrieved_contexts": [
+      "For example: • Seven cases were missing the unit cost, which is important because, according to DOD guidance, the DD Form 200 is the official document to support the establishment of debts, relief from accountability, and adjustment of financial records.38 • Twenty-four cases, with a total value of almost $400,000, were reported more than 1 year after discovery, although F-35 JPO guidance requires submission of the DD Form 200 within 30 days of discovery of the loss.39 36Inventory adjustments",
+      "We found that F-35 JPO approved inventory adjustments36 for losses of F-35 parts without performing further follow-up even though some of the DD Form 200s were missing information or were not submitted in compliance with guidance. In September 2025, F-35 JPO began tracking losses in an ad hoc spreadsheet that captures information reported on the DD Form 200, such as the date the loss was discovered and the unit cost.",
+      "In June 2025, DCMA authorized a onetime bulk reporting process allowing the prime contractor to submit all outstanding losses as of January 2026, with documentation supporting the circumstances of the losses and the corrective actions taken, for adjudication in the GFP Module. As of March 2026, the prime contractor had submitted approximately $28 million in losses of F-35 parts that were incurred from 2012 through 2025.",
+      "Further, this guidance requires that circumstances of a loss must be promptly investigated to determine responsibility and liability for the lost parts. Without procedures for monitoring and analyzing submitted loss information, F-35 JPO will not know the full extent of losses of F-35 parts or why the losses occurred and it will be less able to mitigate future losses.",
+      "• Two cases, with a total value of about $2,400, were incorrectly reported by an international subcontractor facility on a DD Form 200 rather than in the GFP Module. F-35 JPO officials stated that because the losses submitted on DD Form 200s have already been investigated and adjudicated at their respective government-managed facilities, F-35 JPO’s role in the process is primarily to provide approval for inventory adjustments."
+    ]
+  },
+  {
+    "key": "rerank:17",
+    "id": 17,
+    "question": "How many accountable property officers do program office officials say the F-35 program needs?",
+    "reference": "About 12, spread among the contract property locations.",
+    "answer": "According to F-35 JPO officials, the program needs about 12 APOs spread among the various contract property locations. Additional APOs may be needed for contracts with higher volumes of government property [gao-f35.pdf, p. 20].",
+    "retrieved_contexts": [
+      "Such a team could provide backup when needed, such as when an APO leaves the program. According to F-35 JPO officials, however, the program needs about 12 APOs spread among the various contract property locations, with additional APOs possibly needed for contracts with higher volumes of government property. • Time commitment. According to DOD officials, the F-35 program needs full-time APOs.",
+      "According to DOD officials, the F-35 program needs full-time APOs. This is because F-35 JPO, unlike other DOD components, does not yet have (1) accountable property records for all F-35 parts in ELMS, (2) inventory information that is reported timely, or (3) supporting documentation for property accountability. Further, the large volume of F-35 parts necessitates full-time APOs.",
+      "To execute a property accountability program, DOD guidance outlines a tiered governance structure that consists of (1) a component property lead (CPL), who provides oversight and develops procedures, and (2) accountable property officers (APO), who have direct responsibility for executing procedures, such as maintaining accurate records in an APSR, 40DOD Instruction 5000.64. F-35 JPO Has Not Developed and Implemented Accountability Roles to Improve Oversight of F-35 Parts",
+      "GAO also interviewed DOD officials and conducted site visits. What GAO Recommends GAO is making four recommendations, including for DOD to develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four recommendations and cited actions it is taking to address them.",
+      "Records of F-35 Parts Are Not Reliable for Asset Accountability or Financial Reporting F-35 JPO has not established a mature, fully functioning property accountability program that would provide its accountable property officers with program- specific procedures and training to help them carry out their responsibilities. This limits the effectiveness of F-35 JPO’s oversight of asset accountability for F-35 parts, which, combined with the issues identified above, will affect warfighter readiness."
+    ]
+  },
+  {
+    "key": "rerank:19",
+    "id": 19,
+    "question": "How many recommendations does GAO make to the Department of Defense?",
+    "reference": "Four.",
+    "answer": "GAO makes four recommendations to the Department of Defense. These include developing, documenting, and implementing F-35 program-specific procedures for monitoring losses of F-35 parts, and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four [gao-f35.pdf, pdf page 2].",
+    "retrieved_contexts": [
+      "GAO also interviewed DOD officials and conducted site visits. What GAO Recommends GAO is making four recommendations, including for DOD to develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four recommendations and cited actions it is taking to address them.",
+      "In total, 26 of the 34 recommendations issued by GAO and DOD OIG remained open. 18GAO, F-35 Program: DOD Needs Better Accountability for Global Spare Parts and Reporting of Losses Worth Millions, GAO-23-106098 (Washington, D.C.: May 23, 2023); GAO-22-105002; and F-35 Aircraft Sustainment: DOD Needs to Address Substantial Supply Chain Challenges, GAO-19-321 (Washington, D.C.: Apr. 25, 2019). 19Department of Defense, Office of Inspector General, Management Advisory: DOD’s Ability to Financially",
+      "Since fiscal year 2019, GAO has issued three reports and a total of 17 recommendations related to DOD’s financial management of the F-35 program. For example, in 2022, we found that F-35 JPO did not have procedures for conducting periodic inventories, leading to an increased risk that F-35 JPO will not be able to execute an inventory in accordance with DOD policy.",
+      "Letter 1 Background 4 Pervasive Problems Continue to Impede DOD’s Ability to Account for F-35 Parts 10 DOD Is Taking Steps Toward Inclusion of F-35 Parts on Its Agencywide Financial Statements 22 Conclusions 23 Recommendations for Executive Action 23 Agency Comments 24 Appendix I Objectives, Scope, and Methodology 26 Appendix II Comments from the Department of Defense 28 Appendix III GAO Contact and Staff Acknowledgments 31 Figures Figure 1: F-35 Program Asset Categories 5 Figure 2:",
+      "We believe that if implemented effectively, these actions should address our recommendations. We are sending copies of this report to the appropriate congressional committees, the Secretary of Defense, the Under Secretary of Defense (Comptroller), the Under Secretary of Defense for Acquisition and Sustainment, and other interested parties. In addition, the report is available at no charge on the GAO website at https://www.gao.gov."
+    ]
+  },
+  {
+    "key": "rerank:20",
+    "id": 20,
+    "question": "Which installations did GAO visit to observe controls over parts?",
+    "reference": "Edwards Air Force Base (California), Hill Air Force Base (Utah) and Marine Corps Air Station Cherry Point (North Carolina).",
+    "answer": "GAO conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina. The purpose was to observe controls over the receipt, storage, and inventory procedures for F-35 parts at contractor-managed and government-managed facilities [gao-f35.pdf, p. 3][gao-f35.pdf, p. 27].",
+    "retrieved_contexts": [
+      "Also, to observe controls over the receipt, storage, and inventory procedures for F-35 parts at contractor-managed and government-managed facilities, we conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina.",
+      "Appendix I: Objectives, Scope, and Methodology differences identified. Additionally, to observe controls over the receipt, storage, and inventory procedures for F-35 parts at contractor-managed and government-managed facilities, we conducted site visits at Edwards Air Force Base, California; Hill Air Force Base, Utah; and Marine Corps Air Station Cherry Point, North Carolina.",
+      "GAO also interviewed DOD officials and conducted site visits. What GAO Recommends GAO is making four recommendations, including for DOD to develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four recommendations and cited actions it is taking to address them.",
+      "records in ELMS. • The processes and related controls that DOD has established and implemented for reporting, investigating, and adjudicating losses of F-35 parts identified at contractor-managed and government- managed facilities. We compared the procedures described by DOD officials during interviews and site visit observations to DOD’s documented policies and procedures.",
+      "This report, developed in connection with fulfilling that mandate, examines the extent to which DOD has (1) established and implemented procedures to account for F-35 parts and (2) made progress in including these parts on its agencywide financial statements. GAO reviewed, among other things, relevant reports, accounting standards, supporting documentation, and DOD policies and procedures. GAO also interviewed DOD officials and conducted site visits."
+    ]
+  },
+  {
+    "key": "rerank:22",
+    "id": 22,
+    "question": "What is a wall-to-wall inventory?",
+    "reference": "One in which the entire inventory of a location is counted at one time.",
+    "answer": "A wall-to-wall inventory is one in which the entire inventory of a location is counted at one time [gao-f35.pdf, p. 14].\n\nF-35 JPO officials said that performing one is not feasible. They cited limitations such as not being able to pause production at a warehouse to perform a full inventory, and a lack of resources to visit all 700-plus facilities that hold F-35 parts [gao-f35.pdf, p. 15].",
+    "retrieved_contexts": [
+      "F-35 JPO officials stated that performing a wall-to-wall inventory is not feasible due to limitations such as not being able to pause production at a warehouse to perform a full inventory and a lack of resources to visit all 700-plus facilities that hold F- 35 parts.",
+      "to be temporarily relieved from establishing and maintaining an acceptable property management system. According to DOD officials, because the same property management system is used to manage the joint spares pool, the issues identified in the analysis also apply to the pool. 31In a wall-to-wall inventory, the entire inventory of a location is counted at one time.",
+      "In February 2025, we closed this recommendation because F-35 JPO provided documentation showing how it would verify completeness and that it had elected to perform a 100 percent wall-to-wall physical inventory of F-35 parts and, therefore, forewent the feasibility analysis. However, as previously noted, the recent inventory performed by F-35 JPO did not include a wall-to-wall verification.",
+      "We previously recommended that F-35 JPO develop and document a plan for verifying the completeness of records of F-35 parts, including conducting an analysis and documenting the results on the feasibility of performing a wall-to-wall inventory to capture all F-35 parts.",
+      "Although F-35 JPO did not verify completeness through a wall-to-wall physical inventory, to verify both existence and completeness and to meet asset accountability and financial reporting objectives, in March 2026, OUSD (Comptroller) requested that the Defense Contract Audit Agency assist with establishing an auditable baseline of F-35 parts."
+    ]
+  },
+  {
+    "key": "rerank:23",
+    "id": 23,
+    "question": "What does the report mean by a \"loss\" of property?",
+    "reference": "Unintended, unforeseen, or accidental loss, damage, or destruction of government property.",
+    "answer": "The report defines \"loss\" as \"unintended, unforeseen, or accidental loss, damage, or destruction of government property\" [gao-f35.pdf, p. 16].",
+    "retrieved_contexts": [
+      "Specifically, F-35 JPO does not know the quantity, dollar value, location, reason for 34For the purposes of this report, loss means unintended, unforeseen, or accidental loss, damage, or destruction of government property. 35As we have previously reported, F-35 JPO does not have an independent record of F-35 parts, and the values of the lost parts are not the fully burdened cost, so the $85 million of identified losses by the prime contractor may not accurately represent the full quantity and",
+      "For example, according to DOD officials, losses of parts held at contractor-managed facilities should be reported in the Government Furnished Property (GFP) Module and adjudicated by DCMA.14 In contrast, losses identified at government-managed facilities are investigated and adjudicated by the facility and the loss is reported to F-35 JPO using the Financial Liability Investigation of Property Loss form (DD Form 200).15 12For this report, “DOD officials” refers to officials who are outside of",
+      "F-35 JPO officials stated that their primary focus has been on performing physical inventories and obtaining data for financial reporting. They acknowledged the need to develop procedures both to monitor the submission of loss information and to conduct analyses of reported losses of F-35 parts. DOD’s guidance requires it to oversee and manage an effective system of internal controls to ensure accountability of property to prevent loss, damage, theft, or waste.",
+      "To determine responsibility, the facts contributing to the loss, damage, destruction, or theft are investigated and documented on the DD Form 200. When completed, the DD Form 200 is the official document to support the establishment of debts, relief from accountability, and adjustment of accountable property records, supply system stock, and financial records.",
+      "As of April 2026, this spreadsheet included 57 reported loss cases of F-35 parts."
+    ]
+  },
+  {
+    "key": "rerank:25",
+    "id": 25,
+    "question": "Which of GAO's recommendations did the Department of Defense reject?",
+    "reference": "None. DOD concurred with all four recommendations.",
+    "answer": "DOD did not reject any of GAO's recommendations. GAO made four recommendations in this report, and DOD concurred with all four and cited actions it is taking to address them [gao-f35.pdf, pdf page 2]. GAO believes that, if implemented effectively, these actions should address its recommendations [gao-f35.pdf, p. 24].",
+    "retrieved_contexts": [
+      "In total, 26 of the 34 recommendations issued by GAO and DOD OIG remained open. 18GAO, F-35 Program: DOD Needs Better Accountability for Global Spare Parts and Reporting of Losses Worth Millions, GAO-23-106098 (Washington, D.C.: May 23, 2023); GAO-22-105002; and F-35 Aircraft Sustainment: DOD Needs to Address Substantial Supply Chain Challenges, GAO-19-321 (Washington, D.C.: Apr. 25, 2019). 19Department of Defense, Office of Inspector General, Management Advisory: DOD’s Ability to Financially",
+      "GAO also interviewed DOD officials and conducted site visits. What GAO Recommends GAO is making four recommendations, including for DOD to develop, document, and implement F-35 program-specific procedures for monitoring losses of F-35 parts and procedures and training for accountable property officers to carry out their responsibilities. DOD concurred with all four recommendations and cited actions it is taking to address them.",
+      "We believe that if implemented effectively, these actions should address our recommendations. We are sending copies of this report to the appropriate congressional committees, the Secretary of Defense, the Under Secretary of Defense (Comptroller), the Under Secretary of Defense for Acquisition and Sustainment, and other interested parties. In addition, the report is available at no charge on the GAO website at https://www.gao.gov.",
+      "Since fiscal year 2019, GAO has issued three reports and a total of 17 recommendations related to DOD’s financial management of the F-35 program. For example, in 2022, we found that F-35 JPO did not have procedures for conducting periodic inventories, leading to an increased risk that F-35 JPO will not be able to execute an inventory in accordance with DOD policy.",
+      "GAO has an open recommendation addressing this issue (GAO-22-105002). GAO also found that F-35 JPO’s physical inventory procedures did not adequately verify the existence and validate the completeness of F-35 parts. Without accurate data in its APSR and properly executed inventory procedures for F-35 parts, DOD management will not have the information it needs to support warfighter readiness and reliable financial reporting."
+    ]
+  },
+  {
+    "key": "rerank:28",
+    "id": 28,
+    "question": "Which prime contractor lost over 1 million F-35 parts between 2018 and 2022?",
+    "reference": "",
+    "answer": "The context doesn't name the prime contractor. It says only that \"one prime contractor incurred losses of over 1 million F-35 parts valued at over $85 million\" from May 2018 through October 2022 [gao-f35.pdf, p. 16].",
+    "retrieved_contexts": [
+      "We reported in 2023 that from May 2018 through October 2022, one prime contractor incurred losses of over 1 million F-35 parts valued at over $85 million. Of those total losses, the prime contractor had yet to report for adjudication approximately 940,000 parts valued at over $66 million.",
+      "In June 2025, DCMA authorized a onetime bulk reporting process allowing the prime contractor to submit all outstanding losses as of January 2026, with documentation supporting the circumstances of the losses and the corrective actions taken, for adjudication in the GFP Module. As of March 2026, the prime contractor had submitted approximately $28 million in losses of F-35 parts that were incurred from 2012 through 2025.",
+      "Further, as of March 2026, F-35 JPO did not know the status of lost F-35 parts valued at over $85 million that GAO reported on in 2023. Also, F-35 JPO has not established procedures for effectively reviewing losses reported at government- managed facilities. Unless it implements procedures for monitoring losses, F-35 JPO will not know the full extent of losses of F-35 parts, and its ability to mitigate losses in the future will be decreased, reducing its ability to detect fraud, waste, or theft.",
+      "Because the F-35 program does not have its own complete records of F-35 parts, the prime contractors’ records continue to be the only source of data available. However, we identified that some of the data entered in ELMS are either incomplete or inaccurate. For example: • As of March 2026, F-35 JPO had not entered approximately 17,000 parts into ELMS that were in a maintenance or repair status and had a total value of about $1.3 billion.",
+      "We found that in fiscal year 2025, F-35 JPO was still performing physical inventories that did not fully capture all F-35 parts, findings that are similar to what we previously reported. Since fiscal year 2020, F-35 JPO has spent at least $17 million conducting physical inventories of F-35 parts held at contractor-managed and government-managed facilities."
+    ]
+  },
+  {
+    "key": "rerank:29",
+    "id": 29,
+    "question": "How much did the Defense Contract Audit Agency estimate its first full inventory would cost?",
+    "reference": "",
+    "answer": "The context doesn't say. It states that the Defense Contract Audit Agency was in the early stages of developing an inventory plan, with a target completion date of March 2027 for its first full inventory [gao-f35.pdf, p. 15]. It gives no cost estimate for that inventory.\n\nThe only inventory costs mentioned are a $17 million total that includes approximately $12 million for the 2019 inventory and $5.5 million for the 2025 inventory, both out-of-cycle inventories done on an ad hoc basis [gao-f35.pdf, p. 13]. These are not estimates for the Defense Contract Audit Agency's first full inventory.",
+    "retrieved_contexts": [
+      "According to OUSD (Comptroller) officials, as of June 2026, the Defense Contract Audit Agency was in the early stages of developing an inventory plan and has a target completion date of March 2027 for its first full inventory. Since DOD’s physical inventories do not fully capture and verify the existence or validate the completeness of F-35 parts, it cannot be sure that its inventories have resulted in a complete or accurate baseline of all F-35 parts.",
+      "In part, the rating was due to the prime contractor’s failure to document relocation of parts and maintain auditable records of government property 26GAO-22-105002. 27The $17 million total includes approximately $12 million for the 2019 inventory and $5.5 million for the 2025 inventory, both of which were out-of-cycle inventories performed on an ad hoc basis.",
+      "However, as we and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts. Since fiscal year 2019, DOD auditors 1The $1.9 trillion overall cost comprises approximately $542 billion in DOD’s planned acquisition costs and DOD’s estimated $1.4 trillion in costs to operate and support the F- 35 aircraft through the end of program operations, in year 2088.",
+      "Although F-35 JPO did not verify completeness through a wall-to-wall physical inventory, to verify both existence and completeness and to meet asset accountability and financial reporting objectives, in March 2026, OUSD (Comptroller) requested that the Defense Contract Audit Agency assist with establishing an auditable baseline of F-35 parts.",
+      "DOD officials stated that this value may be as high as $2.5 billion when taking into account that the total did not include costs for all of the parts and those parts with costs may not have included what DOD paid to acquire assets for the government, including transportation and overhead costs (i.e., burden costs)."
+    ]
+  }
+]
