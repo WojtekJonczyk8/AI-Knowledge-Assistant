@@ -20,7 +20,10 @@ from extract_pages import extract_pages
 BULLET = re.compile(r"^(•|o)\s")
 # A sentence ends at . ! ? followed by whitespace and a capital letter (or quote/bracket).
 # "Fig. 4" is not split, because a digit follows.
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z“\"(])")
+# Second alternative: a footnote marker glued to the full stop ("quarterly.22 Consequently").
+# The marker is dropped and counts as a sentence end. It needs a letter or bracket before the
+# full stop, so version numbers like "CSF 1.1 Subcategories" are left alone.
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z“\"(])|(?<=[a-z)”’\"][.!?])\d{1,2}\s+(?=[A-Z“\"(])")
 
 
 def split_units(text):
