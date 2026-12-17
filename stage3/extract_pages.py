@@ -14,17 +14,25 @@ from pathlib import Path
 
 import pymupdf
 
-# A page label is a short line made only of digits ("15") or roman numerals ("iv").
-LABEL_PATTERN = re.compile(r"^(\d{1,4}|[ivxlc]{1,6})$")
+# A page label is a short line made only of digits ("15") or roman numerals ("iv"),
+# optionally written as "Page 15" (GAO reports do this).
+LABEL_PATTERN = re.compile(r"^(?:Page\s+)?(\d{1,4}|[ivxlc]{1,6})$")
 LABEL_SEARCH_LINES = 6  # the label sits near the top, under the running header
+
+
+def label_of(line):
+    """The page label if this line is one ("15", "iv" or "Page 15"), else None."""
+    match = LABEL_PATTERN.match(line.strip())
+    return match.group(1) if match else None
 
 
 def find_page_label(text):
     """Return the printed page number found in the first lines of a page, or None."""
     lines = [line.strip() for line in text.split("\n") if line.strip()]
     for line in lines[:LABEL_SEARCH_LINES]:
-        if LABEL_PATTERN.match(line):
-            return line
+        label = label_of(line)
+        if label:
+            return label
     return None
 
 

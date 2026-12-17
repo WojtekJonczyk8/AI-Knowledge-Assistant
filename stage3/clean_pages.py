@@ -10,7 +10,7 @@ Run from the project root:  python stage3/clean_pages.py [pdf_path]
 import sys
 from collections import Counter
 
-from extract_pages import extract_pages
+from extract_pages import extract_pages, label_of
 
 HEADER_WINDOW = 8        # only the first 8 non-empty lines of a page can be header
 HEADER_MIN_SHARE = 0.5   # a line is a header if it shows up on at least half the pages
@@ -41,7 +41,7 @@ def clean_page_text(text, header_lines, page_label):
         in_window = seen <= HEADER_WINDOW
         if in_window and stripped in header_lines:
             continue
-        if in_window and page_label and stripped == page_label and not label_removed:
+        if in_window and page_label and label_of(stripped) == page_label and not label_removed:
             label_removed = True
             continue
         if not stripped and not kept:  # blank lines left at the very top
