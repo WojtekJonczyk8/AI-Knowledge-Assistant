@@ -1,0 +1,66 @@
+{
+  "rerank:5": {
+    "question": "Which form is used to report a lost part at a government-managed facility?",
+    "config": "rerank",
+    "chunk_ids": [
+      46,
+      119,
+      48,
+      112,
+      5
+    ],
+    "answer": "The Financial Liability Investigation of Property Loss form, DD Form 200, is used to report losses identified at government-managed facilities. The facility investigates and adjudicates the loss, then reports it to F-35 JPO on this form [gao-f35.pdf, p. 6]. The form also helps financial liability officers determine who is responsible for lost, damaged, or destroyed government property at those facilities [gao-f35.pdf, p. 6].\n\nBy contrast, losses of parts held at contractor-managed facilities should be reported in the GFP Module and adjudicated by DCMA [gao-f35.pdf, p. 6].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 6"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 922,
+      "output": 207
+    }
+  },
+  "rerank:11": {
+    "question": "What reasons did program officials give for not doing a complete count of every part at every site?",
+    "config": "rerank",
+    "chunk_ids": [
+      91,
+      71,
+      82,
+      2,
+      10
+    ],
+    "answer": "I don't know. The context does not say why program officials did not do a complete count of every part at every site. It does say that F-35 JPO's recent physical inventory did not fully verify existence because the records it used were not reliable [gao-f35.pdf, p. 13]. It also says that F-35 JPO's inventory procedures did not validate completeness (wall-to-wall verification) [gao-f35.pdf, p. 14]. Neither passage gives reasons from program officials.",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 13",
+      "gao-f35.pdf, p. 14"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 886,
+      "output": 152
+    }
+  },
+  "rerank:26": {
+    "question": "How many F-35 aircraft has DOD received so far?",
+    "config": "rerank",
+    "chunk_ids": [
+      2,
+      15,
+      16,
+      17,
+      62
+    ],
+    "answer": "I don't know. The provided context doesn't say how many F-35 aircraft DOD has received. It covers the program's cost, the roughly 26 million parts valued at about $31 billion, and deficiencies in accounting for those parts [gao-f35.pdf, p. 1].",
+    "stop_reason": "end_turn",
+    "cited": [
+      "gao-f35.pdf, p. 1"
+    ],
+    "invented_labels": [],
+    "usage": {
+      "input": 1016,
+      "output": 91
+    }
+  }
+}
