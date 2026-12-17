@@ -59,20 +59,20 @@ def drop_dot_leaders(pages):
     return kept
 
 
-def load_index(drop_toc=False, prefix=False):
+def load_index(drop_toc=False, prefix=False, pdf=PDF):
     """Chunks (cleaned, sentence-aware, 500/100), normalized texts, embeddings, BM25 index, model.
 
     prefix=True: a section breadcrumb is put in front of the text that is embedded and indexed.
     Every chunk gets "index_text" (what was embedded/indexed); `normalized` and chunk["text"]
     stay the ORIGINAL text, which is what the answer rule checks.
     """
-    pages = clean_pages(extract_pages(PDF))
+    pages = clean_pages(extract_pages(pdf))
     if drop_toc:
         pages = drop_dot_leaders(pages)
     chunks = chunk_pages_by_sentence(pages, 500, 100)
     normalized = [normalize(c["text"]) for c in chunks]
     if prefix:
-        contexts = add_context(chunks, pages, find_headings(PDF))
+        contexts = add_context(chunks, pages, find_headings(pdf))
         texts = [f"{ctx}\n{c['text']}" if ctx else c["text"] for c, ctx in zip(chunks, contexts)]
     else:
         texts = [c["text"] for c in chunks]
@@ -96,5 +96,8 @@ def is_answer(normalized_chunk, sources):
     return any(s in normalized_chunk for s in sources)
 
 
-def answerable_questions():
-    return [q for q in json.load(open("eval/questions_nist.json")) if q["source"] is not None]
+def answerable_questions(path="eval/questions_nist.json", split=None):
+    """Questions that have a source. split="dev"/"test" keeps only that part (files without a
+    "split" field, like the NIST set, are not filtered)."""
+    questions = json.load(open(path, encoding="utf-8"))
+    return [q for q in questions if q["source"] is not None and split in (None, q.get("split", split))]
