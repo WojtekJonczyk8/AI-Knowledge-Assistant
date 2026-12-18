@@ -1,0 +1,32 @@
+"""Stage 7: the small rules of the API contract, in one place.
+
+The fixture builder, the fixture checker and (later) the FastAPI backend all import these, so a
+rule is written once. See stage7/api_contract.md for what each one means.
+"""
+import math
+import re
+
+# `abstained` is true when the answer BEGINS with "I don't know" (decision 1 in the contract).
+ABSTAIN = re.compile(r"^\W*(?:i\s+)?(?:do\s+not|don['’]t)\s+know\b", re.IGNORECASE)
+
+# A citation label written by the model, e.g. [gao-f35.pdf, p. 14] or [gao-f35.pdf, pdf page 2]
+# (the same pattern stage6/generate.py uses). Group 1 is the label without the brackets.
+CITATION = re.compile(r"\[([^\[\]]+?, (?:p\. [^\[\]]+|pdf page \d+))\]")
+
+
+def is_abstained(answer):
+    return bool(ABSTAIN.search(answer))
+
+
+def page_display(page_index, page_label):
+    """"p. 14" when the page has a printed label, else "pdf page 3" (1-based)."""
+    return f"p. {page_label}" if page_label else f"pdf page {page_index + 1}"
+
+
+def source_label(file, page_index, page_label):
+    return f"{file}, {page_display(page_index, page_label)}"
+
+
+def relevance_from_logit(score):
+    """sigmoid(score): only for drawing a bar. NOT a probability."""
+    return 1.0 / (1.0 + math.exp(-score))

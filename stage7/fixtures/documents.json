@@ -1,0 +1,49 @@
+{
+  "name": "documents",
+  "description": "GET /api/documents with one document in each status.",
+  "note": "The first document is the real GAO PDF (page and chunk counts computed). The other two are synthetic examples of the processing and failed states.",
+  "documents": [
+    {
+      "id": "ed29f770ad2b",
+      "name": "gao-f35.pdf",
+      "type": "pdf",
+      "size_bytes": 1389094,
+      "pages": 36,
+      "chunks": 186,
+      "status": "ready",
+      "progress": 1.0,
+      "stage": null,
+      "error": null,
+      "added_at": "2026-12-18T09:30:00Z"
+    },
+    {
+      "id": "0f1e2d3c4b5a",
+      "name": "meeting-notes.md",
+      "type": "md",
+      "size_bytes": 18234,
+      "pages": null,
+      "chunks": null,
+      "status": "processing",
+      "progress": 0.55,
+      "stage": "embedding",
+      "error": null,
+      "added_at": "2026-12-18T09:41:12Z"
+    },
+    {
+      "id": "9a8b7c6d5e4f",
+      "name": "scan.pdf",
+      "type": "pdf",
+      "size_bytes": 2048000,
+      "pages": null,
+      "chunks": null,
+      "status": "failed",
+      "progress": 0.1,
+      "stage": null,
+      "error": {
+        "code": "no_text",
+        "message": "No text could be extracted. The PDF looks like a scan."
+      },
+      "added_at": "2026-12-18T09:44:03Z"
+    }
+  ]
+}

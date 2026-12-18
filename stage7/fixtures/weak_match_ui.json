@@ -1,0 +1,1040 @@
+{
+  "name": "weak_match_ui",
+  "description": "SYNTHETIC. The hedged answer with weak_match set to true, only to exercise the warning state in the UI. A real server sends null until the threshold is calibrated (step 7e).",
+  "note": "Synthetic: weak_match was edited by hand. Question, passages, answer text and token usage are real (GAO F-35 report, stage 6 generation.json, config rerank). Scores and timings are made up: stage 6 did not store them.",
+  "source": {
+    "eval_question_id": 24,
+    "generation_key": "rerank:24"
+  },
+  "request": {
+    "question": "How does GAO sum up the department's progress on accounting for the parts?",
+    "document_ids": null,
+    "mode": "hybrid_rerank",
+    "top_k": 5,
+    "pool": 30
+  },
+  "events": [
+    {
+      "event": "status",
+      "data": {
+        "stage": "searching"
+      }
+    },
+    {
+      "event": "status",
+      "data": {
+        "stage": "reranking"
+      }
+    },
+    {
+      "event": "sources",
+      "data": {
+        "chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "ed29f770ad2b:9",
+            "document_id": "ed29f770ad2b",
+            "file": "gao-f35.pdf",
+            "page_index": 1,
+            "page_label": null,
+            "page_display": "pdf page 2",
+            "label": "gao-f35.pdf, pdf page 2",
+            "text": "This report, developed in connection with fulfilling that mandate, examines the extent to which DOD has (1) established and implemented procedures to account for F-35 parts and (2) made progress in including these parts on its agencywide financial statements. GAO reviewed, among other things, relevant reports, accounting standards, supporting documentation, and DOD policies and procedures. GAO also interviewed DOD officials and conducted site visits.",
+            "score": 1.4,
+            "relevance": 0.802
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ed29f770ad2b:1",
+            "document_id": "ed29f770ad2b",
+            "file": "gao-f35.pdf",
+            "page_index": 1,
+            "page_label": null,
+            "page_display": "pdf page 2",
+            "label": "gao-f35.pdf, pdf page 2",
+            "text": "United States Government Accountability Office Highlights F-35 PROGRAM DOD Needs to Strengthen Oversight of Tens of Billions of Dollars in Parts GAO-27-108713 November 2026 A report to congressional committees Contact: Asif A. Khan at khana@gao.gov What GAO Found The Department of Defense (DOD) continues to face challenges in accounting for F-35 parts, such as engines and tires.",
+            "score": 0.6,
+            "relevance": 0.646
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ed29f770ad2b:2",
+            "document_id": "ed29f770ad2b",
+            "file": "gao-f35.pdf",
+            "page_index": 1,
+            "page_label": null,
+            "page_display": "pdf page 2",
+            "label": "gao-f35.pdf, pdf page 2",
+            "text": "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
+            "score": -0.9,
+            "relevance": 0.289
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ed29f770ad2b:8",
+            "document_id": "ed29f770ad2b",
+            "file": "gao-f35.pdf",
+            "page_index": 1,
+            "page_label": null,
+            "page_display": "pdf page 2",
+            "label": "gao-f35.pdf, pdf page 2",
+            "text": "However, as GAO and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts. Title 31 of the U.S. Code includes a provision in statute for GAO to audit the U.S. government’s consolidated financial statements.",
+            "score": -1.7,
+            "relevance": 0.154
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ed29f770ad2b:164",
+            "document_id": "ed29f770ad2b",
+            "file": "gao-f35.pdf",
+            "page_index": 29,
+            "page_label": "26",
+            "page_display": "p. 26",
+            "label": "gao-f35.pdf, p. 26",
+            "text": "Appendix I: Objectives, Scope, and Methodology This report examines the extent to which the Department of Defense (DOD) has (1) established and implemented procedures to account for F- 35 parts and (2) made progress in including these parts on its agencywide financial statements.",
+            "score": -3.0,
+            "relevance": 0.047
+          }
+        ],
+        "timings_ms": {
+          "retrieval": 640
+        }
+      }
+    },
+    {
+      "event": "status",
+      "data": {
+        "stage": "generating"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "GAO's "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "overall "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "assessment "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "is "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "that "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "continues "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "to "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "face "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "challenges "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "in "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "accounting "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "for "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "F-35 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts, "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "such "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "as "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "engines "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "tires "
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "label": "gao-f35.pdf, pdf page 2",
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ". "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Specifically:\n\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "- "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**Scale:** "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "F-35 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "program "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "includes "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "approximately "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "26 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "million "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts, "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "valued "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "at "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "approximately "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "$31 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "billion "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "held "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "at "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "over "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "700 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "contractor- "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "government-managed "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "facilities "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "worldwide "
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "label": "gao-f35.pdf, pdf page 2",
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "- "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**Incomplete "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "records:** "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Although "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "owns "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "these "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts, "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "it "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "does "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "not "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "maintain "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "complete "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "records "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "of "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "them. "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "GAO "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "found "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "that "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "has "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "not "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "established "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "procedures "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "to "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ensure "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "its "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "own "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "records "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "are "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "sufficient "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "to "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "account "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "for "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "financially "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "report "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "on "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "the "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts "
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "label": "gao-f35.pdf, pdf page 2",
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "- "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**Long-standing "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "problems:** "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "As "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "GAO "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "auditors "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "have "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "previously "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "reported, "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "has "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "long-standing "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "ongoing "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "deficiencies "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "in "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "the "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "accountability "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "and "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "financial "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "reporting "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "of "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "F-35 "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts "
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "label": "gao-f35.pdf, pdf page 2",
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n\n"
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "provided "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "context "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "does "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "not "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "detail "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "DOD's "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "progress "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "in "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "including "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "these "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "parts "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "on "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "its "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "agencywide "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "financial "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "statements, "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "which "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "was "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "the "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "report's "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "second "
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "objective "
+      }
+    },
+    {
+      "event": "citation",
+      "data": {
+        "label": "gao-f35.pdf, p. 26",
+        "ranks": [
+          5
+        ]
+      }
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      }
+    },
+    {
+      "event": "done",
+      "data": {
+        "answer": "GAO's overall assessment is that DOD continues to face challenges in accounting for F-35 parts, such as engines and tires [gao-f35.pdf, pdf page 2]. Specifically:\n\n- **Scale:** The F-35 program includes approximately 26 million parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities worldwide [gao-f35.pdf, pdf page 2].\n- **Incomplete records:** Although DOD owns these parts, it does not maintain complete records of them. GAO found that DOD has not established procedures to ensure its own records are sufficient to account for and financially report on the parts [gao-f35.pdf, pdf page 2].\n- **Long-standing problems:** As GAO and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies in the accountability and financial reporting of F-35 parts [gao-f35.pdf, pdf page 2].\n\nThe provided context does not detail DOD's progress in including these parts on its agencywide financial statements, which was the report's second objective [gao-f35.pdf, p. 26].",
+        "cited_ranks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "invented_labels": [],
+        "abstained": false,
+        "weak_match": true,
+        "highlights": null,
+        "stop_reason": "end_turn",
+        "model": "claude-sonnet-5-5",
+        "config": {
+          "mode": "hybrid_rerank",
+          "top_k": 5,
+          "pool": 30
+        },
+        "timings_ms": {
+          "retrieval": 640,
+          "generation": 1480
+        },
+        "usage": {
+          "input_tokens": 833,
+          "output_tokens": 371
+        }
+      }
+    }
+  ]
+}

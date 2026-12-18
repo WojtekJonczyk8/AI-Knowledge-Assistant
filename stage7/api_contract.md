@@ -60,8 +60,10 @@ cross-encoder on the top 30, top 5 to the prompt (stage 6); citations in answers
 - `status`: `processing` | `ready` | `failed`.
 - While `processing`: `progress` is 0..1 and `stage` is `extracting` | `chunking` | `embedding` |
   `storing`. `pages` and `chunks` are `null` until known.
-- When `failed`: `error` is `{ "code", "message" }`. The document stays listed so the user can
-  delete it.
+- When `failed`: `error` is `{ "code", "message" }`, with `code` one of `no_text` (nothing could be
+  extracted, for example a scanned PDF), `parse_failed` (the file is corrupt or unreadable) or
+  `processing_failed` (anything else, for example the embedding step). The document stays listed so
+  the user can delete it.
 - Upload is asynchronous: `POST` returns `202` with the document in `processing` state.
   The client polls `GET /api/documents/{id}` (about once per second) until it is not `processing`.
 - Uploading a file that is already stored (same content hash, so the same `id`) is not an error:
@@ -156,6 +158,11 @@ it flushes the text as a normal `token`, and the label is reported in `done.inve
 - `ranks` lists **every** chunk in the prompt with that label, because two chunks can share a page.
   The chip shows the page; clicking it focuses `ranks[0]`.
 - The client appends a citation chip at the position of the event; it never parses `token` text for labels.
+- A label is a page, not a chunk, so it is a coarse citation. In the fixtures, `answer` cites p. 11 and
+  `ranks` is `[1, 2]` (two chunks on that page), and in `hedged_non_answer` four of the five chunks
+  are on "pdf page 2", so all five count as cited. `cited_ranks` can therefore overstate what the model
+  actually used. Making the model cite chunk numbers instead would be sharper, but it is a prompt change
+  (see "Still open").
 
 ### done
 
@@ -178,9 +185,12 @@ it flushes the text as a normal `token`, and the label is reported in `done.inve
 - `answer` is the full text including the raw labels, for copying and logging. The client renders from
   `token` and `citation` events, not from this field.
 - `cited_ranks` are the ranks the answer cited (sorted, unique). Cards not in it are shown dimmed.
-- `abstained`: v0.1 heuristic, **true when the answer contains no citation**. It is a heuristic and
-  can be wrong: a fluent answer that cites a passage which does not contain the answer (stage 6, Q24)
-  is `abstained: false`. This is why the UI always shows the evidence next to the answer (decision 1).
+- `abstained`: v0.1 rule, **true when the answer begins with "I don't know"** (case-insensitive,
+  ignoring leading punctuation and markdown), matched by
+  `^\W*(?:i\s+)?(?:do\s+not|don['’]t)\s+know\b`. It is a hint, not a verdict, and it misses cases
+  (decision 1): an abstention phrased "The context doesn't say ..." is `false`, and so is a
+  fluent answer that cites a passage which does not contain the answer (stage 6, Q24). This is why the UI
+  always shows the evidence next to the answer.
 - `weak_match`: `true` / `false` once a threshold has been calibrated on the evaluation set (step
   7e). Until then it is `null`, and the client shows no warning. The client must treat `null` as
   "unknown", never as `false`.
@@ -223,18 +233,24 @@ server.
 | `chunks[].cited` | `done.cited_ranks` |
 | `chunks[].mark` (highlighted sentence) | `done.highlights` (`null` in v0.1, so the prototype's `<mark>` is dropped for now) |
 | answer parts `{c: 1}` | `citation` events |
-| `state: "absent"` | `done.abstained` |
+| `state: "absent"` | `done.abstained` (answer begins with "I don't know") |
 | `state: "weak"` / `WEAK_THRESHOLD` | `done.weak_match` (stays `null` until 7e) |
 | `meta` line | `config` + `timings_ms` |
 | status steps | `status` events |
 
 ## Decisions
 
-1. **"Not in your documents" is a heuristic.** `abstained` is true when the answer has no citation. We keep
-   the stage 6 system prompt unchanged, because changing it would invalidate the measured generation
-   results and need an evaluation re-run. Known limit: a fluent non-answer that cites (Q24) is not
-   caught, which is why the evidence panel is always visible. A later experiment can measure
-   how often the heuristic is wrong on the 26 GAO questions.
+1. **"Not in your documents" is a narrow text rule.** The first plan was "no citation means abstained". Checked
+   against the 86 hand-labelled stage 6 answers it caught 0 of 12 abstentions, because the model
+   cites a source even while saying it doesn't know (Q27 starts "I don't know" and still cites p. 1).
+   The rule is now "the answer begins with I don't know": 8 of 12 caught, 0 false alarms on the
+   same 86 answers. The 4 misses are phrased "The context doesn't name/say ...". A broader phrase list
+   caught 12 of 12 but gave 4 false alarms and was fitted on these same answers, so we prefer
+   precision: a wrong "Not in your documents" banner on a good answer is worse than a missed one,
+   because the evidence panel shows the passages either way. The stage 6 system prompt stays unchanged
+   (changing it would invalidate the measured results). Known limits: the 4 misses, and a fluent non-answer that
+   cites (Q24). The proper fix, a structured `answerable` flag from the model, needs a prompt change and an
+   evaluation re-run, so it is a later experiment.
 2. **No sentence highlight in v0.1.** `highlights` is reserved and always `null`. The model cites a chunk,
    not a sentence, and we will not guess. Possible later experiment: the sentence in the cited chunk most
    similar to each answer sentence.
@@ -244,9 +260,23 @@ server.
 
 - **Conversation history.** Out of scope for v0.1 (single-turn). If it comes later, `ask` gets an optional
   `history` array, and retrieval needs a decision about query rewriting, which stage 6 turned off.
+- **Citation granularity.** Citing a page label (stage 3 prompt) makes `cited_ranks` coarse. Citing chunk
+  numbers would be exact, but changes the prompt that stage 6 measured, so it needs an evaluation re-run.
 
-## Next
+## Fixtures
 
-Shared example payloads (a normal answer, an abstention, a weak match, an error) in `stage7/fixtures/`.
-The mock stream in the frontend and the backend tests both read the same files, so the two sides
-cannot drift apart silently.
+Recorded example streams in `stage7/fixtures/`, read by both the frontend mock and the backend tests:
+
+| File | What it shows |
+|---|---|
+| `answer.json` | A normal answer, answer passage at rank 1 and cited (eval Q8). Two chunks share the cited page. |
+| `abstain.json` | "I don't know" (eval Q27). It still cites a passage, and `abstained` is `true`. |
+| `hedged_non_answer.json` | A fluent, cited non-answer (eval Q24). `abstained` is `false`, the known limit. |
+| `weak_match_ui.json` | Synthetic copy of the above with `weak_match: true`, to exercise the warning state. |
+| `error_midstream.json` | Synthetic: sources and some tokens, then an `error` event, no `done`. |
+| `documents.json` | The document list with one document in each status (`ready`, `processing`, `failed`). |
+
+Passages, questions, answers and token usage are real stage 6 data. Scores and timings are made up, and each file
+says so in its `note`. `build_fixtures.py` regenerates them, `check_fixtures.py` verifies event order,
+ranks, that tokens and citations rebuild the answer, and that derived fields follow the rules.
+`contract_rules.py` holds the abstention and citation rules, which the backend will import.
