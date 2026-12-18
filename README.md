@@ -1,6 +1,55 @@
 # AI-Knowledge-Assistant
 Document Intelligence Platform powered by RAG and Large Language Models
 
+Upload documents (PDF, TXT, Markdown), ask questions, and get answers written only from those
+documents, streamed word by word, with the source passages (file and page) shown next to the answer.
+Built from scratch as a learning project: chunking, embeddings, hybrid search, reranking and
+evaluation are all hand-written, and the stage notes below record what was measured along the way.
+
+## Quick start
+
+You need [Docker](https://docs.docker.com/get-docker/) and an Anthropic API key. Run these from the
+project root:
+
+```bash
+cp .env.example .env          # then open .env and paste your ANTHROPIC_API_KEY
+docker compose up --build     # the first build takes about 4 minutes
+```
+
+Then open http://localhost:8080, drop a document onto the sidebar, and ask a question. A GAO report
+for trying it is in `sample_docs/gao-f35.pdf`; a question it can answer: "How many parts in
+maintenance or repair had not been entered into ELMS as of March 2026, and what were they worth?"
+
+- Stop it with `docker compose down`. Your documents are kept in Docker volumes;
+  `docker compose down -v` deletes them too.
+- Another port: `APP_PORT=9090 docker compose up`.
+- A question costs about $0.003 of API usage. Uploading costs nothing (the models run locally).
+
+**What it handles, and what it does not**
+- PDF, TXT and MD files up to 20 MB. A scanned PDF (an image without text) cannot be read. DOCX is
+  planned, not supported.
+- English text: the embedding model is English-only.
+- Each question stands alone; there is no conversation memory.
+- It was measured on two documents only (see Stage 6 and 7). The evidence panel shows exactly which
+  passages the model was given. When an answer looks wrong, check there first: in these tests a wrong
+  answer was almost always a retrieval miss, not a model error.
+
+**Develop without Docker**
+
+```bash
+# backend (Python 3.12), from the project root
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn main:build_app --factory --app-dir stage7 --port 8000
+# frontend, in a second terminal (Node 24); the dev server proxies /api to port 8000
+cd frontend && npm install && npm run dev        # http://localhost:5173
+```
+
+Tests: `for t in stage7/test_*.py; do .venv/bin/python $t; done` for the backend (plain asserts, no
+pytest) and `cd frontend && npm test` for the frontend. Without `QDRANT_URL` the backend keeps vectors
+in memory; with a Qdrant server (`docker start qdrant` or any server) set it in `.env`.
+
+The rest of this file is the learning log, stage by stage. Stage 7 describes how the app is built.
+
 
 ## Stage 0
 - Related sentences scored ~0.34, unrelated 0.01-0.07.
@@ -618,8 +667,9 @@ Everything else, including the 7e calibration, uses no API calls.
 - Single-turn: no conversation history, so a follow-up question gets no memory of the last one.
 - `weak_match` and `abstained` are hints. Both miss fluent, cited non-answers.
 - No authentication, and the contract's `rate_limited` code is never sent. It is a local app.
-- Not run end to end: a real model answer through Docker and nginx (streaming through nginx was
-  checked with a slow fake server instead, and with a control that proves the check can fail).
+- A real model answer through Docker and nginx was tried by hand once and looked fine. The streaming
+  through nginx was timed only with a slow fake server (and a control that proves the check can fail),
+  not with a measured real answer.
 - Markdown covers paragraphs, lists, headings, code and bold/italic; tables and links show as text.
 
 **Next**
