@@ -121,8 +121,7 @@
 }
 
 /* The blinking caret at the end of an answer that is still being written. */
-.streaming-caret::after {
-  content: "";
+.caret {
   display: inline-block;
   width: 7px;
   height: 1.05em;

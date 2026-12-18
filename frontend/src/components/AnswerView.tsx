@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Chunk } from "../api/schemas";
 import { answerText, isActive, type Turn } from "../chat/chatReducer";
+import { Markdown } from "./Markdown";
 
 interface Props {
   turn: Turn;
@@ -47,23 +48,21 @@ export function AnswerView({ turn, onCite, onShowEvidence }: Props) {
 
       {hasText && (
         // Not a live region on purpose: announcing every token would be unusable. The phase line is the status.
-        <div className={`whitespace-pre-wrap font-display text-[17px] leading-[1.6] ${turn.phase === "generating" ? "streaming-caret" : ""}`}>
-          {turn.parts.map((p, i) =>
-            p.kind === "text" ? (
-              <span key={i}>{p.text}</span>
-            ) : (
-              <button
-                key={i}
-                type="button"
-                onClick={() => onCite(p.ranks)}
-                title="Show source"
-                className="mx-0.5 inline-flex items-center rounded-full border border-transparent bg-accent-soft px-2 py-px align-baseline font-mono text-xs font-semibold text-accent-strong transition hover:-translate-y-px hover:border-accent"
-              >
-                {chipLabel(p.label, p.ranks, turn.chunks)}
-              </button>
-            ),
+        <Markdown
+          parts={turn.parts}
+          streaming={turn.phase === "generating"}
+          renderCitation={(p, key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => onCite(p.ranks)}
+              title="Show source"
+              className="mx-0.5 inline-flex items-center rounded-full border border-transparent bg-accent-soft px-2 py-px align-baseline font-mono text-xs font-semibold text-accent-strong transition hover:-translate-y-px hover:border-accent"
+            >
+              {chipLabel(p.label, p.ranks, turn.chunks)}
+            </button>
           )}
-        </div>
+        />
       )}
 
       {turn.phase === "error" && turn.error && (
