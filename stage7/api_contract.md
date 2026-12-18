@@ -100,7 +100,7 @@ How a file becomes chunks (`stage7/ingest.py`):
 | Field | Type | Default | Rules |
 |---|---|---|---|
 | `question` | string | required | 1 to 1000 characters after trimming |
-| `document_ids` | string[] or null | `null` | `null` searches all ready documents; otherwise only these |
+| `document_ids` | string[] or null | `null` | `null` searches all ready documents; otherwise only these. Only `ready` documents are searched: an id that is still `processing` or `failed` is skipped, and an id that does not exist is a `404` |
 | `mode` | enum | `hybrid_rerank` | `hybrid_rerank` \| `hybrid` \| `vector` |
 | `top_k` | integer | 5 | 1 to 10, chunks that go into the prompt |
 | `pool` | integer | 30 | 10 to 100, candidates the reranker sees; must be at least `top_k`; ignored unless `mode` is `hybrid_rerank` |
