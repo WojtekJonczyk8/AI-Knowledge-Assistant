@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Assistant (design prototype)</title>
+<!--
+  DESIGN PROTOTYPE. Every document, chunk, page number and answer below is FAKE demo data.
+  Nothing here talks to a server yet. Stage 7d replaces the SCENARIOS object with the real
+  server-sent events from the FastAPI /ask endpoint.
+-->
+<!-- Fonts: Fraunces (headings, answers), Plus Jakarta Sans (interface), JetBrains Mono (page chips).
+     Loaded from Google Fonts for this prototype only. The real app will self-host them (@fontsource),
+     so it makes no third-party requests at runtime. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap">
+<style>
+  /* ---------- Design tokens: change the look here ---------- */
+  :root {
+    --accent: #5b5bd6;          /* blue-violet */
+    --accent-strong: #4a4ac4;
+    --accent-soft: #ececfd;
+    --accent-ring: rgba(91, 91, 214, .35);
+    --bg: #f7f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f1f7;
+    --border: #e4e4ee;
+    --text: #15151f;
+    --muted: #6b6b80;
+    --warn-bg: #fff6e5;
+    --warn-border: #f3d9a4;
+    --warn-text: #7a5200;
+    --ok: #1f9d6b;
+    --mark: #e3e2ff;
+    --shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 8px 24px rgba(20, 20, 40, .06);
+    --radius: 14px;
+    /* Three font roles: body text, display (headings, brand), and the answer text itself. */
+    --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --answer-font: "Fraunces", Georgia, "Times New Roman", serif;
+    --display-weight: 600;
+    --display-tracking: -.02em;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  [data-theme="dark"] {
+    --accent: #8f8ff7;
+    --accent-strong: #a5a5ff;
+    --accent-soft: #23233f;
+    --accent-ring: rgba(143, 143, 247, .4);
+    --bg: #0d0d14;
+    --surface: #15151f;
+    --surface-2: #1c1c29;
+    --border: #272738;
+    --text: #ececf4;
+    --muted: #9494aa;
+    --warn-bg: #2a2111;
+    --warn-border: #5a4418;
+    --warn-text: #f0c874;
+    --ok: #4cc795;
+    --mark: #2e2e57;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--font); color: var(--text); font-size: 15px; line-height: 1.55;
+    background:
+      radial-gradient(900px 500px at 70% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+  /* ---------- Layout: sidebar | chat | evidence panel ---------- */
+  .app { display: grid; grid-template-columns: 280px minmax(0, 1fr) 0; height: 100%; transition: grid-template-columns .3s ease; }
+  .app.panel-open { grid-template-columns: 280px minmax(0, 1fr) 400px; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; padding: 20px 16px; border-right: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(12px); overflow-y: auto; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: var(--display-weight); font-size: 17px; letter-spacing: -.01em; }
+  .logo { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7c7cf2, #4a4ac4); box-shadow: 0 4px 14px var(--accent-ring); }
+  .section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+  .drop { display: grid; gap: 4px; place-items: center; text-align: center; padding: 16px 12px; border: 1.5px dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: 13px; transition: .2s; background: transparent; width: 100%; }
+  .drop:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .docs { display: grid; gap: 6px; margin-top: 10px; }
+  .doc { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; background: var(--surface); }
+  .doc:hover { border-color: var(--border); }
+  .doc svg { flex: none; color: var(--accent); }
+  .doc b { display: block; font-weight: 550; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc small { color: var(--muted); font-size: 12px; }
+  .doc .grow { min-width: 0; flex: 1; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; background: var(--surface-2); border-radius: 10px; }
+  .seg button { border: 0; background: transparent; padding: 6px; border-radius: 8px; font-size: 13px; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 550; }
+  details.adv summary { cursor: pointer; list-style: none; color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  details.adv summary::before { content: "▸"; transition: transform .2s; }
+  details.adv[open] summary::before { transform: rotate(90deg); }
+  .field { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; }
+  .field label { display: flex; justify-content: space-between; color: var(--muted); }
+  .field output { font-family: var(--mono); color: var(--text); }
+  input[type="range"] { accent-color: var(--accent); width: 100%; }
+  select { width: 100%; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
+  .spacer { flex: 1; }
+  .icon-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 7px 10px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ---------- Chat ---------- */
+  .main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  .scroll { flex: 1; overflow-y: auto; padding: 32px 24px 8px; }
+  .col { max-width: 720px; margin: 0 auto; display: grid; gap: 24px; }
+
+  .hero { text-align: center; padding: 8vh 0 0; }
+  .hero h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(32px, 4.6vw, 46px); letter-spacing: var(--display-tracking); margin: 0 0 12px; line-height: 1.08; }
+  .hero h1 span { background: linear-gradient(120deg, #7c7cf2, #b07cf2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); margin: 0 auto 28px; max-width: 460px; }
+  .examples { display: grid; gap: 10px; text-align: left; }
+  .example { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); transition: transform .2s, border-color .2s; width: 100%; text-align: left; }
+  .example:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .example .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-strong); white-space: nowrap; }
+  .example .tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  .msg { animation: rise .35s ease both; }
+  .user { justify-self: end; max-width: 85%; padding: 10px 16px; border-radius: 18px 18px 4px 18px; background: var(--accent); color: #fff; }
+  [data-theme="dark"] .user { color: #0d0d14; }
+  .assistant { display: grid; gap: 12px; }
+  .status { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .step { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+  .step.on { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
+  .step.done { color: var(--ok); }
+  .skeleton { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  .answer { font-family: var(--answer-font); font-size: 17px; line-height: 1.6; }
+  .answer.streaming::after { content: ""; display: inline-block; width: 7px; height: 1.05em; margin-left: 3px; vertical-align: text-bottom; background: var(--accent); border-radius: 2px; animation: blink 1s steps(2) infinite; }
+
+  .chip { display: inline-flex; align-items: center; gap: 4px; margin: 0 2px; padding: 1px 8px; border-radius: 99px; border: 1px solid transparent; background: var(--accent-soft); color: var(--accent-strong); font-family: var(--mono); font-size: 12px; font-weight: 600; vertical-align: baseline; transition: .15s; }
+  .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .notice { display: flex; gap: 12px; padding: 12px 14px; border-radius: var(--radius); font-size: 14px; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+  .notice b { display: block; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+  .pill-btn:hover { color: var(--text); border-color: var(--accent); }
+  .meta { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* ---------- Composer ---------- */
+  .composer { padding: 12px 24px 22px; }
+  .composer form { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; align-items: flex-end; padding: 10px 10px 10px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); transition: border-color .2s, box-shadow .2s; }
+  .composer form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-ring); }
+  textarea { flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; max-height: 140px; padding: 6px 0; }
+  textarea::placeholder { color: var(--muted); }
+  .send { width: 38px; height: 38px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; transition: .15s; }
+  [data-theme="dark"] .send { color: #0d0d14; }
+  .send:hover { background: var(--accent-strong); transform: scale(1.05); }
+  .hint { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+  kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); }
+
+  /* ---------- Evidence panel ---------- */
+  .panel { overflow: hidden; border-left: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 85%, transparent); backdrop-filter: blur(12px); min-width: 0; }
+  .panel-inner { width: 400px; height: 100%; display: flex; flex-direction: column; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px 10px; }
+  .panel-head h2 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: 18px; letter-spacing: -.01em; }
+  .panel-head small { color: var(--muted); display: block; font-weight: 400; }
+  .cards { overflow-y: auto; padding: 4px 18px 24px; display: grid; gap: 12px; align-content: start; }
+  .card { padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); transition: border-color .25s, box-shadow .25s, opacity .25s; animation: rise .4s ease both; }
+  .card.dim { opacity: .6; }
+  .card.flash { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-ring); opacity: 1; }
+  .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .rank { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent-strong); }
+  .card-top .where { font-size: 13px; font-weight: 550; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 10px; }
+  .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7c7cf2, #b07cf2); transform-origin: left; animation: grow .7s ease both; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .card mark { background: var(--mark); color: var(--text); padding: 1px 3px; border-radius: 4px; }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+  /* ---------- Small screens: sidebar hides, panel becomes a bottom sheet ---------- */
+  @media (max-width: 900px) {
+    .app, .app.panel-open { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .panel { position: fixed; inset: auto 0 0 0; height: 62vh; border-radius: 20px 20px 0 0; border: 1px solid var(--border); transform: translateY(105%); transition: transform .3s ease; box-shadow: var(--shadow); background: var(--surface); }
+    .app.panel-open .panel { transform: none; }
+    .panel-inner { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== Sidebar: documents, search scope, advanced ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      Knowledge Assistant
+    </div>
+
+    <div>
+      <p class="section-title">Documents</p>
+      <button class="drop" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <span><b>Drop files</b> or click to upload</span>
+        <small>PDF, TXT, MD</small>
+      </button>
+      <div class="docs">
+        <div class="doc">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <div class="grow"><b>gao-f35.pdf</b><small>36 pages · 186 chunks</small></div>
+        </div>
+        <div class="doc">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <div class="grow"><b>nist-csf-2.pdf</b><small>32 pages · 140 chunks</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-title">Search in</p>
+      <div class="seg" role="group" aria-label="Search scope">
+        <button type="button" aria-pressed="true" data-scope>All documents</button>
+        <button type="button" aria-pressed="false" data-scope>Selected</button>
+      </div>
+    </div>
+
+    <details class="adv">
+      <summary>Advanced</summary>
+      <div class="field"><label for="topk">Chunks in prompt <output id="topk-out">5</output></label><input id="topk" type="range" min="1" max="10" value="5"></div>
+      <div class="field"><label for="pool">Rerank pool <output id="pool-out">30</output></label><input id="pool" type="range" min="10" max="100" step="10" value="30"></div>
+      <div class="field"><label for="mode">Search mode</label>
+        <select id="mode"><option>Hybrid + rerank</option><option>Hybrid</option><option>Vector only</option></select></div>
+    </details>
+
+    <div class="spacer"></div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme"><span id="theme-icon">☾</span> <span id="theme-label">Dark mode</span></button>
+  </aside>
+
+  <!-- ===== Chat ===== -->
+  <main class="main">
+    <div class="scroll" id="scroll">
+      <div class="col" id="thread">
+        <section class="hero" id="hero">
+          <h1>Ask your documents. <span>See the proof.</span></h1>
+          <p>Answers come only from your files, and every claim points to the exact passage it came from.</p>
+          <div class="examples">
+            <button class="example" data-scenario="answer"><span class="tag">Answer</span> How many F-35 parts could not be accounted for?</button>
+            <button class="example" data-scenario="absent"><span class="tag warn">Not in documents</span> What is the F-35's top speed?</button>
+            <button class="example" data-scenario="weak"><span class="tag warn">Weak match</span> What progress did DOD make on the recommendations?</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="composer">
+      <form id="form">
+        <textarea id="input" rows="1" placeholder="Ask a question about your documents…" aria-label="Question"></textarea>
+        <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </form>
+      <div class="hint"><kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line · <kbd>Esc</kbd> closes the evidence</div>
+    </div>
+  </main>
+
+  <!-- ===== Evidence panel ===== -->
+  <aside class="panel" aria-label="Evidence">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Evidence<small id="panel-sub"></small></h2>
+        <button class="icon-btn" id="close" type="button" aria-label="Close evidence">✕</button>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+/* ============================================================
+   FAKE DEMO DATA. In stage 7d this is replaced by the server.
+   `cited` marks chunks the model cited; `mark` is the sentence
+   to highlight inside the chunk text.
+   ============================================================ */
+const SCENARIOS = {
+  answer: {
+    question: "How many F-35 parts could not be accounted for?",
+    state: "ok",
+    chunks: [
+      { file: "gao-f35.pdf", page: 14, score: .93, cited: true,
+        before: "Our analysis of the contractor records found that ", mark: "approximately 17,000 parts, worth about $1.3 billion, could not be located or verified",
+        after: " as of the end of fiscal year 2025." },
+      { file: "gao-f35.pdf", page: 9, score: .55, cited: false,
+        before: "F-35 JPO relies on prime contractors to track parts. ", mark: "", after: "Records are kept at the subcontractor level and reported quarterly." },
+      { file: "gao-f35.pdf", page: 15, score: .48, cited: true,
+        before: "", mark: "Prime contractors do not have visibility of parts held beyond the subcontractor level", after: ", so their records may show an incorrect location." },
+      { file: "gao-f35.pdf", page: 2, score: .31, cited: false, before: "", mark: "", after: "What GAO Found. DOD spends tens of billions of dollars on F-35 spare parts." },
+      { file: "gao-f35.pdf", page: 22, score: .27, cited: false, before: "", mark: "", after: "Item managers reported that parts data are updated when a part changes custody." },
+    ],
+    answer: ["Approximately 17,000 parts, worth about $1.3 billion, could not be accounted for", {c:1}, ". Prime contractors cannot see parts held below the subcontractor level, so their records may show an incorrect location", {c:3}, "."],
+    meta: "hybrid + rerank · 5 chunks · 2 cited · 2.1 s",
+  },
+  absent: {
+    question: "What is the F-35's top speed?",
+    state: "absent",
+    chunks: [
+      { file: "gao-f35.pdf", page: 4, score: .21, cited: false, before: "", mark: "", after: "The F-35 program is DOD's most expensive weapon system, with a planned sustainment cost of over $1 trillion." },
+      { file: "gao-f35.pdf", page: 11, score: .18, cited: false, before: "", mark: "", after: "Sustainment includes repair, spare parts, and maintenance of the aircraft fleet." },
+      { file: "gao-f35.pdf", page: 7, score: .15, cited: false, before: "", mark: "", after: "GAO reviewed policies, interviewed officials, and analyzed parts data." },
+    ],
+    answer: ["I couldn't find this in your documents. The passages retrieved are about program cost and parts management, not aircraft performance."],
+    meta: "hybrid + rerank · 3 chunks · 0 cited · 1.8 s",
+  },
+  weak: {
+    question: "What progress did DOD make on the recommendations?",
+    state: "weak",
+    chunks: [
+      { file: "gao-f35.pdf", page: 2, score: .38, cited: true, before: "", mark: "DOD generally concurred with our recommendations", after: " and described planned actions to improve oversight." },
+      { file: "gao-f35.pdf", page: 30, score: .33, cited: false, before: "", mark: "", after: "GAO made six recommendations to strengthen oversight of parts." },
+      { file: "gao-f35.pdf", page: 31, score: .29, cited: false, before: "", mark: "", after: "Agency comments are reproduced in appendix III." },
+    ],
+    answer: ["DOD generally concurred with the recommendations and described planned actions", {c:1}, ". The retrieved text does not say what has been completed so far."],
+    meta: "hybrid + rerank · 3 chunks · 1 cited · 2.4 s",
+  },
+};
+const WEAK_THRESHOLD = 0.45; // stage 7e: calibrate on the 26 GAO questions instead of guessing
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const app = $("#app"), thread = $("#thread"), scroller = $("#scroll");
+const messages = {}; let nextId = 1;
+const toBottom = () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+
+/* ---------- theme (follows the system, toggle overrides) ---------- */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("#theme-icon").textContent = t === "dark" ? "☀" : "☾";
+  $("#theme-label").textContent = t === "dark" ? "Light mode" : "Dark mode";
+}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ---------- evidence panel ---------- */
+function renderPanel(id) {
+  const m = messages[id]; if (!m) return;
+  const cited = m.chunks.filter(c => c.cited).length;
+  $("#panel-sub").textContent = `${m.chunks.length} passages retrieved · ${cited} cited`;
+  $("#cards").innerHTML = m.chunks.map((c, i) => `
+    <article class="card ${c.cited ? "" : "dim"}" data-n="${i + 1}" style="animation-delay:${i * 60}ms">
+      <div class="card-top">
+        <span class="rank">${i + 1}</span>
+        <span class="where">${esc(c.file)} · p. ${c.page}</span>
+        ${c.cited ? '<span class="badge">cited</span>' : ""}
+      </div>
+      <div class="bar" title="relevance ${c.score.toFixed(2)}"><i style="width:${Math.round(c.score * 100)}%"></i></div>
+      <p>${esc(c.before)}${c.mark ? `<mark>${esc(c.mark)}</mark>` : ""}${esc(c.after)}</p>
+    </article>`).join("");
+  app.classList.add("panel-open");
+}
+function focusCard(id, n) {
+  renderPanel(id);
+  const card = $(`.card[data-n="${n}"]`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.add("flash");
+  setTimeout(() => card.classList.remove("flash"), 1600);
+}
+const closePanel = () => app.classList.remove("panel-open");
+$("#close").onclick = closePanel;
+addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+/* ---------- one question: status steps, then sources, then streamed answer ---------- */
+async function ask(key, text) {
+  const s = SCENARIOS[key];
+  $("#hero")?.remove();
+  const id = nextId++; messages[id] = s;
+
+  thread.insertAdjacentHTML("beforeend", `<div class="msg user">${esc(text || s.question)}</div>`);
+  thread.insertAdjacentHTML("beforeend", `
+    <div class="msg assistant" id="a${id}">
+      <div class="status"><span class="dot"></span><div class="steps">
+        <span class="step on">Searching</span><span class="step">Reranking</span><span class="step">Writing answer</span></div></div>
+      <div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:70%"></div>
+    </div>`);
+  toBottom();
+  const box = $(`#a${id}`), steps = [...box.querySelectorAll(".step")];
+
+  // Real app: these steps follow `status` events from the server.
+  await sleep(700); steps[0].className = "step done"; steps[1].className = "step on";
+  await sleep(800); steps[1].className = "step done"; steps[2].className = "step on";
+  renderPanel(id);                       // `sources` event arrives BEFORE any answer token
+  await sleep(500);
+
+  const weak = s.state === "ok" && s.chunks[0].score < WEAK_THRESHOLD || s.state === "weak";
+  box.innerHTML = "";
+  if (s.state === "absent") box.insertAdjacentHTML("beforeend",
+    `<div class="notice"><span>⌀</span><div><b>Not in your documents</b>The passages below are the closest matches. Check them to see whether the answer is really absent.</div></div>`);
+  if (weak) box.insertAdjacentHTML("beforeend",
+    `<div class="notice"><span>△</span><div><b>Weak match</b>The best passage scored low. Verify this answer against the sources.</div></div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="answer streaming"></div>`);
+  const ans = box.querySelector(".answer");
+
+  for (const part of s.answer) {          // `token` events
+    if (typeof part === "string") {
+      for (const w of part.split(/(\s+)/)) { ans.insertAdjacentText("beforeend", w); if (w.trim()) await sleep(28); }
+    } else {
+      const c = s.chunks[part.c - 1];
+      ans.insertAdjacentHTML("beforeend", `<button class="chip" data-id="${id}" data-n="${part.c}" title="Show source">p. ${c.page}</button>`);
+    }
+    toBottom();
+  }
+  ans.classList.remove("streaming");
+  box.insertAdjacentHTML("beforeend", `<div class="actions">
+    <button class="pill-btn" data-evidence="${id}">View evidence (${s.chunks.length})</button>
+    <span class="meta">${s.meta}</span></div>`);
+  toBottom();
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", e => {
+  const ex = e.target.closest("[data-scenario]"); if (ex) return ask(ex.dataset.scenario);
+  const chip = e.target.closest(".chip"); if (chip) return focusCard(+chip.dataset.id, +chip.dataset.n);
+  const ev = e.target.closest("[data-evidence]"); if (ev) return renderPanel(+ev.dataset.evidence);
+  const sc = e.target.closest("[data-scope]");
+  if (sc) document.querySelectorAll("[data-scope]").forEach(b => b.setAttribute("aria-pressed", b === sc));
+});
+const input = $("#input");
+input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
+input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#form").requestSubmit(); } });
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = input.value.trim(); if (!q) return;
+  input.value = ""; input.style.height = "auto";
+  ask("answer", q);                      // prototype: any text plays the first scenario
+});
+for (const [id, out] of [["topk", "topk-out"], ["pool", "pool-out"]])
+  $("#" + id).addEventListener("input", e => $("#" + out).textContent = e.target.value);
+</script>
+</body>
+</html>
