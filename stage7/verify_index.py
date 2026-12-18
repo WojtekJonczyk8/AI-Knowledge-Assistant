@@ -10,8 +10,12 @@ Same embedding model and the same cross-encoder in both, so any difference comes
 vector store (exact NumPy against Qdrant) or from our changes to the code.
 
 Run from the project root:  .venv/bin/python stage7/verify_index.py
+Against a real server instead of the in-memory store (it uses its own scratch collection and
+deletes it at the end, so the app's collection is not touched):
+  QDRANT_URL=http://localhost:6333 .venv/bin/python stage7/verify_index.py
 """
 import json
+import os
 import sys
 
 import numpy as np
@@ -31,8 +35,14 @@ normalized = [canon(n) for n in normalized]
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 questions = [q for q in json.load(open("eval/questions_gao.json", encoding="utf-8")) if q["split"] == "dev"]
 
-index = Index(connect(), model, reranker)
+SCRATCH = "stage7_verify"
+url = os.environ.get("QDRANT_URL") or None
+client = connect(url)
+if url and client.collection_exists(SCRATCH):
+    client.delete_collection(SCRATCH)  # left over from an interrupted run
+index = Index(client, model, reranker, collection=SCRATCH) if url else Index(client, model, reranker)
 index.add_document("gao", chunks)
+print(f"Qdrant: {url or 'in memory'}")
 print(f"{len(chunks)} chunks stored; {len(questions)} dev questions "
       f"({sum(q['source'] is not None for q in questions)} answerable)\n")
 
@@ -89,3 +99,7 @@ for mode in ("vector", "hybrid", "hybrid_rerank"):
     for qid, ref, got in differences:
         first = next(k for k in range(TOP) if ref[k] != got[k])
         print(f"    Q{qid}: lists differ from position {first + 1}: reference {ref[:first + 2]}  new {got[:first + 2]}")
+
+if url:
+    client.delete_collection(SCRATCH)
+    print(f"\nscratch collection {SCRATCH!r} deleted")
