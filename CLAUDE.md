@@ -53,15 +53,12 @@ documents, with sources (file, page).
 - [x] Stage 4: vector database (Qdrant), approximate vs exact search
 - [x] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [x] Stage 6: evaluation (GAO question set with dev/test split, hit@k and MRR, closed-book baseline, judge, Ragas cross-check)
-- [ ] Stage 7: app layer (in progress). Done: API contract and fixtures, citation parser, Qdrant index,
-      streaming answers, ingestion and document registry, FastAPI endpoints, startup wiring, React frontend
-      (API layer, chat, sidebar, markdown), weak-match guard (7e).
-      Docker Compose and a run against the real Qdrant server done. Left: the README's stage 7 notes.
+- [x] Stage 7: app layer (FastAPI with SSE streaming, custom React frontend, Qdrant, Docker Compose; contract in `stage7/api_contract.md`, notes in README.md)
 
-Next up: finish stage 7. The contract is `stage7/api_contract.md` (v0.1, source of truth); recorded SSE
-fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend tests. The frontend is
-built (typed API layer, chat state reducer, chat screen, documents sidebar, markdown in answers); what is left
-is the README's stage 7 notes (design decisions, the 7e result and its caveats, the Docker setup).
+Stage 7 is done; nothing is scheduled. Open ideas are listed under "Limits and open points" and "Next" in
+the README's Stage 7 section (more weak-match questions, chunk-number citations, DOCX upload, and a final
+comparison with LangChain or LlamaIndex). The contract is `stage7/api_contract.md` (v0.1, source of truth);
+recorded SSE fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend tests.
 `weak_match` is true when the top cross-encoder score is below -5.68 (step 7e, `stage7/calibrate_weak_match.py`;
 a first guard: 3 of 4 misses caught on dev + NIST, none of the one GAO miss) and null outside `hybrid_rerank` mode.
 `abstained` is true only when the answer starts with "I don't know" (measured: 8 of 12 hand-labelled

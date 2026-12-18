@@ -527,3 +527,104 @@ A generation call is about $0.0026 (940 input tokens, 150 output).
 - A second judge model; faithfulness without a reference.
 - Q24-type vocabulary gaps: a corpus description in the rewrite prompt, document expansion (Claude
   writes the questions each chunk answers), a larger candidate pool only with a cheaper reranker.
+
+
+## Stage 7
+
+Goal: turn the measured pipeline into an app: upload documents, ask, read a streamed answer with
+its sources. Built contract first, then the backend, then a custom frontend, then Docker. Code in
+`stage7/` (API) and `frontend/` (React); run it with `docker compose up --build` and open
+http://localhost:8080. The spec is `stage7/api_contract.md`; the rest of this section is what
+the measurements and the bugs taught, not a tour of the code.
+
+**How it is put together**
+- Contract first: `stage7/api_contract.md` is the source of truth, and six recorded streams in
+  `stage7/fixtures/` are read by both the backend tests and the frontend tests. The passages,
+  answers and token counts in them are real (stage 6 data); the scores and timings are made up,
+  and each file says so. A checker validates every fixture against the contract.
+- Backend: FastAPI. Qdrant holds the vectors and payload (with a per-document filter), BM25 is
+  rebuilt in memory when the collection changes, and RRF fusion and the cross-encoder are the
+  stage 5/6 code. Answers stream as Server-Sent Events over a `POST` read with `fetch`, because
+  `EventSource` cannot send a body. The event order is `status*, sources, (status | token |
+  citation)*, done`, with `error` possible at any time.
+- Frontend: React, TypeScript, Vite, Tailwind, no UI library. The SSE reader, the chat state
+  (a pure reducer) and a small markdown subset are written by hand; the markdown renderer has to
+  place a citation chip inside a list item or bold text, which a library does not know about.
+- Docker: Qdrant, the backend (CPU-only torch, both models baked into the image, 1.68 GB) and
+  nginx serving the built frontend (49 MB) and proxying `/api` with buffering off.
+
+**The evidence is always on screen**
+- Stage 6 showed generation was never the failure (70 of 70 right when the answer chunk was in the
+  prompt) and that a retrieval miss can read like a real answer. So the UI always shows the
+  retrieved chunks next to the answer, marks which ones the answer cited, and does not hide them
+  when the answer abstains or the stream fails midway.
+
+**Deciding `abstained`: measure, then choose**
+- First idea: "no citation means abstained". Checked on the 86 hand-labelled stage 6 answers it
+  caught 0 of the 12 abstentions: the model cites a passage even when it says it does not know.
+- Chosen: the answer begins with "I don't know" (a regex). It caught 8 of 12 with no false alarms.
+  A broader phrase list caught 12 of 12 with 4 false alarms, but it was fitted on those same
+  answers, so it was not taken.
+- Known misses: abstentions phrased "The context doesn't say...", and a fluent cited answer to a
+  passage that does not contain the answer (Q24). That is why `abstained` is a hint, not a verdict.
+
+**Step 7e: a `weak_match` warning, and why it is only a first guard**
+- Question: when the 5 chunks in the prompt miss the answer chunk, is the top cross-encoder score
+  lower? `stage7/calibrate_weak_match.py` runs it with no API calls. The decision rule was written
+  in the script before any number was seen: ship a threshold only if there are at least 3 misses
+  and it flags 2/3 of them while flagging at most 10% of the hits.
+- Data: the GAO dev questions plus the NIST set (a different document), pooled because each alone
+  had too few misses. The GAO test split was not touched. Result: 22 hits, 4 misses.
+- Top-1 score: hits median 6.4 (min -9.2), misses median -7.6 (max -3.8), unanswerable questions 1.4
+  to 9.8. The rule gave `weak_match = top-1 score < -5.68`: 3 of 4 misses flagged, 1 of 22 hits.
+- Why it is weak: the 3 misses it catches are all NIST; the one GAO miss (Q11, -3.8) is not
+  flagged. "3 of 4" has a 95% interval of about 30% to 95%. A threshold of -1.73 would catch all
+  four at the same single false alarm, but picking it after seeing the data would defeat the point
+  of writing the rule first. Right-topic-but-missing-fact cases (Q28, +9.8) score high and no score
+  threshold can see them.
+- Shipped anyway as a guard for a reranker that is clearly lost; `null` in the modes whose scores
+  are not logits (`hybrid`, `vector`).
+
+**Checking the new code against the old**
+- The Qdrant index reproduces stage 6 on the 20 dev questions: hit@1/3/10 and MRR are identical
+  in all three modes (hybrid + rerank 0.71 / 0.88 / 0.94 / 0.81). In memory, a few top-10 lists
+  differ only by swaps of two identical chunks (177 and 178); on a real server all 20 lists in
+  all modes are identical.
+- Ingestion of the GAO report through the app gives 36 pages and 186 chunks, the same as stages
+  3, 5 and 6.
+- A real-server run: upload (about 5 s), restart, `down` and `up` all keep the documents; deleting
+  a document returns the collection to exactly its previous point count.
+
+**Bugs the tests found (all fixed)**
+- The stage 3 header cleaner removes lines near the top of at least half the pages, so a one or two
+  page PDF lost its text and failed as "no text". Now only PDFs of five or more pages are cleaned
+  (the threshold is a judgement call).
+- A `\r` at the end of one network chunk and a `\n` at the start of the next made the SSE parser
+  see a blank line and split one event in two. The parser now holds a trailing `\r` back.
+- A slow, old list response could wipe a document that had just been uploaded; list requests are
+  now numbered and an older answer never overwrites a newer one.
+- Several tests first passed for the wrong reason (a cancel test passed because CPython frees an
+  unreferenced generator; a "delete while processing" test passed because the worker died on a
+  missing file). After a test passed I broke the code on purpose and checked that it failed; this
+  caught each of these.
+
+**Cost**: the live runs for the whole stage were about $0.01 (a question is about $0.003).
+Everything else, including the 7e calibration, uses no API calls.
+
+**Limits and open points**
+- `cited_ranks` can overstate what the model used: a citation is a page label, so every chunk on
+  that page counts as cited. Citing chunk numbers would be exact but changes the stage 6 prompt and
+  needs a re-run of the evaluation.
+- Single-turn: no conversation history, so a follow-up question gets no memory of the last one.
+- `weak_match` and `abstained` are hints. Both miss fluent, cited non-answers.
+- No authentication, and the contract's `rate_limited` code is never sent. It is a local app.
+- Not run end to end: a real model answer through Docker and nginx (streaming through nginx was
+  checked with a slow fake server instead, and with a control that proves the check can fail).
+- Markdown covers paragraphs, lists, headings, code and bold/italic; tables and links show as text.
+
+**Next**
+- More questions for the weak-match guard, especially GAO misses, before trusting the threshold.
+- Chunk-number citations, with an evaluation re-run.
+- DOCX upload, the one planned format that is missing.
+- The final stage: compare what LangChain or LlamaIndex would have saved over this hand-built
+  pipeline.
