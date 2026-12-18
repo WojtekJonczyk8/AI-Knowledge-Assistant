@@ -1,0 +1,28 @@
+# Keep the build context small and keep secrets out of every image.
+.git
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+**/*.pyc
+data
+qdrant_storage
+.cache
+.vscode
+.idea
+.DS_Store
+
+# Frontend: installed packages and build output are produced inside the image
+frontend/node_modules
+frontend/dist
+frontend/coverage
+
+# Not needed at runtime
+experiments
+stage1
+stage2
+stage4
+stage6
+sample_docs
+eval

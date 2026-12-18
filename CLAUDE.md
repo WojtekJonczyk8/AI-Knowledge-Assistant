@@ -41,7 +41,8 @@ documents, with sources (file, page).
 - Stage 7 backend: FastAPI + uvicorn + python-multipart, Server-Sent Events for streaming, Qdrant as the index
 - Stage 7 frontend (`frontend/`): custom React 19 + TypeScript + Vite + Tailwind 4, Vitest + Testing Library,
   self-hosted fonts (Fraunces, Plus Jakarta Sans). This replaced the earlier Streamlit plan.
-- Planned: python-docx, Docker Compose (multi-stage frontend build served by nginx)
+- Docker Compose (`docker-compose.yml`, `docker/`): Qdrant, the backend (CPU torch, models baked into the image) and nginx serving the built frontend
+- Planned: python-docx
 
 ## Learning plan and status
 
@@ -55,12 +56,12 @@ documents, with sources (file, page).
 - [ ] Stage 7: app layer (in progress). Done: API contract and fixtures, citation parser, Qdrant index,
       streaming answers, ingestion and document registry, FastAPI endpoints, startup wiring, React frontend
       (API layer, chat, sidebar, markdown), weak-match guard (7e).
-      Left: Docker Compose, a run against the real Docker Qdrant, README notes.
+      Docker Compose and a run against the real Qdrant server done. Left: the README's stage 7 notes.
 
 Next up: finish stage 7. The contract is `stage7/api_contract.md` (v0.1, source of truth); recorded SSE
 fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend tests. The frontend is
 built (typed API layer, chat state reducer, chat screen, documents sidebar, markdown in answers); what is left
-is Docker Compose, a run against the real Docker Qdrant, and the README's stage 7 notes.
+is the README's stage 7 notes (design decisions, the 7e result and its caveats, the Docker setup).
 `weak_match` is true when the top cross-encoder score is below -5.68 (step 7e, `stage7/calibrate_weak_match.py`;
 a first guard: 3 of 4 misses caught on dev + NIST, none of the one GAO miss) and null outside `hybrid_rerank` mode.
 `abstained` is true only when the answer starts with "I don't know" (measured: 8 of 12 hand-labelled
@@ -88,6 +89,8 @@ Qdrant unless `QDRANT_URL` is set. Untried ideas are listed under "Next" in the 
   `.venv/bin/python stage7/check_fixtures.py`.
 - Frontend: `cd frontend && npm run dev` (proxies `/api` to port 8000), `npm test`, `npm run typecheck`,
   `npm run build`.
+- Everything in Docker: `docker compose up --build`, then open http://localhost:8080 (key from `.env`; data lives in named
+  volumes; `docker compose down -v` deletes it).
 - `stage7/try_live.py` runs dev questions end to end and spends real API money (about $0.003 per question).
 
 ## Project structure
@@ -106,6 +109,7 @@ stage7/        app backend: api_contract.md, api.py (FastAPI), main.py (startup)
                rerank), answer.py (streaming answers), ingest.py, store.py, citations.py, contract_rules.py,
                fixtures/, test_*.py, try_live.py
 frontend/      React app (src/, tests next to the code); prototype/index.html is the static visual reference
+docker/         Dockerfiles for the backend and the frontend, nginx.conf; docker-compose.yml is in the project root
 sample_docs/   test documents: sample.txt, the NIST CSF 2.0 PDF and the GAO F-35 report (public texts only)
 eval/          questions.json (sample.txt), questions_nist.json (NIST PDF), questions_gao.json (GAO PDF,
                30 questions, dev/test split)

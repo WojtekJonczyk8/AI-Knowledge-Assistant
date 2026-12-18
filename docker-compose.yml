@@ -1,0 +1,47 @@
+# The whole app:  docker compose up --build   then open http://localhost:8080
+# Your key is read from .env (ANTHROPIC_API_KEY) and passed to the backend at run time; it is never
+# written into an image. Without it uploads work, but asking answers 503.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3   # the version this app was tested against
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+    # No published ports: only the backend talks to it. (A separate `docker start qdrant` from the
+    # earlier stages can keep using port 6333 without a clash.)
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - backend_data:/data
+    depends_on:
+      - qdrant
+    # If Qdrant is not accepting connections yet when the backend starts, the backend exits with a
+    # clear message; this retries it.
+    restart: on-failure
+    healthcheck:
+      # healthy = the models are loaded and Qdrant answers
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health')); sys.exit(0 if d['ready'] and d['qdrant']=='ok' else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy   # nginx resolves the name `backend` at start, so wait for it
+
+volumes:
+  qdrant_data:
+  backend_data:
