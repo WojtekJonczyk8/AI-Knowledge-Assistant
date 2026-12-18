@@ -15,6 +15,11 @@ __pycache__/
 .env.*
 !.env.example
  
+# Frontend (Node): installed packages and build output
+node_modules/
+dist/
+coverage/
+
 # Local data (uploaded documents, vector DB storage, caches)
 data/
 qdrant_storage/
