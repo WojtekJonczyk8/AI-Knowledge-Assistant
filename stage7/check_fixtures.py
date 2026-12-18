@@ -115,13 +115,15 @@ def check_documents(fx):
     return problems
 
 
-bad = 0
-for path in sorted(Path("stage7/fixtures").glob("*.json")):
-    fx = json.loads(path.read_text(encoding="utf-8"))
-    problems = check_stream(fx) if "events" in fx else check_documents(fx)
-    kind = f"{len(fx['events'])} events" if "events" in fx else f"{len(fx['documents'])} documents"
-    print(f"{'OK  ' if not problems else 'FAIL'} {path.name}  ({kind})")
-    for p in problems:
-        print(f"       - {p}")
-    bad += bool(problems)
-sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    bad = 0
+    for path in sorted(Path("stage7/fixtures").glob("*.json")):
+        fx = json.loads(path.read_text(encoding="utf-8"))
+        problems = check_stream(fx) if "events" in fx else check_documents(fx)
+        kind = f"{len(fx['events'])} events" if "events" in fx else f"{len(fx['documents'])} documents"
+        print(f"{'OK  ' if not problems else 'FAIL'} {path.name}  ({kind})")
+        for p in problems:
+            print(f"       - {p}")
+        bad += bool(problems)
+    sys.exit(1 if bad else 0)

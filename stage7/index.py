@@ -107,8 +107,19 @@ class Index:
         corpus = self._load_corpus()
         return sorted({p["document_id"] for p in corpus.payloads}) if corpus else []
 
-    def search(self, question, mode="hybrid_rerank", top_k=5, pool=30, document_ids=None):
-        """The top_k chunks for a question, best first, as contract Chunk dicts."""
+    def search(self, *args, **kwargs):
+        """The top_k chunks for a question, best first, as contract Chunk dicts.
+        Arguments: question, mode="hybrid_rerank", top_k=5, pool=30, document_ids=None."""
+        stages = self.search_stages(*args, **kwargs)
+        while True:
+            try:
+                next(stages)
+            except StopIteration as finished:
+                return finished.value
+
+    def search_stages(self, question, mode="hybrid_rerank", top_k=5, pool=30, document_ids=None):
+        """Same search as `search`, as a generator: it yields "reranking" just BEFORE the slow
+        cross-encoder step runs (so a caller can tell the user), and returns the chunks."""
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}, not {mode!r}")
         if mode == "hybrid_rerank" and self.reranker is None:
@@ -142,6 +153,7 @@ class Index:
                 scores = [fused[i] for i in order]
             else:
                 candidates = by_fusion[:max(pool, top_k)]
+                yield "reranking"
                 logits = np.asarray(self.reranker.predict(
                     [(question, corpus.payloads[i]["text"]) for i in candidates]), dtype=float)
                 best = np.argsort(-logits)[:top_k]
