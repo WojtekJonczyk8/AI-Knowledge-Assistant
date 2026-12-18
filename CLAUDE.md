@@ -53,13 +53,16 @@ documents, with sources (file, page).
 - [x] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [x] Stage 6: evaluation (GAO question set with dev/test split, hit@k and MRR, closed-book baseline, judge, Ragas cross-check)
 - [ ] Stage 7: app layer (in progress). Done: API contract and fixtures, citation parser, Qdrant index,
-      streaming answers, ingestion and document registry, FastAPI endpoints, startup wiring, frontend scaffold.
-      Left: typed frontend API layer, chat UI, weak-match calibration (7e), Docker Compose, README notes.
+      streaming answers, ingestion and document registry, FastAPI endpoints, startup wiring, React frontend
+      (API layer, chat, sidebar, markdown), weak-match guard (7e).
+      Left: Docker Compose, a run against the real Docker Qdrant, README notes.
 
 Next up: finish stage 7. The contract is `stage7/api_contract.md` (v0.1, source of truth); recorded SSE
-fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend mock. Next step is the typed
-frontend API layer (zod schemas, SSE parser, fixture replay tests), then the chat UI ported from
-`frontend/prototype/index.html`. `weak_match` stays `null` until calibrated on the GAO dev questions.
+fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend tests. The frontend is
+built (typed API layer, chat state reducer, chat screen, documents sidebar, markdown in answers); what is left
+is Docker Compose, a run against the real Docker Qdrant, and the README's stage 7 notes.
+`weak_match` is true when the top cross-encoder score is below -5.68 (step 7e, `stage7/calibrate_weak_match.py`;
+a first guard: 3 of 4 misses caught on dev + NIST, none of the one GAO miss) and null outside `hybrid_rerank` mode.
 `abstained` is true only when the answer starts with "I don't know" (measured: 8 of 12 hand-labelled
 abstentions, no false alarms).
 

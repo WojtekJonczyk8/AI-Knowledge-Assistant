@@ -23,8 +23,8 @@ from clean_pages import clean_pages  # noqa: E402
 from extract_pages import extract_pages  # noqa: E402
 from sentence_chunks import chunk_pages_by_sentence  # noqa: E402
 
-from contract_rules import (CITATION, is_abstained, page_display, relevance_from_logit,  # noqa: E402
-                            source_label)
+from contract_rules import (CITATION, is_abstained, is_weak_match, page_display,  # noqa: E402
+                            relevance_from_logit, source_label)
 
 PDF = Path("sample_docs/gao-f35.pdf")
 GENERATION = Path("stage6/generation.json")
@@ -101,7 +101,7 @@ def stream_fixture(key, name, description):
             "cited_ranks": cited,
             "invented_labels": invented,
             "abstained": is_abstained(entry["answer"]),
-            "weak_match": None,
+            "weak_match": is_weak_match(CONFIG["mode"], chunk_list),
             "highlights": None,
             "stop_reason": "end_turn",
             "model": MODEL,
@@ -139,14 +139,21 @@ hedged = stream_fixture("rerank:24", "hedged_non_answer",
                         "abstained is false although the answer is not there: the known limit of the heuristic.")
 write("hedged_non_answer", hedged)
 
-# 4. SYNTHETIC: the same stream with weak_match forced to true, to test how the UI shows a warning.
-#    In v0.1 the server always sends null (no threshold is calibrated yet, step 7e).
+# 4. SYNTHETIC: the hedged stream with every score pushed down, so that the top one falls below the
+#    weak-match threshold and the server's rule gives weak_match = true (step 7e).
 weak = copy.deepcopy(hedged)
 weak["name"] = "weak_match_ui"
-weak["description"] = ("SYNTHETIC. The hedged answer with weak_match set to true, only to exercise the warning "
-                       "state in the UI. A real server sends null until the threshold is calibrated (step 7e).")
-weak["note"] = "Synthetic: weak_match was edited by hand. " + REAL_NOTE
-weak["events"][-1]["data"]["weak_match"] = True
+weak["description"] = ("SYNTHETIC. The hedged answer, but with all scores lowered so that the best passage is below "
+                       "the weak-match threshold: weak_match is true. Only to exercise the warning in the UI.")
+weak["note"] = "Synthetic: the scores were lowered by hand. " + REAL_NOTE
+for event in weak["events"]:
+    if event["event"] == "sources":
+        for c in event["data"]["chunks"]:
+            c["score"] = round(c["score"] - 8, 2)
+            c["relevance"] = round(relevance_from_logit(c["score"]), 3)
+        weak_chunks = event["data"]["chunks"]
+weak["events"][-1]["data"]["weak_match"] = is_weak_match(CONFIG["mode"], weak_chunks)
+assert weak["events"][-1]["data"]["weak_match"] is True
 write("weak_match_ui", weak)
 
 # 5. SYNTHETIC: the provider fails halfway. Sources and a few tokens arrive, then an error ends the stream.

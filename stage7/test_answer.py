@@ -82,7 +82,7 @@ def test_stream_obeys_the_contract():
 
 
 def test_prompt_has_every_chunk_and_the_question():
-    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "First passage."},
+    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "First passage.", "score": 2.0},
               {"rank": 2, "label": "b.pdf, pdf page 2", "text": "Second passage."}]
     message = build_user_message(chunks, "What is it?")
     assert message == ("Context:\n[a.pdf, p. 1]\nFirst passage.\n\n[b.pdf, pdf page 2]\nSecond passage."
@@ -94,7 +94,7 @@ def test_prompt_has_every_chunk_and_the_question():
 
 
 def test_cancelling_closes_the_model_stream():
-    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x"}]
+    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x", "score": 2.0}]
     llm = ReplayLLM("a long answer that is still being written", piece_size=3)
     stream = answer_stream(StubIndex(chunks), llm, "q")
     for event in stream:
@@ -106,7 +106,7 @@ def test_cancelling_closes_the_model_stream():
 
 
 def test_provider_failure_becomes_an_error_event():
-    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x"}]
+    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x", "score": 2.0}]
     events = list(answer_stream(StubIndex(chunks), ReplayLLM("some words here", piece_size=2, fail_after=2), "q"))
     names = [e["event"] for e in events]
     assert names[-1] == "error" and "done" not in names and "sources" in names
@@ -124,17 +124,39 @@ def test_no_documents():
 
 
 def test_done_fields():
-    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x"}]
+    chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x", "score": 2.0}]
     ticks = iter([0.0, 2.0, 2.0, 5.0])
     done = list(answer_stream(StubIndex(chunks), ReplayLLM("I don't know. [a.pdf, p. 1] [z.pdf, p. 9]", stop_reason="max_tokens",
                                                            input_tokens=7, output_tokens=3),
                               "q", clock=lambda: next(ticks)))[-1]["data"]
-    assert done["abstained"] is True and done["weak_match"] is None and done["highlights"] is None
+    assert done["abstained"] is True and done["weak_match"] is False and done["highlights"] is None
     assert done["stop_reason"] == "max_tokens" and done["usage"] == {"input_tokens": 7, "output_tokens": 3}
     assert done["cited_ranks"] == [1] and done["invented_labels"] == ["z.pdf, p. 9"]
     assert done["timings_ms"] == {"retrieval": 2000, "generation": 3000}
     assert done["config"] == {"mode": "hybrid_rerank", "top_k": 5, "pool": 30}
-    print("ok  done: abstained rule, null weak_match and highlights, stop_reason, usage, timings, invented labels")
+    print("ok  done: abstained rule, weak_match, null highlights, stop_reason, usage, timings, invented labels")
+
+
+def test_weak_match_rule():
+    from contract_rules import WEAK_MATCH_BELOW, is_weak_match
+    chunk = lambda score: [{"rank": 1, "score": score}, {"rank": 2, "score": 99.0}]  # only the FIRST one counts
+    assert is_weak_match("hybrid_rerank", chunk(WEAK_MATCH_BELOW - 0.01)) is True
+    assert is_weak_match("hybrid_rerank", chunk(WEAK_MATCH_BELOW)) is False  # exactly at the threshold: not weak
+    assert is_weak_match("hybrid_rerank", chunk(9.0)) is False
+    # Other modes score on another scale (RRF, cosine), so the threshold means nothing there: unknown.
+    assert is_weak_match("hybrid", chunk(-99.0)) is None and is_weak_match("vector", chunk(-99.0)) is None
+    assert is_weak_match("hybrid_rerank", []) is None
+    print("ok  weak_match: true below the threshold, false at or above it, null for other modes or no chunks")
+
+
+def test_done_weak_match_follows_the_top_score_and_mode():
+    def done_for(score, mode="hybrid_rerank"):
+        chunks = [{"rank": 1, "label": "a.pdf, p. 1", "text": "x", "score": score}]
+        return list(answer_stream(StubIndex(chunks), ReplayLLM("An answer. [a.pdf, p. 1]"), "q", mode=mode))[-1]["data"]
+    assert done_for(-8.0)["weak_match"] is True
+    assert done_for(4.0)["weak_match"] is False
+    assert done_for(-8.0, mode="hybrid")["weak_match"] is None
+    print("ok  the done event carries weak_match from the top score, and null outside hybrid_rerank")
 
 
 def test_anthropic_adapter_with_a_fake_client():

@@ -184,7 +184,7 @@ it flushes the text as a normal `token`, and the label is reported in `done.inve
   "cited_ranks": [1, 3],
   "invented_labels": [],
   "abstained": false,
-  "weak_match": null,
+  "weak_match": false,
   "highlights": null,
   "stop_reason": "end_turn",
   "model": "claude-sonnet-5-5",
@@ -203,9 +203,14 @@ it flushes the text as a normal `token`, and the label is reported in `done.inve
   (decision 1): an abstention phrased "The context doesn't say ..." is `false`, and so is a
   fluent answer that cites a passage which does not contain the answer (stage 6, Q24). This is why the UI
   always shows the evidence next to the answer.
-- `weak_match`: `true` / `false` once a threshold has been calibrated on the evaluation set (step
-  7e). Until then it is `null`, and the client shows no warning. The client must treat `null` as
-  "unknown", never as `false`.
+- `weak_match`: `true` when the best passage's cross-encoder score is **below -5.68**, `false` when it
+  is at or above it, and `null` ("unknown") in the `hybrid` and `vector` modes, whose scores are on
+  another scale, and when nothing was found. The client shows the warning only for `true` and must
+  treat `null` as unknown, never as `false`. The number comes from step 7e (`calibrate_weak_match.py`),
+  with a rule written before the data was seen. It is a first guard, not a calibrated probability:
+  pooled over the GAO dev questions and the NIST set it flagged 3 of 4 retrieval misses (none of the
+  one GAO miss) and 1 of 22 right retrievals. It cannot help when the right topic is retrieved but the
+  fact is missing, because those passages score high. It says nothing about the answer itself.
 - `highlights`: reserved. When present it is `[{ "rank": 1, "start": 41, "end": 112 }]`, character offsets of
   the most relevant sentence inside `chunks[rank-1].text`. Always `null` in v0.1 (decision 2), so the
   UI highlights nothing and shows the whole passage.
@@ -249,7 +254,7 @@ server.
 | `chunks[].mark` (highlighted sentence) | `done.highlights` (`null` in v0.1, so the prototype's `<mark>` is dropped for now) |
 | answer parts `{c: 1}` | `citation` events |
 | `state: "absent"` | `done.abstained` (answer begins with "I don't know") |
-| `state: "weak"` / `WEAK_THRESHOLD` | `done.weak_match` (stays `null` until 7e) |
+| `state: "weak"` / `WEAK_THRESHOLD` | `done.weak_match` (top score below -5.68, step 7e) |
 | `meta` line | `config` + `timings_ms` |
 | status steps | `status` events |
 
@@ -287,7 +292,7 @@ Recorded example streams in `stage7/fixtures/`, read by both the frontend mock a
 | `answer.json` | A normal answer, answer passage at rank 1 and cited (eval Q8). Two chunks share the cited page. |
 | `abstain.json` | "I don't know" (eval Q27). It still cites a passage, and `abstained` is `true`. |
 | `hedged_non_answer.json` | A fluent, cited non-answer (eval Q24). `abstained` is `false`, the known limit. |
-| `weak_match_ui.json` | Synthetic copy of the above with `weak_match: true`, to exercise the warning state. |
+| `weak_match_ui.json` | Synthetic copy of the above with every score lowered so that `weak_match` is `true`, to exercise the warning state. |
 | `error_midstream.json` | Synthetic: sources and some tokens, then an `error` event, no `done`. |
 | `documents.json` | The document list with one document in each status (`ready`, `processing`, `failed`). |
 

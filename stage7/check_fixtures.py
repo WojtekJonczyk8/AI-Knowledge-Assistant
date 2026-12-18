@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from contract_rules import CHUNK_KEYS, CITATION, is_abstained
+from contract_rules import CHUNK_KEYS, CITATION, is_abstained, is_weak_match
 
 EVENTS = {"status", "sources", "token", "citation", "done", "error"}
 STAGES = {"searching", "reranking", "generating"}
@@ -81,8 +81,8 @@ def check_stream(fx):
             problems.append(f"invented_labels {d['invented_labels']} should be {invented}")
         if d["abstained"] != is_abstained(d["answer"]):
             problems.append("abstained does not follow the rule")
-        if d["weak_match"] not in (None, True, False):
-            problems.append("weak_match must be null, true or false")
+        if d["weak_match"] != is_weak_match(d["config"]["mode"], chunks):
+            problems.append("weak_match does not follow the rule")
         if d["highlights"] is not None:
             for h in d["highlights"]:
                 n = len(chunks[h["rank"] - 1]["text"])

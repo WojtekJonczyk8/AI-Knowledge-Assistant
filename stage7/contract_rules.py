@@ -9,6 +9,12 @@ import re
 # `abstained` is true when the answer BEGINS with "I don't know" (decision 1 in the contract).
 ABSTAIN = re.compile(r"^\W*(?:i\s+)?(?:do\s+not|don['’]t)\s+know\b", re.IGNORECASE)
 
+# `weak_match` is true when the best passage's cross-encoder logit is below this. Chosen in step 7e
+# (stage7/calibrate_weak_match.py) by a rule written before the numbers were seen; it is a first
+# guard, not a calibrated probability: 3 of 4 retrieval misses caught, 1 of 22 right retrievals
+# flagged, pooled over the GAO dev questions and the NIST set. See the README for the caveats.
+WEAK_MATCH_BELOW = -5.68
+
 # A citation label written by the model, e.g. [gao-f35.pdf, p. 14] or [gao-f35.pdf, pdf page 2]
 # (the same pattern stage6/generate.py uses). Group 1 is the label without the brackets.
 CITATION = re.compile(r"\[([^\[\]]+?, (?:p\. [^\[\]]+|pdf page \d+))\]")
@@ -21,6 +27,14 @@ CHUNK_KEYS = {"rank", "chunk_id", "document_id", "file", "page_index", "page_lab
 
 def is_abstained(answer):
     return bool(ABSTAIN.search(answer))
+
+
+def is_weak_match(mode, chunks):
+    """True/False for hybrid_rerank, whose `score` is a cross-encoder logit. None ("unknown") for the
+    other modes, whose scores are RRF or cosine values on another scale, and when nothing was found."""
+    if mode != "hybrid_rerank" or not chunks:
+        return None
+    return chunks[0]["score"] < WEAK_MATCH_BELOW
 
 
 def page_display(page_index, page_label):

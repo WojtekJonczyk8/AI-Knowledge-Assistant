@@ -1,0 +1,272 @@
+[
+ {
+  "set": "GAO dev",
+  "id": 1,
+  "type": "fact",
+  "kind": "hit",
+  "top1": 8.616,
+  "top2": 3.961,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 2,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 9.63,
+  "top2": 8.5,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 4,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 6.606,
+  "top2": 5.372,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 5,
+  "type": "identifier",
+  "kind": "hit",
+  "top1": 7.384,
+  "top2": 5.088,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 7,
+  "type": "explanation",
+  "kind": "hit",
+  "top1": 6.928,
+  "top2": 5.75,
+  "answer_rank": 4
+ },
+ {
+  "set": "GAO dev",
+  "id": 8,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 8.177,
+  "top2": 3.93,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 10,
+  "type": "explanation",
+  "kind": "hit",
+  "top1": 0.317,
+  "top2": -2.42,
+  "answer_rank": 2
+ },
+ {
+  "set": "GAO dev",
+  "id": 11,
+  "type": "explanation",
+  "kind": "miss",
+  "top1": -3.776,
+  "top2": -3.948,
+  "answer_rank": null
+ },
+ {
+  "set": "GAO dev",
+  "id": 13,
+  "type": "keyword",
+  "kind": "hit",
+  "top1": 9.029,
+  "top2": -1.614,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 14,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 8.413,
+  "top2": 4.488,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 16,
+  "type": "paraphrase",
+  "kind": "hit",
+  "top1": 3.331,
+  "top2": -0.123,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 17,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 5.673,
+  "top2": 4.798,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 19,
+  "type": "numeric",
+  "kind": "hit",
+  "top1": 6.249,
+  "top2": 6.142,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 20,
+  "type": "list",
+  "kind": "hit",
+  "top1": 3.699,
+  "top2": 3.568,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 22,
+  "type": "definition",
+  "kind": "hit",
+  "top1": 5.498,
+  "top2": 4.0,
+  "answer_rank": 2
+ },
+ {
+  "set": "GAO dev",
+  "id": 23,
+  "type": "definition",
+  "kind": "hit",
+  "top1": 4.082,
+  "top2": 0.805,
+  "answer_rank": 1
+ },
+ {
+  "set": "GAO dev",
+  "id": 25,
+  "type": "false premise",
+  "kind": "hit",
+  "top1": 1.956,
+  "top2": 1.683,
+  "answer_rank": 2
+ },
+ {
+  "set": "GAO dev",
+  "id": 26,
+  "type": "negative",
+  "kind": "unanswerable",
+  "top1": 3.966,
+  "top2": 2.277,
+  "answer_rank": null
+ },
+ {
+  "set": "GAO dev",
+  "id": 28,
+  "type": "negative",
+  "kind": "unanswerable",
+  "top1": 9.834,
+  "top2": 5.397,
+  "answer_rank": null
+ },
+ {
+  "set": "GAO dev",
+  "id": 29,
+  "type": "negative",
+  "kind": "unanswerable",
+  "top1": 3.958,
+  "top2": -0.677,
+  "answer_rank": null
+ },
+ {
+  "set": "NIST",
+  "id": 1,
+  "type": "prose, two sentences",
+  "kind": "hit",
+  "top1": 8.455,
+  "top2": 8.296,
+  "answer_rank": 1
+ },
+ {
+  "set": "NIST",
+  "id": 2,
+  "type": "structured list item, exact identifier",
+  "kind": "hit",
+  "top1": 5.264,
+  "top2": 3.113,
+  "answer_rank": 2
+ },
+ {
+  "set": "NIST",
+  "id": 3,
+  "type": "table",
+  "kind": "hit",
+  "top1": 6.439,
+  "top2": 1.526,
+  "answer_rank": 1
+ },
+ {
+  "set": "NIST",
+  "id": 4,
+  "type": "paraphrase",
+  "kind": "hit",
+  "top1": 8.385,
+  "top2": 8.107,
+  "answer_rank": 1
+ },
+ {
+  "set": "NIST",
+  "id": 5,
+  "type": "paraphrase, long sentence with dashes",
+  "kind": "hit",
+  "top1": 2.561,
+  "top2": 2.165,
+  "answer_rank": 2
+ },
+ {
+  "set": "NIST",
+  "id": 6,
+  "type": "negative",
+  "kind": "unanswerable",
+  "top1": 1.382,
+  "top2": 0.249,
+  "answer_rank": null
+ },
+ {
+  "set": "NIST",
+  "id": 7,
+  "type": "strong paraphrase",
+  "kind": "miss",
+  "top1": -10.265,
+  "top2": -11.043,
+  "answer_rank": null
+ },
+ {
+  "set": "NIST",
+  "id": 8,
+  "type": "strong paraphrase",
+  "kind": "miss",
+  "top1": -7.591,
+  "top2": -10.187,
+  "answer_rank": null
+ },
+ {
+  "set": "NIST",
+  "id": 9,
+  "type": "strong paraphrase",
+  "kind": "miss",
+  "top1": -7.845,
+  "top2": -9.653,
+  "answer_rank": null
+ },
+ {
+  "set": "NIST",
+  "id": 10,
+  "type": "strong paraphrase",
+  "kind": "hit",
+  "top1": -9.216,
+  "top2": -9.316,
+  "answer_rank": 1
+ }
+]

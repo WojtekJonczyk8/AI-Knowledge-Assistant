@@ -1,7 +1,7 @@
 {
   "name": "weak_match_ui",
-  "description": "SYNTHETIC. The hedged answer with weak_match set to true, only to exercise the warning state in the UI. A real server sends null until the threshold is calibrated (step 7e).",
-  "note": "Synthetic: weak_match was edited by hand. Question, passages, answer text and token usage are real (GAO F-35 report, stage 6 generation.json, config rerank). Scores and timings are made up: stage 6 did not store them.",
+  "description": "SYNTHETIC. The hedged answer, but with all scores lowered so that the best passage is below the weak-match threshold: weak_match is true. Only to exercise the warning in the UI.",
+  "note": "Synthetic: the scores were lowered by hand. Question, passages, answer text and token usage are real (GAO F-35 report, stage 6 generation.json, config rerank). Scores and timings are made up: stage 6 did not store them.",
   "source": {
     "eval_question_id": 24,
     "generation_key": "rerank:24"
@@ -40,8 +40,8 @@
             "page_display": "pdf page 2",
             "label": "gao-f35.pdf, pdf page 2",
             "text": "This report, developed in connection with fulfilling that mandate, examines the extent to which DOD has (1) established and implemented procedures to account for F-35 parts and (2) made progress in including these parts on its agencywide financial statements. GAO reviewed, among other things, relevant reports, accounting standards, supporting documentation, and DOD policies and procedures. GAO also interviewed DOD officials and conducted site visits.",
-            "score": 1.4,
-            "relevance": 0.802
+            "score": -6.6,
+            "relevance": 0.001
           },
           {
             "rank": 2,
@@ -53,8 +53,8 @@
             "page_display": "pdf page 2",
             "label": "gao-f35.pdf, pdf page 2",
             "text": "United States Government Accountability Office Highlights F-35 PROGRAM DOD Needs to Strengthen Oversight of Tens of Billions of Dollars in Parts GAO-27-108713 November 2026 A report to congressional committees Contact: Asif A. Khan at khana@gao.gov What GAO Found The Department of Defense (DOD) continues to face challenges in accounting for F-35 parts, such as engines and tires.",
-            "score": 0.6,
-            "relevance": 0.646
+            "score": -7.4,
+            "relevance": 0.001
           },
           {
             "rank": 3,
@@ -66,8 +66,8 @@
             "page_display": "pdf page 2",
             "label": "gao-f35.pdf, pdf page 2",
             "text": "The F-35 program includes approximately 26 million F-35 parts, valued at approximately $31 billion and held at over 700 contractor- and government-managed facilities around the world. Although these are DOD-owned parts, DOD does not maintain complete records of the parts. Specifically, GAO found that DOD has not established procedures that ensure its own records will be sufficient to account for and financially report on the parts (see figure).",
-            "score": -0.9,
-            "relevance": 0.289
+            "score": -8.9,
+            "relevance": 0.0
           },
           {
             "rank": 4,
@@ -79,8 +79,8 @@
             "page_display": "pdf page 2",
             "label": "gao-f35.pdf, pdf page 2",
             "text": "However, as GAO and DOD auditors have previously reported, DOD has long-standing and ongoing deficiencies related to the accountability and financial reporting of F-35 parts. Title 31 of the U.S. Code includes a provision in statute for GAO to audit the U.S. government’s consolidated financial statements.",
-            "score": -1.7,
-            "relevance": 0.154
+            "score": -9.7,
+            "relevance": 0.0
           },
           {
             "rank": 5,
@@ -92,8 +92,8 @@
             "page_display": "p. 26",
             "label": "gao-f35.pdf, p. 26",
             "text": "Appendix I: Objectives, Scope, and Methodology This report examines the extent to which the Department of Defense (DOD) has (1) established and implemented procedures to account for F- 35 parts and (2) made progress in including these parts on its agencywide financial statements.",
-            "score": -3.0,
-            "relevance": 0.047
+            "score": -11.0,
+            "relevance": 0.0
           }
         ],
         "timings_ms": {

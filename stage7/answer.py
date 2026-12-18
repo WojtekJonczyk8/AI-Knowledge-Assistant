@@ -25,7 +25,7 @@ import logging
 import time
 
 from citations import CitationParser
-from contract_rules import is_abstained
+from contract_rules import is_abstained, is_weak_match
 
 log = logging.getLogger(__name__)
 
@@ -109,7 +109,7 @@ def answer_stream(index, llm, question, mode="hybrid_rerank", top_k=5, pool=30, 
         cited_ranks=sorted(cited),
         invented_labels=parser.invented,
         abstained=is_abstained(answer),
-        weak_match=None,    # null until a threshold is calibrated (step 7e)
+        weak_match=is_weak_match(mode, chunks),  # step 7e: top cross-encoder score below a threshold
         highlights=None,    # always null in v0.1
         stop_reason=end.get("stop_reason"),
         model=getattr(llm, "model", MODEL),

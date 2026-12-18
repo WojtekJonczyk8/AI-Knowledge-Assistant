@@ -477,7 +477,7 @@
         ],
         "invented_labels": [],
         "abstained": true,
-        "weak_match": null,
+        "weak_match": false,
         "highlights": null,
         "stop_reason": "end_turn",
         "model": "claude-sonnet-5-5",
