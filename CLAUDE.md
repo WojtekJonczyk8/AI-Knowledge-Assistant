@@ -38,7 +38,10 @@ documents, with sources (file, page).
 - Anthropic API (Claude) for generation, key in `.env`
 - `rank-bm25` for keyword search and a cross-encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`), stage 5
 - Own LLM judge (`stage6/judge.py`, Claude). Ragas was tried in a separate throwaway venv only (see Environment notes)
-- Planned: python-docx, FastAPI, Streamlit, Docker Compose
+- Stage 7 backend: FastAPI + uvicorn + python-multipart, Server-Sent Events for streaming, Qdrant as the index
+- Stage 7 frontend (`frontend/`): custom React 19 + TypeScript + Vite + Tailwind 4, Vitest + Testing Library,
+  self-hosted fonts (Fraunces, Plus Jakarta Sans). This replaced the earlier Streamlit plan.
+- Planned: python-docx, Docker Compose (multi-stage frontend build served by nginx)
 
 ## Learning plan and status
 
@@ -49,10 +52,18 @@ documents, with sources (file, page).
 - [x] Stage 4: vector database (Qdrant), approximate vs exact search
 - [x] Stage 5: hybrid search (BM25 + vectors), reranking, query rewriting
 - [x] Stage 6: evaluation (GAO question set with dev/test split, hit@k and MRR, closed-book baseline, judge, Ragas cross-check)
-- [ ] Stage 7: app layer (FastAPI, streaming, Streamlit UI, Docker)
+- [ ] Stage 7: app layer (in progress). Done: API contract and fixtures, citation parser, Qdrant index,
+      streaming answers, ingestion and document registry, FastAPI endpoints, startup wiring, frontend scaffold.
+      Left: typed frontend API layer, chat UI, weak-match calibration (7e), Docker Compose, README notes.
 
-Next up: stage 7, the app layer (FastAPI, streaming, Streamlit UI, Docker Compose). Retrieval
-configuration to build on, decided in stage 6 and written up in README.md: hybrid search (BM25 +
+Next up: finish stage 7. The contract is `stage7/api_contract.md` (v0.1, source of truth); recorded SSE
+fixtures in `stage7/fixtures/` are read by both the backend tests and the frontend mock. Next step is the typed
+frontend API layer (zod schemas, SSE parser, fixture replay tests), then the chat UI ported from
+`frontend/prototype/index.html`. `weak_match` stays `null` until calibrated on the GAO dev questions.
+`abstained` is true only when the answer starts with "I don't know" (measured: 8 of 12 hand-labelled
+abstentions, no false alarms).
+
+Retrieval configuration to build on, decided in stage 6 and written up in README.md: hybrid search (BM25 +
 vectors with RRF) then the cross-encoder on the top 30, top 5 chunks to the prompt, the original
 question as the query, no query rewriting (it failed its pre-set rule on the test split). The
 reranker's edge rests on the dev questions only. Generation was never the failure (70 of 70 right
@@ -61,9 +72,20 @@ answer, so keep showing the retrieved chunks and sources in the UI. Numbers: run
 `python stage6/evaluate_retrieval.py [--split dev|test|all] [--pool N] [--query original|rewrite|hyde|original+rewrite]`
 for retrieval, `stage6/generate.py` then `stage6/judge.py` for answers and grades (cached JSON files
 in `stage6/`). Stage 5's `evaluate.py` still reproduces the NIST numbers. Qdrant runs in Docker
-(`docker start qdrant`); the stage 5 and 6 scripts do not need it. Untried ideas are listed
-under "Next" in the README's Stage 6 section (two-chunk questions, a type-balanced split,
-document expansion).
+(`docker start qdrant`); the stage 5 and 6 scripts do not need it, and the stage 7 app uses an in-memory
+Qdrant unless `QDRANT_URL` is set. Untried ideas are listed under "Next" in the README's Stage 6 section
+(two-chunk questions, a type-balanced split, document expansion).
+
+### Running stage 7
+
+- Backend (from the project root): `.venv/bin/uvicorn main:build_app --factory --app-dir stage7 --port 8000`.
+  Env: `ANTHROPIC_API_KEY` (from `.env`; without it `/api/ask` answers 503), `QDRANT_URL`, `APP_DATA_DIR`
+  (default `data`).
+- Backend tests: `.venv/bin/python stage7/test_X.py` for each test file (plain asserts, no pytest), and
+  `.venv/bin/python stage7/check_fixtures.py`.
+- Frontend: `cd frontend && npm run dev` (proxies `/api` to port 8000), `npm test`, `npm run typecheck`,
+  `npm run build`.
+- `stage7/try_live.py` runs dev questions end to end and spends real API money (about $0.003 per question).
 
 ## Project structure
 
@@ -77,13 +99,18 @@ stage5/        BM25, hybrid (RRF), reranker, heading prefix, query rewriting; ev
                retrieval.py holds the shared helpers
 stage6/        GAO evaluation: evaluate_retrieval.py (hit@k, MRR, CIs), closed_book.py, generate.py,
                judge.py / judge_core.py / judge_stress.py, hand_labels.json, Ragas cross-check scripts
+stage7/        app backend: api_contract.md, api.py (FastAPI), main.py (startup), index.py (Qdrant + hybrid +
+               rerank), answer.py (streaming answers), ingest.py, store.py, citations.py, contract_rules.py,
+               fixtures/, test_*.py, try_live.py
+frontend/      React app (src/, tests next to the code); prototype/index.html is the static visual reference
 sample_docs/   test documents: sample.txt, the NIST CSF 2.0 PDF and the GAO F-35 report (public texts only)
 eval/          questions.json (sample.txt), questions_nist.json (NIST PDF), questions_gao.json (GAO PDF,
                30 questions, dev/test split)
 README.md      overview, progress checklist, and experiment findings
 ```
 
-Do not put documents in `data/`; that folder is gitignored.
+Do not put sample documents in `data/`; that folder is gitignored. It is the app's runtime folder
+(uploads, the document registry `documents.json`, caches).
 
 ## Conventions
 
