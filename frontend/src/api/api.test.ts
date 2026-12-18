@@ -2,16 +2,8 @@
 // the SSE parser and the zod schemas. If the backend or the contract changes shape, this fails.
 import { describe, expect, it } from "vitest";
 import { DocumentList, Health, ApiErrorBody, StreamEvent } from "./schemas";
+import { fixtures, STREAMS, type Fixture } from "../test/fixtures";
 import { readEvents, SseParser, StreamProtocolError, toEvent } from "./sse";
-
-interface Fixture {
-  name: string;
-  events: { event: string; data: unknown }[];
-  documents?: unknown[];
-}
-const files = import.meta.glob<Fixture>("../../../stage7/fixtures/*.json", { eager: true, import: "default" });
-const fixtures = Object.fromEntries(Object.values(files).map((f) => [f.name, f]));
-const STREAMS = ["answer", "abstain", "hedged_non_answer", "weak_match_ui", "error_midstream"];
 
 const encode = (events: Fixture["events"]) =>
   events.map((e) => `event: ${e.event}\ndata: ${JSON.stringify(e.data)}\n\n`).join("");
