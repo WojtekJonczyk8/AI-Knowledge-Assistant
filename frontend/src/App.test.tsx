@@ -5,11 +5,11 @@ import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 describe("App", () => {
-  it("shows the headline and the design samples", () => {
+  it("shows the headline and the example questions", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Ask your documents. See the proof.");
-    expect(screen.getByText("p. 11")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /F-35/ }).length).toBeGreaterThan(0);
   });
 
   it("switches the theme from the button", async () => {

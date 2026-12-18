@@ -102,3 +102,33 @@
     }
   }
 }
+
+/* ---------- Motion (ported from the prototype). All of it is switched off for people who ask for less motion. ---------- */
+@theme {
+  --animate-rise: rise 0.35s ease both;
+  --animate-pulse-dot: pulse-dot 1s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.2s linear infinite;
+  --animate-grow: grow 0.7s ease both;
+  --animate-blink: blink 1s steps(2) infinite;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes pulse-dot { 50% { opacity: 0.35; transform: scale(0.8); } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The blinking caret at the end of an answer that is still being written. */
+.streaming-caret::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: blink 1s steps(2) infinite;
+}
