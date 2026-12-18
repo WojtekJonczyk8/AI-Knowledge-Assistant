@@ -32,7 +32,7 @@ cross-encoder on the top 30, top 5 to the prompt (stage 6); citations in answers
 
 | Method and path | Purpose | Success |
 |---|---|---|
-| `GET /api/health` | Liveness, and whether the models and Qdrant are ready | `200` |
+| `GET /api/health` | Liveness, and whether the models and Qdrant are ready: `{"status": "ok", "ready": bool, "qdrant": "ok" \| "unreachable"}` | `200` |
 | `GET /api/documents` | List documents | `200` |
 | `POST /api/documents` | Upload one file (multipart, field `file`) | `202`, or `200` if the same file already exists |
 | `GET /api/documents/{id}` | One document (the client polls this while it is processing) | `200` |
@@ -71,7 +71,19 @@ cross-encoder on the top 30, top 5 to the prompt (stage 6); citations in answers
   and `202` alike, since both carry a document. A document in `failed` state is re-processed by a new
   upload of the same file (`202`).
 
-Limits (v0.1): `pdf`, `txt`, `md`; at most 20 MB per file. `docx` is planned.
+Limits (v0.1): `pdf`, `txt`, `md`; at most 20 MB per file (exactly 20 MB is allowed). `docx` is planned.
+
+How a file becomes chunks (`stage7/ingest.py`):
+
+- **PDF:** pages are extracted, running headers and page numbers are stripped, and the text is cut into
+  sentence-aware chunks of 500 characters with an overlap of 100: the pipeline stages 3 to 6 measured. Header
+  stripping only runs on PDFs of **5 pages or more**; on shorter ones almost any line would count as a running
+  header, and the text disappeared. The threshold of 5 is a judgement call, not a measured value.
+- **TXT and MD:** there are no pages, so the text is cut at blank lines into sections of about 3000 characters,
+  numbered 1, 2, 3. The number is the page label, so a citation reads `notes.md, p. 3`.
+- `processing` progress by stage: `extracting` 0.1, `chunking` 0.3, `embedding` 0.5, `storing` 0.9. It is
+  per stage, not per chunk.
+- The file name is the base name only: directories are dropped and control characters removed.
 
 ### Ask request
 
@@ -210,7 +222,10 @@ Non-stream errors use the HTTP status and this body:
 
 | Code | HTTP | Meaning |
 |---|---|---|
-| `invalid_request` | 422 | A field is missing or out of range (`details` lists the fields) |
+| `invalid_request` | 422 | A field is missing or out of range. `details` is `[{ "field", "message" }]` |
+| `not_found` | 404 | An unknown route |
+| `method_not_allowed` | 405 | The route exists but not for this method |
+| `http_error` | other | Any other HTTP-level error raised by the framework |
 | `unsupported_file_type` | 415 | Not pdf, txt or md |
 | `file_too_large` | 413 | Over 20 MB |
 | `document_not_found` | 404 | Unknown id, in the path or in `document_ids` |

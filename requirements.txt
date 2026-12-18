@@ -19,4 +19,10 @@ qdrant-client>=1.9
 rank-bm25>=0.2.2
  
 # Stage 6: evaluation
-# ragas>=0.2
+# ragas>=0.2  (does not install next to the pinned transformers, see CLAUDE.md)
+
+# Stage 7: app layer (the API; the frontend has its own package.json)
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9  # reads file uploads
+# FastAPI's test client also needs httpx, which anthropic already pulls in
