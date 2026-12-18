@@ -4,18 +4,19 @@ interface Props {
   busy: boolean;
   onSend: (question: string) => void;
   onStop: () => void;
+  disabledReason?: string; // when set, the box is off and says why (for example: no documents yet)
 }
 
 const MAX = 1000; // the API's limit for a question
 
-export function Composer({ busy, onSend, onStop }: Props) {
+export function Composer({ busy, onSend, onStop, disabledReason }: Props) {
   const [text, setText] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
   const empty = text.trim() === "";
 
   function submit(e?: FormEvent) {
     e?.preventDefault();
-    if (busy || empty) return;
+    if (busy || empty || disabledReason) return;
     onSend(text);
     setText("");
     if (box.current) box.current.style.height = "auto";
@@ -41,7 +42,8 @@ export function Composer({ busy, onSend, onStop }: Props) {
           rows={1}
           maxLength={MAX}
           aria-label="Your question"
-          placeholder="Ask something about your documents…"
+          disabled={!!disabledReason}
+          placeholder={disabledReason ?? "Ask something about your documents…"}
           onChange={(e) => {
             setText(e.target.value);
             e.target.style.height = "auto"; // grow with the text, up to the CSS max-height
@@ -62,7 +64,7 @@ export function Composer({ busy, onSend, onStop }: Props) {
         ) : (
           <button
             type="submit"
-            disabled={empty}
+            disabled={empty || !!disabledReason}
             aria-label="Send"
             className="grid size-[38px] place-items-center rounded-xl bg-accent text-white transition hover:scale-105 hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 dark:text-page"
           >

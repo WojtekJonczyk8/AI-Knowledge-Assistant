@@ -1,6 +1,7 @@
 // POST /api/ask as a stream of typed events. Whatever goes wrong (HTTP error, no network, a broken
 // stream) comes out as an `error` event, so the caller has ONE way to learn how a request ended.
-import { ApiErrorBody, type AskRequest, type StreamEvent } from "./schemas";
+import { errorFromResponse } from "./errors";
+import type { AskRequest, StreamEvent } from "./schemas";
 import { readEvents, StreamProtocolError } from "./sse";
 
 const error = (code: string, message: string): StreamEvent => ({ event: "error", data: { code, message } });
@@ -25,11 +26,9 @@ export async function* askStream(
   }
 
   if (!response.ok || !response.body) {
-    // Before the stream starts, errors are normal JSON bodies. A proxy may send something else (HTML).
-    const parsed = ApiErrorBody.safeParse(await response.json().catch(() => null));
-    yield parsed.success
-      ? { event: "error", data: parsed.data.error }
-      : error("http_error", `The server answered with HTTP ${response.status}.`);
+    // Before the stream starts, errors are normal JSON bodies (or, from a proxy, something else).
+    const e = await errorFromResponse(response);
+    yield { event: "error", data: { code: e.code, message: e.message, details: e.details } };
     return;
   }
 

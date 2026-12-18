@@ -11,7 +11,13 @@ const EXAMPLES = [
   "What did GAO recommend to DOD about its parts records?",
 ];
 
-export function ChatScreen({ fetchFn }: { fetchFn?: typeof fetch }) {
+interface Props {
+  fetchFn?: typeof fetch;
+  documentIds?: string[] | null; // which documents a question searches; null or undefined = all ready ones
+  blockedReason?: string; // when set, asking is off (for example: no document is ready)
+}
+
+export function ChatScreen({ fetchFn, documentIds, blockedReason }: Props) {
   const { turns, ask, stop, busy } = useChat(fetchFn);
   const [panelOpen, setPanelOpen] = useState(true);
   const [shownId, setShownId] = useState<string | null>(null); // which turn's evidence; null = the newest
@@ -38,7 +44,7 @@ export function ChatScreen({ fetchFn }: { fetchFn?: typeof fetch }) {
     setShownId(null); // a new question shows its own evidence
     setPanelOpen(true);
     stick.current = true;
-    void ask(question);
+    void ask(question, { document_ids: documentIds ?? null });
   }
 
   return (
@@ -67,7 +73,8 @@ export function ChatScreen({ fetchFn }: { fetchFn?: typeof fetch }) {
                       key={q}
                       type="button"
                       onClick={() => send(q)}
-                      className="rounded-card border border-line bg-surface px-4 py-3.5 text-sm shadow-card transition hover:-translate-y-0.5 hover:border-accent"
+                      disabled={!!blockedReason}
+                      className="rounded-card border border-line bg-surface px-4 py-3.5 text-sm shadow-card transition hover:-translate-y-0.5 hover:border-accent disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-line"
                     >
                       {q}
                     </button>
@@ -99,7 +106,7 @@ export function ChatScreen({ fetchFn }: { fetchFn?: typeof fetch }) {
             <div ref={bottom} />
           </div>
         </div>
-        <Composer busy={busy} onSend={send} onStop={stop} />
+        <Composer busy={busy} onSend={send} onStop={stop} disabledReason={blockedReason} />
       </main>
 
       {evidenceOpen && shown && (
