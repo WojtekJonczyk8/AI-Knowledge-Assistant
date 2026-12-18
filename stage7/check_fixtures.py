@@ -11,12 +11,10 @@ import json
 import sys
 from pathlib import Path
 
-from contract_rules import CITATION, is_abstained
+from contract_rules import CHUNK_KEYS, CITATION, is_abstained
 
 EVENTS = {"status", "sources", "token", "citation", "done", "error"}
 STAGES = {"searching", "reranking", "generating"}
-CHUNK_KEYS = {"rank", "chunk_id", "document_id", "file", "page_index", "page_label", "page_display",
-              "label", "text", "score", "relevance"}
 DONE_KEYS = {"answer", "cited_ranks", "invented_labels", "abstained", "weak_match", "highlights",
              "stop_reason", "model", "config", "timings_ms", "usage"}
 DOC_KEYS = {"id", "name", "type", "size_bytes", "pages", "chunks", "status", "progress", "stage", "error", "added_at"}

@@ -14,6 +14,11 @@ ABSTAIN = re.compile(r"^\W*(?:i\s+)?(?:do\s+not|don['’]t)\s+know\b", re.IGNORE
 CITATION = re.compile(r"\[([^\[\]]+?, (?:p\. [^\[\]]+|pdf page \d+))\]")
 
 
+# The exact fields of a Chunk in the `sources` event (see the contract).
+CHUNK_KEYS = {"rank", "chunk_id", "document_id", "file", "page_index", "page_label", "page_display",
+              "label", "text", "score", "relevance"}
+
+
 def is_abstained(answer):
     return bool(ABSTAIN.search(answer))
 
