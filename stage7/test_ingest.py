@@ -94,6 +94,21 @@ def test_pdf_file():
     print(f"ok  a 3-page PDF gives {len(chunks)} chunks on pages 1 to 3, cited under its own name")
 
 
+def test_short_pdfs_keep_their_text():
+    """The stage 3 cleaner calls a line a running header when it is near the top of at least half the
+    pages. On 1 or 2 pages that is almost every line, so a short PDF used to lose its text."""
+    def page(p):
+        return " ".join(f"Page {p} covers topic {p}{j} in some detail." for j in range(14))
+    with tempfile.TemporaryDirectory() as tmp:
+        for n_pages in (1, 2, 4):
+            path = Path(tmp) / f"short{n_pages}.pdf"
+            make_pdf(path, [page(p) for p in range(1, n_pages + 1)])
+            pages, chunks = ingest_file(path, "short.pdf", "pdf")
+            text = " ".join(c["text"] for c in chunks)
+            assert pages == n_pages and f"Page {n_pages} covers topic {n_pages}13" in text, f"{n_pages}-page PDF lost its text"
+    print("ok  PDFs of 1, 2 and 4 pages keep all their text (no false running headers)")
+
+
 def test_pdf_without_text_and_broken_pdf():
     with tempfile.TemporaryDirectory() as tmp:
         blank = Path(tmp) / "scan.pdf"

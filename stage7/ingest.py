@@ -26,6 +26,7 @@ KINDS = {".pdf": "pdf", ".txt": "txt", ".md": "md"}
 MAX_BYTES = 20 * 1024 * 1024
 SECTION_CHARS = 3000
 CHUNK_SIZE, OVERLAP = 500, 100
+MIN_PAGES_FOR_CLEANING = 5  # a judgement call, not a measured value: stage 3 was built on 32 and 36 pages
 
 
 class IngestError(Exception):
@@ -85,7 +86,10 @@ def ingest_file(path, name, kind, on_stage=None):
     say("extracting")
     pages = _pdf_pages(path, name) if kind == "pdf" else _text_pages(path, name)
     say("chunking")
-    usable = clean_pages(pages) if kind == "pdf" else pages
+    # The stage 3 cleaner calls a line a running header if it is near the top of at least half the
+    # pages. That only makes sense on a long document: on 1 or 2 pages almost any line qualifies and
+    # the text vanishes. So short PDFs are chunked as they are (page numbers stay in the text).
+    usable = clean_pages(pages) if kind == "pdf" and len(pages) >= MIN_PAGES_FOR_CLEANING else pages
     chunks = chunk_pages_by_sentence(usable, CHUNK_SIZE, OVERLAP)
     if not chunks:
         raise IngestError("no_text", "No text could be extracted." +

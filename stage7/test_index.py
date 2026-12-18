@@ -137,6 +137,58 @@ def test_empty_index_and_missing_reranker():
     print("ok  an empty index returns nothing; a missing reranker or an unknown mode raises")
 
 
+def test_add_document_reports_its_stages():
+    idx = Index(connect(), FakeEmbedder(), FakeReranker())
+    stages = []
+    assert idx.add_document("doc_a", A, on_stage=stages.append) == 3
+    assert stages == ["embedding", "storing"]
+    print("ok  add_document reports embedding, then storing")
+
+
+def test_search_stages_announces_reranking_only_for_rerank():
+    idx = make_index()
+    for mode, expected in (("hybrid_rerank", ["reranking"]), ("hybrid", []), ("vector", [])):
+        stages = idx.search_stages("parts", mode=mode, top_k=2)
+        seen = []
+        try:
+            while True:
+                seen.append(next(stages))
+        except StopIteration as finished:
+            assert len(finished.value) == 2
+        assert seen == expected, mode
+    print("ok  the reranking stage is announced only in hybrid_rerank mode")
+
+
+def test_threads_can_write_and_search_together():
+    """A smoke test: it catches crashes under concurrent use. It does NOT prove the lock is needed
+    (it also passes when the lock is removed, checked by hand), so do not read it as a race test."""
+    import threading
+    idx = make_index()
+    errors = []
+
+    def writer(n):
+        try:
+            for i in range(15):
+                idx.add_document(f"w{n}", chunks(f"w{n}.md", [f"writer {n} round {i} zebra parts"]))
+                idx.delete_document(f"w{n}") if i % 3 == 0 else None
+        except Exception as error:  # noqa: BLE001 - the test reports whatever goes wrong
+            errors.append(error)
+
+    def reader():
+        try:
+            for _ in range(30):
+                idx.search("zebra parts", mode="hybrid_rerank", top_k=3)
+                idx.document_ids()
+        except Exception as error:  # noqa: BLE001
+            errors.append(error)
+
+    threads = [threading.Thread(target=writer, args=(n,)) for n in range(3)] + [threading.Thread(target=reader) for _ in range(3)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert errors == [], errors[:1]
+    print("ok  smoke test: 3 writers and 3 readers at once raise no errors")
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

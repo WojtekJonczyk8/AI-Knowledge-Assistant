@@ -20,6 +20,7 @@ afterwards, so IDF comes from all documents); the vector ranking asks Qdrant for
 scope, which is fine for thousands of chunks but would need a cut-off for much larger libraries.
 """
 import sys
+import threading
 import uuid
 
 import numpy as np
@@ -68,33 +69,45 @@ class Index:
         self.client, self.embedder, self.reranker, self.collection = client, embedder, reranker, collection
         self._corpus = None
         self._corpus_count = -1
+        # Uploads are processed in background threads while questions are searched in others. This
+        # lock covers every read or write of the collection and of the BM25 cache, as a precaution:
+        # we have not verified that the Qdrant client is safe for concurrent use. (A stress test
+        # passes with and without the lock, so it is NOT proven to be needed.) It is not held during
+        # the slow model calls (embedding the chunks, the cross-encoder), so those never block each other.
+        self._lock = threading.RLock()
 
     # ---- writing -------------------------------------------------------------------------
 
-    def add_document(self, document_id, chunks):
+    def add_document(self, document_id, chunks, on_stage=None):
         """Embed and store a document's chunks (dicts with file, page_index, page_label,
-        chunk_index, text, as stage 3 makes them). Adding the same document again replaces it."""
+        chunk_index, text, as stage 3 makes them). Adding the same document again replaces it.
+        `on_stage` is called with "embedding" and then "storing" so a caller can show progress."""
+        say = on_stage or (lambda stage: None)
         self.delete_document(document_id)
         if not chunks:
             return 0
-        vectors = self.embedder.encode([c["text"] for c in chunks], normalize_embeddings=True)
-        self._ensure_collection(vectors.shape[1])
+        say("embedding")
+        vectors = self.embedder.encode([c["text"] for c in chunks], normalize_embeddings=True)  # slow: no lock
+        say("storing")
         points = [models.PointStruct(
             id=point_id(document_id, c["chunk_index"]),
             vector=np.asarray(v, dtype=float).tolist(),
             payload={"document_id": document_id, "file": c["file"], "page_index": c["page_index"],
                      "page_label": c["page_label"], "chunk_index": c["chunk_index"], "text": c["text"]})
             for c, v in zip(chunks, vectors)]
-        for i in range(0, len(points), BATCH):
-            self.client.upsert(self.collection, points=points[i:i + BATCH])
-        self._corpus = None
+        with self._lock:
+            self._ensure_collection(vectors.shape[1])
+            for i in range(0, len(points), BATCH):
+                self.client.upsert(self.collection, points=points[i:i + BATCH])
+            self._corpus = None
         return len(points)
 
     def delete_document(self, document_id):
-        if self.client.collection_exists(self.collection):
-            self.client.delete(self.collection, points_selector=models.FilterSelector(
-                filter=self._filter([document_id])))
-        self._corpus = None
+        with self._lock:
+            if self.client.collection_exists(self.collection):
+                self.client.delete(self.collection, points_selector=models.FilterSelector(
+                    filter=self._filter([document_id])))
+            self._corpus = None
 
     def _ensure_collection(self, size):
         if not self.client.collection_exists(self.collection):
@@ -124,42 +137,50 @@ class Index:
             raise ValueError(f"mode must be one of {MODES}, not {mode!r}")
         if mode == "hybrid_rerank" and self.reranker is None:
             raise ValueError("mode hybrid_rerank needs a reranker")
+        q_vec = np.asarray(self.embedder.encode(question, normalize_embeddings=True), dtype=float)
+        with self._lock:
+            phase = self._first_phase(q_vec, question, mode, top_k, pool, document_ids)
+        if phase is None:
+            return []
+        corpus, order, scores, candidates = phase
+        if candidates is not None:  # hybrid_rerank: the slow step, outside the lock
+            yield "reranking"
+            logits = np.asarray(self.reranker.predict(
+                [(question, corpus.payloads[i]["text"]) for i in candidates]), dtype=float)
+            best = np.argsort(-logits)[:top_k]
+            order = [candidates[j] for j in best]
+            scores = [logits[j] for j in best]
+        return self._chunks(corpus, order, scores, rerank=(mode == "hybrid_rerank"))
+
+    def _first_phase(self, q_vec, question, mode, top_k, pool, document_ids):
+        """Everything that reads the collection (call with the lock held). Returns None when there
+        is nothing to search, else (corpus, order, scores, candidates). `candidates` is set only for
+        hybrid_rerank: the pool still to be reranked (order and scores are then placeholders)."""
         corpus = self._load_corpus()
         if corpus is None:
-            return []
+            return None
         scope = set(document_ids) if document_ids is not None else None
         mask = np.array([scope is None or p["document_id"] in scope for p in corpus.payloads])
         if not mask.any():
-            return []
+            return None
 
         # Vector ranking from Qdrant over every chunk in scope (cosine, best first).
-        q_vec = self.embedder.encode(question, normalize_embeddings=True)
         hits = self.client.query_points(
-            self.collection, query=np.asarray(q_vec, dtype=float).tolist(),
+            self.collection, query=q_vec.tolist(),
             query_filter=None if scope is None else self._filter(scope),
             limit=int(mask.sum()), with_payload=["document_id", "chunk_index"]).points
         vec_order = [corpus.position[(h.payload["document_id"], h.payload["chunk_index"])] for h in hits]
-        vec_score = {pos: h.score for pos, h in zip(vec_order, hits)}
-
         if mode == "vector":
             order = vec_order[:top_k]
-            scores = [vec_score[i] for i in order]
-        else:
-            bm25_scores = np.where(mask, corpus.bm25.get_scores(tokenize(question)), 0.0)
-            fused = rrf([vec_order, ranking(bm25_scores, only_positive=True)], len(corpus.payloads))
-            by_fusion = [i for i in ranking(fused) if fused[i] > 0]
-            if mode == "hybrid":
-                order = by_fusion[:top_k]
-                scores = [fused[i] for i in order]
-            else:
-                candidates = by_fusion[:max(pool, top_k)]
-                yield "reranking"
-                logits = np.asarray(self.reranker.predict(
-                    [(question, corpus.payloads[i]["text"]) for i in candidates]), dtype=float)
-                best = np.argsort(-logits)[:top_k]
-                order = [candidates[j] for j in best]
-                scores = [logits[j] for j in best]
-        return self._chunks(corpus, order, scores, rerank=(mode == "hybrid_rerank"))
+            return corpus, order, [h.score for h in hits[:top_k]], None
+
+        bm25_scores = np.where(mask, corpus.bm25.get_scores(tokenize(question)), 0.0)
+        fused = rrf([vec_order, ranking(bm25_scores, only_positive=True)], len(corpus.payloads))
+        by_fusion = [i for i in ranking(fused) if fused[i] > 0]
+        if mode == "hybrid":
+            order = by_fusion[:top_k]
+            return corpus, order, [fused[i] for i in order], None
+        return corpus, [], [], by_fusion[:max(pool, top_k)]
 
     # ---- helpers -------------------------------------------------------------------------
 
@@ -170,21 +191,22 @@ class Index:
 
     def _load_corpus(self):
         """All payloads and the BM25 index, rebuilt only when the collection changed."""
-        if not self.client.collection_exists(self.collection):
-            return None
-        count = self.client.count(self.collection, exact=True).count
-        if count == 0:
-            return None
-        if self._corpus is None or count != self._corpus_count:
-            payloads, offset = [], None
-            while True:
-                points, offset = self.client.scroll(self.collection, limit=500, offset=offset,
-                                                    with_payload=True, with_vectors=False)
-                payloads += [p.payload for p in points]
-                if offset is None:
-                    break
-            self._corpus, self._corpus_count = _Corpus(payloads), count
-        return self._corpus
+        with self._lock:
+            if not self.client.collection_exists(self.collection):
+                return None
+            count = self.client.count(self.collection, exact=True).count
+            if count == 0:
+                return None
+            if self._corpus is None or count != self._corpus_count:
+                payloads, offset = [], None
+                while True:
+                    points, offset = self.client.scroll(self.collection, limit=500, offset=offset,
+                                                        with_payload=True, with_vectors=False)
+                    payloads += [p.payload for p in points]
+                    if offset is None:
+                        break
+                self._corpus, self._corpus_count = _Corpus(payloads), count
+            return self._corpus
 
     @staticmethod
     def _chunks(corpus, order, scores, rerank):
