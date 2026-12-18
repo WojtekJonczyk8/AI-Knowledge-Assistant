@@ -2,24 +2,10 @@
 // the SSE parser and the zod schemas. If the backend or the contract changes shape, this fails.
 import { describe, expect, it } from "vitest";
 import { DocumentList, Health, ApiErrorBody, StreamEvent } from "./schemas";
-import { fixtures, STREAMS, type Fixture } from "../test/fixtures";
+import { bodyOf, encodeSse, fixtures, STREAMS } from "../test/fixtures";
 import { readEvents, SseParser, StreamProtocolError, toEvent } from "./sse";
 
-const encode = (events: Fixture["events"]) =>
-  events.map((e) => `event: ${e.event}\ndata: ${JSON.stringify(e.data)}\n\n`).join("");
-
-/** A body that delivers `text` in pieces of `size` bytes, like a network would. */
-function bodyOf(text: string, size: number) {
-  const bytes = new TextEncoder().encode(text);
-  let at = 0;
-  return new ReadableStream<Uint8Array>({
-    pull(controller) {
-      if (at >= bytes.length) return controller.close();
-      controller.enqueue(bytes.slice(at, at + size));
-      at += size;
-    },
-  });
-}
+const encode = encodeSse;
 
 async function collect(body: ReadableStream<Uint8Array>) {
   const out: StreamEvent[] = [];
